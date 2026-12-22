@@ -223,21 +223,10 @@
         <div class="rule"></div>
         <p>Belajar ilmu berkuda secara online penuh atau hasilkan pendapatan berulang dengan membagikan ilmu berkuda kepada audiens Anda.</p>
       </div>
-      <div class="plans">
-        <article class="plan reveal">
-          <div>
-            <span class="tag">Untuk siswa e-course</span>
-            <h3>Premium Member All-Access</h3>
-            <div class="price"><span id="price">Rp 150.000</span> <small>/ bulan</small></div>
-            <ul>
-              <li data-check>Akses penuh seluruh 37+ materi video Kurikulum 5 Level.</li>
-              <li data-check>Ujian kompetensi online &amp; sertifikat digital (PNG &amp; PDF).</li>
-              <li data-check>Pelacakan progres belajar per level secara real-time.</li>
-              <li data-check>Kelas live &amp; catatan personal dari pelatih.</li>
-            </ul>
-          </div>
-          <a href="masuk.html?daftar=1" class="btn btn-primary btn-block">Daftar membership sekarang</a>
-        </article>
+      <div class="price-head reveal"><h3>Premium Member All-Access</h3><span>pilih durasi belajar, bayar sekali, akses penuh</span></div>
+      <div class="pricing reveal" id="pricing"></div>
+      <p class="price-note reveal">Harga sudah termasuk seluruh materi dan ujian. Pembayaran via QRIS, masa aktif langsung berjalan setelah lunas.</p>
+      <div class="plans single">
         <article class="plan dark reveal">
           <div>
             <span class="tag">Untuk kreator &amp; komunitas</span>
@@ -297,7 +286,82 @@
   document.getElementById('fact-lessons').textContent = db.lessons.length;
   document.getElementById('num-lessons').textContent = db.lessons.length;
   document.getElementById('num-coaches').textContent = coaches.length;
-  document.getElementById('price').textContent = UI.rupiah(db.settings.price);
+
+
+  // ===== Harga & checkout =====
+  const PLANS = [
+    { id: 'm1', label: 'Bulanan', months: 1, unit: 'bulan', disc: 1 },
+    { id: 'm3', label: '3 Bulan', months: 3, unit: '3 bulan', disc: .89, popular: true },
+    { id: 'm6', label: 'Semester (6 bln)', months: 6, unit: '6 bulan', disc: .83 },
+    { id: 'm12', label: 'Tahunan', months: 12, unit: 'tahun', disc: .78 },
+  ];
+  const planPrice = (p) => p.months === 1 ? db.settings.price : Math.round(db.settings.price * p.months * p.disc / 10000) * 10000 - 1000;
+  const FEATS = ['Akses penuh 37+ materi video, 5 level', 'Panduan langkah demi langkah tiap materi', 'Ujian kompetensi online', 'Sertifikat digital (PNG & PDF)', 'Pelacakan progres belajar', 'Menu Anatomi Kuda 3D interaktif', 'Kelas live & catatan personal pelatih'];
+  const pricing = document.getElementById('pricing');
+  pricing.innerHTML = PLANS.map((p) => {
+    const price = planPrice(p), per = Math.round(price / p.months / 1000) * 1000, save = db.settings.price * p.months - price;
+    return `<article class="pcard ${p.popular ? 'pop' : ''}">
+      ${p.popular ? '<span class="pop-tag">★ Populer</span>' : '<span class="pop-tag ghost">&nbsp;</span>'}
+      <div class="plabel">${p.label}</div>
+      <div class="pprice"><b>${UI.rupiah(price)}</b> <small>/ ${p.unit}</small></div>
+      <div class="pbox"><b>${p.months === 1 ? UI.rupiah(price) : UI.rupiah(per)}</b> per bulan<span>${save > 0 ? 'Hemat ' + UI.rupiah(save) + ' dibanding bayar bulanan' : 'Fleksibel, perpanjang kapan saja'}</span></div>
+      <ul>${FEATS.map((f) => `<li>${f}</li>`).join('')}</ul>
+      <button class="btn ${p.popular ? 'btn-primary' : 'btn-outline'} btn-block" data-plan="${p.id}">Bayar sekarang <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></article>`;
+  }).join('');
+  const dateLocal = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const checkout = (plan, form = {}) => {
+    const price = planPrice(plan);
+    const m = UI.modal('Data pembeli', `<p class="co-sub">Kamu bisa bayar langsung tanpa daftar. Setelah bayar, kamu diarahkan membuat akun — paket otomatis aktif memakai <b>email yang sama</b> di bawah ini.</p>
+      <label class="co-l">Nama<input id="co-name" placeholder="Nama lengkap" value="${UI.esc(form.name || '')}"></label>
+      <label class="co-l">Email (dipakai untuk akun & aktivasi)<input id="co-email" type="email" placeholder="email@contoh.com" value="${UI.esc(form.email || '')}"></label>
+      <label class="co-l">WhatsApp aktif<input id="co-phone" type="tel" placeholder="08xxxxxxxxxx" value="${UI.esc(form.phone || '')}"></label>
+      <div class="co-total"><span>Total dibayar <small>Paket ${plan.label}</small></span><b>${UI.rupiah(price)}</b><em>Belum termasuk kode unik QRIS (Rp100–999).</em></div>
+      <label class="co-check"><input type="checkbox" id="co-agree"> <span>Saya telah membaca dan menyetujui Syarat &amp; Ketentuan serta Kebijakan Privasi.</span></label>
+      <p class="co-err" id="co-err" hidden></p>`,
+      '<button class="btn btn-outline" data-close>Batal</button><button class="btn btn-primary" id="co-go">Lanjut bayar</button>');
+    const q = (s) => m.el.querySelector(s), err = (t) => { const e = q('#co-err'); e.textContent = t; e.hidden = false; };
+    q('#co-go').onclick = () => {
+      const f = { name: q('#co-name').value.trim(), email: q('#co-email').value.trim(), phone: q('#co-phone').value.trim() };
+      if (f.name.length < 3) return err('Nama minimal 3 huruf.');
+      if (!/^\S+@\S+\.\S+$/.test(f.email)) return err('Format email belum benar.');
+      if (f.phone.replace(/\D/g, '').length < 9) return err('Nomor WhatsApp belum benar.');
+      if (!q('#co-agree').checked) return err('Centang persetujuan Syarat & Ketentuan dulu.');
+      m.close(); payStep(plan, f);
+    };
+  };
+  const payStep = (plan, f) => {
+    const code = 100 + Math.floor(Math.random() * 900), total = planPrice(plan) + code;
+    const m = UI.modal('Bayar via QRIS', `<div class="co-qris"><div class="qr" aria-hidden="true"></div><div><span>Total transfer</span><b>${UI.rupiah(total)}</b><small>Termasuk kode unik ${code}. Nominal harus sama persis.</small></div></div>
+      <p class="co-sub"><b>Mode demo:</b> gerbang pembayaran (Xendit) belum tersambung, jadi tombol di bawah mensimulasikan pembayaran berhasil. Tidak ada uang yang dipindahkan.</p>`,
+      '<button class="btn btn-outline" data-close>Kembali</button><button class="btn btn-primary" id="co-paid">Simulasikan pembayaran berhasil</button>');
+    m.el.querySelector('[data-close]').addEventListener('click', () => setTimeout(() => checkout(plan, f), 0));
+    m.el.querySelector('#co-paid').onclick = () => { m.close(); accountStep(plan, f, total); };
+  };
+  const accountStep = (plan, f, total) => {
+    const existing = AB.db.users.find((u) => u.email.toLowerCase() === f.email.toLowerCase());
+    const finish = (u) => {
+      u.expires = dateLocal();
+      AB.addPayment({ userId: u.id, months: plan.months, method: 'QRIS', amount: total });
+      AB.notifyRole('admin', `Pembayaran masuk ${UI.rupiah(total)} dari ${u.name} (paket ${plan.label}).`);
+      AB.notify(u.id, `Pembayaran paket ${plan.label} berhasil. Selamat belajar!`);
+    };
+    if (existing) {
+      if (existing.role === 'member') { existing.expires = existing.expires && existing.expires > dateLocal() ? existing.expires : dateLocal(); AB.addPayment({ userId: existing.id, months: plan.months, method: 'QRIS', amount: total }); AB.notify(existing.id, `Pembayaran paket ${plan.label} berhasil. Masa aktif diperpanjang.`); }
+      const m = UI.modal('Pembayaran berhasil', '<p class="co-sub">Email ini sudah punya akun. Masa aktif sudah diperpanjang. Silakan masuk memakai kata sandi Anda.</p>', '<a class="btn btn-primary" href="masuk.html">Masuk</a>');
+      return m;
+    }
+    const m = UI.modal('Pembayaran berhasil 🎉', `<p class="co-sub">Satu langkah lagi: buat kata sandi untuk akun <b>${UI.esc(f.email)}</b>. Paket ${plan.label} otomatis aktif.</p>
+      <label class="co-l">Kata sandi (min. 8 karakter)<input id="co-pw" type="password" autocomplete="new-password"></label><p class="co-err" id="co-err" hidden></p>`,
+      '<button class="btn btn-primary" id="co-make">Buat akun &amp; mulai belajar</button>');
+    m.el.querySelector('#co-make').onclick = () => {
+      const pw = m.el.querySelector('#co-pw').value, e = m.el.querySelector('#co-err');
+      if (pw.length < 8) { e.textContent = 'Kata sandi minimal 8 karakter.'; e.hidden = false; return; }
+      const r = AB.register({ name: f.name, email: f.email, password: pw, phone: f.phone });
+      if (r.error) { e.textContent = r.error; e.hidden = false; return; }
+      finish(r.user); location.href = AB.HOME[r.user.role];
+    };
+  };
+  pricing.querySelectorAll('[data-plan]').forEach((b) => (b.onclick = () => checkout(PLANS.find((p) => p.id === b.dataset.plan))));
 
   // Tautan afiliasi → WhatsApp admin (portal afiliasi belum tersedia)
   const wa = String(db.settings.contact || '').replace(/\D/g, '').replace(/^0/, '62');
