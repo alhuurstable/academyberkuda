@@ -218,6 +218,48 @@
     draw();
   };
 
+  /* ---------- Alokasi dana ---------- */
+  const alokasi = (root, ctx) => {
+    const { total, buckets } = AB.allocation();
+    const reserved = buckets.filter((b) => b.id === 'affiliate' || b.id === 'coaching').reduce((s, b) => s + b.balance, 0);
+    const disb = [...db.disbursements].sort((x, y) => y.date.localeCompare(x.date));
+    const name = (id) => (buckets.find((b) => b.id === id) || {}).name || id;
+    root.innerHTML = `${UI.pageHead('Alokasi dana', 'Setiap pembayaran lunas otomatis dibagi ke pos cadangan. Dana afiliator dan private coaching dijaga: tidak bisa dicairkan melebihi saldo pos.', `<button class="btn btn-ghost" id="edit">${icon('sliders', 16)} Atur persentase</button><button class="btn btn-primary" id="out">${icon('wallet', 16)} Cairkan dana</button>`)}
+      <div class="grid g-4" style="margin-bottom:16px">
+        <div class="card stat"><div class="label">Total omset lunas</div><div class="num" style="font-size:24px;padding-top:10px">${rupiah(total)}</div></div>
+        <div class="card stat"><div class="label">Dana dijaga (afiliator + coaching)</div><div class="num" style="font-size:24px;padding-top:10px">${rupiah(reserved)}</div></div>
+        <div class="card stat"><div class="label">Sudah dicairkan</div><div class="num" style="font-size:24px;padding-top:10px">${rupiah(buckets.reduce((s, b) => s + b.disbursed, 0))}</div></div>
+        <div class="card stat"><div class="label">Jumlah pos</div><div class="num">${buckets.length}</div></div>
+      </div>
+      <div class="grid g-2" style="margin-bottom:16px">${buckets.map((b) => `<div class="card"><div class="card-head"><h3>${esc(b.name)}</h3><span class="badge">${b.pct}%</span></div>
+        <p class="muted" style="margin:-6px 0 12px;font-size:13px">${esc(b.hint || '')}</p>
+        <div class="arow"><span>Dialokasikan</span><b class="money">${rupiah(b.allocated)}</b></div>
+        <div class="arow"><span>Sudah dicairkan</span><b class="money">${rupiah(b.disbursed)}</b></div>
+        <div class="arow"><span>Saldo dijaga</span><b class="money">${rupiah(b.balance)}</b></div>
+        <div class="bar" style="margin-top:12px"><i style="width:${b.allocated ? Math.min(100, (b.disbursed / b.allocated) * 100) : 0}%"></i></div></div>`).join('')}</div>
+      <div class="card"><div class="card-head"><h3>Riwayat pencairan</h3></div><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Pos</th><th>Keterangan</th><th class="right">Jumlah</th></tr></thead><tbody>${disb.length ? disb.map((d) => `<tr><td class="nowrap">${fmtDate(d.date)}</td><td>${esc(name(d.bucket))}</td><td>${esc(d.note || '—')}</td><td class="right money">${rupiah(d.amount)}</td></tr>`).join('') : '<tr><td colspan="4"><div class="empty">Belum ada pencairan.</div></td></tr>'}</tbody></table></div></div>
+      <p class="hint" style="margin-top:12px">Alokasi dihitung dari seluruh pembayaran berstatus lunas memakai persentase saat ini. Mengubah persentase menghitung ulang semua pos.</p>`;
+    root.querySelector('#out').onclick = async () => {
+      const v = await UI.form({ title: 'Cairkan dana dari pos', submit: 'Cairkan', fields: [
+        { name: 'bucket', label: 'Pos dana', type: 'select', options: buckets.map((b) => [b.id, `${b.name} · saldo ${rupiah(b.balance)}`]) },
+        { name: 'amount', label: 'Jumlah (Rp)', type: 'number', min: 1000, required: true },
+        { name: 'note', label: 'Keterangan', type: 'textarea', placeholder: 'mis. Komisi afiliator A, honor private coaching offline' },
+      ] });
+      if (!v) return;
+      const r = AB.addDisbursement({ bucket: v.bucket, amount: v.amount, note: v.note, byId: user.id });
+      if (r.error) return UI.toast(r.error, 'err');
+      L(`Mencairkan ${rupiah(v.amount)} dari pos ${name(v.bucket)}${v.note ? ': ' + v.note : ''}.`);
+      UI.toast('Dana dicairkan dan dicatat.'); ctx.rerender();
+    };
+    root.querySelector('#edit').onclick = async () => {
+      const v = await UI.form({ title: 'Atur persentase alokasi', submit: 'Simpan', fields: buckets.map((b) => ({ name: b.id, label: b.name, type: 'number', min: 0, max: 100, value: b.pct, required: true, hint: b.hint })) });
+      if (!v) return;
+      const r = AB.setAlloc(buckets.map((b) => ({ id: b.id, pct: Math.round(v[b.id]) })));
+      if (r.error) return UI.toast(r.error, 'err');
+      L('Mengubah persentase alokasi dana.'); UI.toast('Persentase disimpan.'); ctx.rerender();
+    };
+  };
+
   const settle = (id, status, ctx) => {
     const p = AB.settlePayment(id, status), u = AB.user(p.userId);
     L(`${status === 'lunas' ? 'Menyetujui' : 'Menolak'} pembayaran ${rupiah(p.amount)} dari ${u ? u.name : '—'}.`);
@@ -430,6 +472,7 @@
     { key: 'pengguna', label: 'Pengguna', icon: 'users', group: 'Manajemen', render: pengguna },
     { key: 'akses', label: 'Akses & peran', icon: 'shield', group: 'Manajemen', render: akses },
     { key: 'keuangan', label: 'Keuangan & omset', icon: 'wallet', group: 'Manajemen', badge: () => db.payments.filter((p) => p.status === 'pending').length, render: keuangan },
+    { key: 'alokasi', label: 'Alokasi dana', icon: 'layers', group: 'Manajemen', render: alokasi },
     { key: 'materi', label: 'Materi', icon: 'layers', group: 'Konten', render: materi },
     { key: 'ujian', label: 'Ujian', icon: 'award', group: 'Konten', render: ujian },
     { key: 'jadwal', label: 'Jadwal kelas', icon: 'calendar', group: 'Konten', render: jadwal },

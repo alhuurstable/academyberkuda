@@ -34,6 +34,13 @@ const AB = (() => {
   };
   const DURATIONS = ['09:40', '12:15', '14:30', '11:05', '16:20', '10:45', '13:10', '15:35'];
 
+  /* Alokasi dana: tiap pembayaran lunas dibagi ke pos-pos cadangan berikut (persen dapat diubah admin). */
+  const defaultAlloc = () => [
+    { id: 'affiliate', name: 'Dana afiliator', pct: 25, hint: 'Komisi mitra afiliasi' },
+    { id: 'coaching', name: 'Private coaching (offline & online)', pct: 20, hint: 'Honor pelatih, kuda, dan kelas privat' },
+    { id: 'ops', name: 'Operasional & platform', pct: 15, hint: 'Server, payment gateway, pakan, perawatan' },
+    { id: 'kas', name: 'Kas & laba', pct: 40, hint: 'Dana bebas pengelola' },
+  ];
   const INTRO_LESSON = { id: '1-0', levelId: 1, order: 0, title: 'Manfaat Berkuda: Mengapa Memulai', duration: '08:20', preview: true, videoId: '' };
   const buildLessons = () => {
     const out = [{ ...INTRO_LESSON }];
@@ -179,7 +186,7 @@ const AB = (() => {
       { id: 'n-4', userId: 'u-t1', text: 'Ahmad Zaki mendaftar webinar Anda.', date: stamp(26), read: false },
     ];
     return {
-      settings: { price: 150000, contact: '081200000001', trialDays: 7 },
+      settings: { price: 150000, contact: '081200000001', trialDays: 7, alloc: defaultAlloc() }, disbursements: [],
       levels: LEVELS, lessons: buildLessons(), users, progress, sessions, feedback,
       exams: buildExams(), results, payments, permissions: defaultPerms(), notifications, logs: [],
     };
@@ -193,6 +200,8 @@ const AB = (() => {
     // Migrasi data lama: tambahkan bagian yang belum ada tanpa menghapus data pengguna
     let dirty = false;
     if (!db.lessons.some((l) => l.id === '1-0')) { db.lessons.unshift({ ...INTRO_LESSON }); dirty = true; }
+    if (!db.settings.alloc) { db.settings.alloc = defaultAlloc(); dirty = true; }
+    if (!db.disbursements) { db.disbursements = []; dirty = true; }
     if (!db.exams) { db.exams = buildExams(); db.results = db.results || []; dirty = true; }
     if (!db.permissions) { db.permissions = defaultPerms(); dirty = true; }
     if (!db.payments) { db.payments = buildPayments(db.users, db.settings.price); dirty = true; }
@@ -322,6 +331,33 @@ const AB = (() => {
     }
     return out;
   };
+  /** Alokasi dana dari seluruh pembayaran lunas: dialokasikan, sudah dicairkan, dan saldo yang dijaga. */
+  const allocation = () => {
+    const total = db.payments.filter((p) => p.status === 'lunas').reduce((a, p) => a + p.amount, 0);
+    const buckets = db.settings.alloc.map((b) => {
+      const allocated = Math.floor(total * b.pct / 100);
+      const disbursed = db.disbursements.filter((d) => d.bucket === b.id).reduce((a, d) => a + d.amount, 0);
+      return { ...b, allocated, disbursed, balance: allocated - disbursed };
+    });
+    return { total, buckets };
+  };
+  /** Pencairan dari pos: ditolak jika melebihi saldo pos (penjagaan dana). */
+  const addDisbursement = ({ bucket, amount, note, byId }) => {
+    const b = allocation().buckets.find((x) => x.id === bucket);
+    if (!b) return { error: 'Pos dana tidak ditemukan.' };
+    if (!(amount > 0)) return { error: 'Jumlah harus lebih dari 0.' };
+    if (amount > b.balance) return { error: `Saldo pos "${b.name}" hanya ${b.balance.toLocaleString('id-ID')}. Pencairan ditolak.` };
+    const d = { id: uid('d'), bucket, amount, note: note || '', date: iso(0), byId };
+    db.disbursements.push(d); save();
+    return { disbursement: d };
+  };
+  const setAlloc = (list) => {
+    const sum = list.reduce((a, b) => a + b.pct, 0);
+    if (sum !== 100) return { error: `Total persentase harus 100% (sekarang ${sum}%).` };
+    db.settings.alloc.forEach((b) => { const n = list.find((x) => x.id === b.id); if (n) b.pct = n.pct; });
+    save();
+    return { ok: true };
+  };
   const paymentsOf = (userId) => db.payments.filter((p) => p.userId === userId).sort((a, b) => b.date.localeCompare(a.date));
 
   /* ---------- Autentikasi ---------- */
@@ -369,6 +405,6 @@ const AB = (() => {
     get db() { return db; }, save, reset, uid, iso, HOME, ROLE_LABEL,
     user, usersBy, lessonsOf, doneSet, pct, doneCount, currentLevel, nextLesson, toggleLesson,
     upcoming, studentsOf, feedbackFor, levelComplete, resultsOf, certsOf, bestScore, submitExam, me, login, register, logout, guard,
-    notify, notifyRole, notifsOf, log, can, addPayment, settlePayment, paidIn, monthlyRevenue, paymentsOf, extend, addIso, daysBetween, PERM_LABELS, MONTHS_ID,
+    notify, notifyRole, notifsOf, log, can, addPayment, settlePayment, paidIn, monthlyRevenue, allocation, addDisbursement, setAlloc, paymentsOf, extend, addIso, daysBetween, PERM_LABELS, MONTHS_ID,
   };
 })();

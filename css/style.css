@@ -1101,3 +1101,4 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .ec-chip span { font-size: 12px; color: rgba(255,255,255,.7); } .ec-chip b { font-size: 15.5px; letter-spacing: -.02em; white-space: nowrap; } .ec-chip small { font-size: 11.5px; color: var(--gold-bright); }
 .ec-chip em { position: absolute; top: -9px; right: 10px; font-style: normal; font-size: 10.5px; font-weight: 700; background: var(--gold-bright); color: #1b1304; padding: 2px 8px; border-radius: 99px; }
 @media (max-width: 820px) { .ec-price { grid-template-columns: 1fr; padding: 22px; } .ec-chips { grid-template-columns: 1fr 1fr; } }
+.arow { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; } .arow span { color: var(--muted); } .arow:last-of-type { border-bottom: 0; }
