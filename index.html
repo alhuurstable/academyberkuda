@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Academy Berkuda — Kuasai Ilmu Berkuda dari Fondasi hingga Endurance</title>
-  <meta name="description" content="Akademi e-learning berkuda modern berbasis membership: 37 modul video, kelas live, ujian dan sertifikat digital.">
+  <meta name="description" content="Akademi e-learning berkuda modern berbasis membership: 42 modul video, kelas live, ujian dan sertifikat digital.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -69,7 +69,7 @@
           <a href="#membership" class="btn btn-hero" style="border-color:rgba(255,255,255,.45);color:#fff">Program afiliasi 25%</a>
         </div>
         <div class="hero-facts">
-          <div><b id="fact-lessons">37</b><span>Modul video inti</span></div>
+          <div><b id="fact-lessons">42</b><span>Modul video inti</span></div>
           <div><b>25%</b><span>Komisi afiliasi</span></div>
           <div><b>PNG/PDF</b><span>Sertifikat resmi</span></div>
         </div>
@@ -87,7 +87,7 @@
       <a href="#e-course">Lihat kurikulum &rsaquo;</a>
       <div class="numbers" style="margin-top:56px">
         <div class="num-item"><b>1.420+</b><span>Member aktif</span></div>
-        <div class="num-item"><b id="num-lessons">37</b><span>Modul video</span></div>
+        <div class="num-item"><b id="num-lessons">42</b><span>Modul video</span></div>
         <div class="num-item"><b>5</b><span>Level berjenjang</span></div>
         <div class="num-item"><b id="num-coaches">3</b><span>Pelatih pendamping</span></div>
       </div>
@@ -318,7 +318,7 @@
     { id: 'm12', label: 'Tahunan', months: 12, unit: 'tahun', disc: .78 },
   ];
   const planPrice = (p) => p.months === 1 ? db.settings.price : Math.round(db.settings.price * p.months * p.disc / 10000) * 10000 - 1000;
-  const FEATS = ['Akses penuh 37+ materi video, 5 level', 'Panduan langkah demi langkah tiap materi', 'Ujian kompetensi online', 'Sertifikat digital (PNG & PDF)', 'Pelacakan progres belajar', 'Menu Anatomi Kuda 3D interaktif', 'Game latihan berkuda interaktif', 'Kelas live & catatan personal pelatih'];
+  const FEATS = ['Akses penuh 42+ materi video, 5 level', 'Panduan langkah demi langkah tiap materi', 'Ujian kompetensi online', 'Sertifikat digital (PNG & PDF)', 'Pelacakan progres belajar', 'Menu Anatomi Kuda 3D interaktif', 'Game latihan berkuda interaktif', 'Kelas live & catatan personal pelatih'];
   const pricing = document.getElementById('pricing');
   pricing.innerHTML = PLANS.map((p) => {
     const price = planPrice(p), per = Math.round(price / p.months / 1000) * 1000, save = db.settings.price * p.months - price;

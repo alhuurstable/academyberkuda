@@ -42,6 +42,25 @@ const AB = (() => {
     { id: 'kas', name: 'Kas & laba', pct: 40, hint: 'Dana bebas pengelola' },
   ];
   const INTRO_LESSON = { id: '1-0', levelId: 1, order: 0, title: 'Manfaat Berkuda: Mengapa Memulai', duration: '08:20', preview: true, videoId: '' };
+  // Seri pembuka: alasan belajar berkuda, tampil paling awal dan gratis
+  const HIKMAH = [
+    ['1-h1', 'Hikmah 1 · Kuda Punya Kemauan Sendiri: Belajar Memimpin', '03:20'],
+    ['1-h2', 'Hikmah 2 · Kelihatannya Hanya Duduk, Kenapa Berkeringat?', '02:56'],
+    ['1-h3', 'Hikmah 3 · Kenapa Pikiran Terasa Plong Setelah Berkuda', '03:04'],
+    ['1-h4', 'Hikmah 4 · Enam Sifat yang Diam-diam Dilatih Kuda', '02:59'],
+    ['1-h5', 'Hikmah 5 · Kuda, Kebaikan, dan Alasan Anda Memulai', '03:06'],
+  ].map(([id, title, duration], i) => ({ id, levelId: 1, order: i - 5, title, duration, preview: true, videoId: '' }));
+  /** Pasang seri Hikmah sekali saja; yang sudah menuntaskan Level 1 tidak kehilangan statusnya. */
+  const addHikmah = (d) => {
+    const lv1 = d.lessons.filter((l) => l.levelId === 1).map((l) => l.id);
+    Object.keys(d.progress).forEach((k) => {
+      if (lv1.length && lv1.every((id) => d.progress[k].includes(id))) d.progress[k] = [...d.progress[k], ...HIKMAH.map((h) => h.id)];
+    });
+    d.lessons.unshift(...HIKMAH.map((h) => ({ ...h })));
+    d.lessons.filter((l) => l.levelId === 1).sort((a, b) => a.order - b.order).forEach((l, i) => { l.order = i + 1; });
+    d.hikmah = true;
+    return d;
+  };
   const buildLessons = () => {
     const out = [{ ...INTRO_LESSON }];
     LEVELS.forEach((lv) => {
@@ -200,6 +219,7 @@ const AB = (() => {
     // Migrasi data lama: tambahkan bagian yang belum ada tanpa menghapus data pengguna
     let dirty = false;
     if (!db.lessons.some((l) => l.id === '1-0')) { db.lessons.unshift({ ...INTRO_LESSON }); dirty = true; }
+    if (!db.hikmah) { addHikmah(db); dirty = true; }
     if (!db.settings.alloc) { db.settings.alloc = defaultAlloc(); dirty = true; }
     if (!db.disbursements) { db.disbursements = []; dirty = true; }
     if (!db.exams) { db.exams = buildExams(); db.results = db.results || []; dirty = true; }
@@ -216,7 +236,7 @@ const AB = (() => {
     return db;
   };
   function save() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
-  const reset = () => { localStorage.removeItem(DB_KEY); db = seed(); save(); };
+  const reset = () => { localStorage.removeItem(DB_KEY); db = addHikmah(seed()); save(); };
   const uid = (p) => `${p}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
   load();
 

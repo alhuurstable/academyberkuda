@@ -105,11 +105,11 @@
     const g = typeof MATERI !== 'undefined' ? MATERI.get(l.id) : null;
     const guide = g ? `<div class="guide">
         <p class="guide-sum">${esc(g.summary)}</p>
-        <h4>Langkah demi langkah</h4>
+        <h4>${g.heads[0]}</h4>
         <ol class="steps">${g.steps.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
-        <h4>Kesalahan yang sering terjadi</h4>
+        <h4>${g.heads[1]}</h4>
         <ul class="miss">${g.mistakes.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-        <div class="tip"><b>Tips pelatih</b>${esc(g.tip)}</div></div>` : '';
+        <div class="tip"><b>${g.heads[2]}</b>${esc(g.tip)}</div></div>` : '';
     const seq = db.levels.flatMap((lv) => AB.lessonsOf(lv.id)), nx = seq[seq.findIndex((x) => x.id === l.id) + 1];
     const canNext = nx && (isActive() || nx.preview);
     const m = UI.modal(l.title, `<p class="muted" style="margin:-8px 0 16px">Level ${l.levelId} · ${l.duration} menit</p><div class="player">${video}</div>${guide}`,
