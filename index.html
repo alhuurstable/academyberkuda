@@ -126,6 +126,10 @@
         <p>Setiap level membangun di atas level sebelumnya, ditutup dengan ujian kompetensi dan sertifikat digital.</p>
       </div>
       <div class="levels" id="levels"></div>
+      <div class="ec-price reveal">
+        <div class="ec-head"><span>Harga E-Course</span><b>Mulai <i id="ec-from"></i><small> / bulan</small></b><p>Akses penuh seluruh materi, ujian, dan sertifikat. Pilih durasi, makin lama makin hemat.</p></div>
+        <div class="ec-chips" id="ec-chips"></div>
+      </div>
     </div>
   </section>
 
@@ -361,6 +365,9 @@
       finish(r.user); location.href = AB.HOME[r.user.role];
     };
   };
+  document.getElementById('ec-from').textContent = UI.rupiah(db.settings.price);
+  document.getElementById('ec-chips').innerHTML = PLANS.map((p) => `<button type="button" class="ec-chip ${p.popular ? 'pop' : ''}" data-ecplan="${p.id}">${p.popular ? '<em>Populer</em>' : ''}<span>${p.label}</span><b>${UI.rupiah(planPrice(p))}</b><small>${UI.rupiah(Math.round(planPrice(p) / p.months / 1000) * 1000)} / bulan</small></button>`).join('');
+  document.querySelectorAll('[data-ecplan]').forEach((b) => (b.onclick = () => checkout(PLANS.find((p) => p.id === b.dataset.ecplan))));
   pricing.querySelectorAll('[data-plan]').forEach((b) => (b.onclick = () => checkout(PLANS.find((p) => p.id === b.dataset.plan))));
 
   // Tautan afiliasi → WhatsApp admin (portal afiliasi belum tersedia)
