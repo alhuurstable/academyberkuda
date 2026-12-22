@@ -251,6 +251,15 @@ const UI = (() => {
       drawBell();
       window.scrollTo(0, 0);
     };
+    // Di HP tabel tampil sebagai kartu: tiap sel diberi label dari judul kolomnya
+    const labelTables = () => $('main').querySelectorAll('.table-wrap table').forEach((t) => {
+      const heads = [...t.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+      t.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => {
+        if (td.dataset.label === undefined) td.dataset.label = td.colSpan > 1 ? '' : (heads[i] || '');
+      }));
+    });
+    new MutationObserver(labelTables).observe($('main'), { childList: true, subtree: true });
+
     if (mount._onHash) window.removeEventListener('hashchange', mount._onHash);
     mount._onHash = route;
     window.addEventListener('hashchange', route);
