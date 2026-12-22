@@ -56,7 +56,7 @@ export function renderEquestrianScene(
   ctx.save();
   ctx.translate(s.cameraShakeX, s.cameraShakeY);
 
-  // 1. Atmospheric golden-hour sky gradient (matches HORAS landing photography)
+  // 1. Atmospheric golden-hour sky gradient (matches Academy Berkuda landing photography)
   const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
   skyGrad.addColorStop(0, '#2B4249');
   skyGrad.addColorStop(0.28, '#587071');
@@ -168,7 +168,7 @@ export function renderEquestrianScene(
   // 13. Foreground fast-scrolling grass blades for immersive depth
   drawForegroundGrass(ctx, width, height, cameraX * 1.18 * PPM);
 
-  // 14. Subtle editorial vignette matching HORAS aesthetic
+  // 14. Subtle editorial vignette matching Academy Berkuda aesthetic
   drawAtmosphericVignette(ctx, width, height, 0.24);
 
   // 15. World-Space Floating Coaching Cues
@@ -229,8 +229,8 @@ function drawPineRidge(
   scrollPx: number
 ): void {
   const grad = ctx.createLinearGradient(0, groundY - 95, 0, groundY);
-  grad.addColorStop(0, '#2F4C40');
-  grad.addColorStop(1, '#3D5E4A');
+  grad.addColorStop(0, '#343434');
+  grad.addColorStop(1, '#414141');
   ctx.fillStyle = grad;
   ctx.beginPath();
   ctx.moveTo(-20, groundY);
@@ -253,7 +253,7 @@ function drawPineRidge(
     const sx = wx - scrollPx;
     const ridgeY = groundY - (Math.sin(wx * 0.0038) * 18 + Math.cos(wx * 0.0078) * 11 + 54);
     const treeH = 30 + hHash * 24;
-    drawPineTree(ctx, sx, ridgeY + 6, treeH, '#253D32', '#3B5C49');
+    drawPineTree(ctx, sx, ridgeY + 6, treeH, '#292929', '#404040');
   }
 }
 
@@ -264,8 +264,8 @@ function drawRollingHills(
   scrollPx: number
 ): void {
   const grad = ctx.createLinearGradient(0, groundY - 58, 0, groundY);
-  grad.addColorStop(0, '#446B49');
-  grad.addColorStop(1, '#264730');
+  grad.addColorStop(0, '#4A4A4A');
+  grad.addColorStop(1, '#2E2E2E');
   ctx.fillStyle = grad;
   ctx.beginPath();
   ctx.moveTo(-20, groundY);
@@ -293,8 +293,8 @@ function drawRollingHills(
       sx,
       ridgeY,
       0.85 + hash * 0.55,
-      '#1C3825',
-      '#2B5334',
+      '#232323',
+      '#353535',
       '#5A7E4A'
     );
   }
@@ -379,9 +379,9 @@ function drawTurfGround(
 ): void {
   // Rich deep meadow base
   const turfGrad = ctx.createLinearGradient(0, groundY, 0, height);
-  turfGrad.addColorStop(0, '#2A5536');
-  turfGrad.addColorStop(0.28, '#1B3E26');
-  turfGrad.addColorStop(1, '#0B1A11');
+  turfGrad.addColorStop(0, '#353535');
+  turfGrad.addColorStop(0.28, '#252525');
+  turfGrad.addColorStop(1, '#0F0F0F');
   ctx.fillStyle = turfGrad;
   ctx.fillRect(-16, groundY, width + 32, height - groundY + 20);
 
@@ -482,7 +482,7 @@ function drawFinishGate(
     9
   );
   finial.addColorStop(0, '#FDE68A');
-  finial.addColorStop(0.6, '#D97706');
+  finial.addColorStop(0.6, '#B8892A');
   finial.addColorStop(1, '#78350F');
   ctx.fillStyle = finial;
   ctx.beginPath();
@@ -490,9 +490,9 @@ function drawFinishGate(
   ctx.fill();
 
   // Prestigious club banner
-  ctx.fillStyle = '#0E2318';
+  ctx.fillStyle = '#141414';
   ctx.fillRect(screenX + 7, groundY - 118, 78, 30);
-  ctx.fillStyle = '#D97706';
+  ctx.fillStyle = '#B8892A';
   ctx.fillRect(screenX + 7, groundY - 118, 7, 30);
   ctx.strokeStyle = 'rgba(245, 198, 114, 0.6)';
   ctx.lineWidth = 1;
@@ -612,7 +612,7 @@ function drawJumpObstacle(
     ctx.save();
     ctx.translate(obsScreenX, groundY - h + fallDrop);
     ctx.rotate(fallAngle);
-    drawCylindricalPole(ctx, 0, 0, 34, 10, '#B45309', '#F5EFE2');
+    drawCylindricalPole(ctx, 0, 0, 34, 10, '#A87B1F', '#F5F5F7');
     ctx.restore();
   } else if (obs.type === 'VERTICAL') {
     // Sculpted white timber jump wing
@@ -624,48 +624,48 @@ function drawJumpObstacle(
     ctx.fillRect(obsScreenX - 6, groundY - h - 20, 12, h + 30);
 
     // Brass pole cap & cup brackets
-    ctx.fillStyle = '#B45309';
+    ctx.fillStyle = '#A87B1F';
     ctx.fillRect(obsScreenX - 8, groundY - h - 24, 16, 6);
     ctx.fillStyle = '#475569';
     ctx.fillRect(obsScreenX - 9, groundY - h + 3, 18, 4);
     ctx.fillRect(obsScreenX - 9, groundY - h * 0.46 + 3, 18, 4);
 
     // Lower rail (fixed)
-    drawCylindricalPole(ctx, obsScreenX, groundY - h * 0.46, 26, 10, '#881B1B', '#F7F2E8');
+    drawCylindricalPole(ctx, obsScreenX, groundY - h * 0.46, 26, 10, '#881B1B', '#EFEFF1');
 
     // Top rail (can be knocked down)
     ctx.save();
     ctx.translate(obsScreenX, groundY - h + fallDrop);
     ctx.rotate(fallAngle);
-    drawCylindricalPole(ctx, 0, 0, 26, 11, '#881B1B', '#F7F2E8');
+    drawCylindricalPole(ctx, 0, 0, 26, 11, '#881B1B', '#EFEFF1');
     ctx.restore();
   } else if (obs.type === 'OXER') {
     const spread = obs.width * PPM * 0.42;
     // Hedgerow brush box base
-    ctx.fillStyle = '#183C24';
+    ctx.fillStyle = '#232323';
     ctx.fillRect(obsScreenX - spread * 0.78, groundY - 26, spread * 1.56, 36);
     ctx.fillStyle = '#3B281B';
     ctx.fillRect(obsScreenX - spread * 0.78, groundY - 10, spread * 1.56, 20);
     for (let bx = -spread * 0.7; bx <= spread * 0.7; bx += 10) {
-      ctx.fillStyle = bx % 20 === 0 ? '#245232' : '#316540';
+      ctx.fillStyle = bx % 20 === 0 ? '#323232' : '#3F3F3F';
       ctx.beginPath();
       ctx.arc(obsScreenX + bx, groundY - 26, 8.5, Math.PI, 0);
       ctx.fill();
     }
 
     // Front & back standards
-    ctx.fillStyle = '#EDE6D7';
+    ctx.fillStyle = '#E2E2E4';
     ctx.fillRect(obsScreenX - spread - 4.5, groundY - h - 14, 9, h + 24);
     ctx.fillRect(obsScreenX + spread - 4.5, groundY - h - 18, 9, h + 28);
 
     // Front rail
-    drawCylindricalPole(ctx, obsScreenX - spread, groundY - h + 6, 22, 10, '#18406E', '#F7F2E8');
+    drawCylindricalPole(ctx, obsScreenX - spread, groundY - h + 6, 22, 10, '#18406E', '#EFEFF1');
 
     // Back top rail (knocks if hit)
     ctx.save();
     ctx.translate(obsScreenX + spread, groundY - h - 2 + fallDrop);
     ctx.rotate(fallAngle);
-    drawCylindricalPole(ctx, 0, 0, 22, 11, '#881B1B', '#F7F2E8');
+    drawCylindricalPole(ctx, 0, 0, 22, 11, '#881B1B', '#EFEFF1');
     ctx.restore();
   }
   ctx.restore();
@@ -920,10 +920,10 @@ function drawHorseAndRider(
   ctx.restore();
 
   // 5. Cream Dressage Saddle Pad with gold trim + sculpted English saddle
-  ctx.fillStyle = '#F5EFE2';
+  ctx.fillStyle = '#F5F5F7';
   fillRoundedRectPath(ctx, -17, -63 - archOffset * 0.85, 30, 14, 4);
   ctx.fill();
-  ctx.strokeStyle = '#B45309';
+  ctx.strokeStyle = '#A87B1F';
   ctx.lineWidth = 1.2;
   ctx.stroke();
 
@@ -1051,9 +1051,9 @@ function drawRider(
   ctx.save();
   ctx.rotate(torsoAngle);
 
-  // Tailored dark forest-green show jacket matching HORAS identity
-  const jacketColor = hitFlash > 0.2 ? '#8F2418' : '#133122';
-  const jacketHighlight = hitFlash > 0.2 ? '#C2412E' : '#26533A';
+  // Tailored dark forest-green show jacket matching Academy Berkuda identity
+  const jacketColor = hitFlash > 0.2 ? '#8F2418' : '#1C1C1C';
+  const jacketHighlight = hitFlash > 0.2 ? '#C2412E' : '#333333';
   const jGrad = ctx.createLinearGradient(-6, -24, 8, 2);
   jGrad.addColorStop(0, jacketHighlight);
   jGrad.addColorStop(1, jacketColor);
@@ -1062,7 +1062,7 @@ function drawRider(
   ctx.fill();
 
   // Crisp white riding collar accent
-  ctx.fillStyle = '#F5EFE2';
+  ctx.fillStyle = '#F5F5F7';
   ctx.beginPath();
   ctx.moveTo(1, -24);
   ctx.lineTo(6, -24);
@@ -1152,7 +1152,7 @@ function drawFloatingCues(
           ? '#6EE7B7'
           : c.tone === 'warn'
             ? '#FCA5A5'
-            : '#FCD34D';
+            : '#E6C97A';
       ctx.fillText(c.subtext, sx, sy + 17);
     }
   }

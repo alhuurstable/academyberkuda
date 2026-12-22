@@ -54,12 +54,12 @@ export function HeroSlider({ slides, onAction }: HeroSliderProps) {
 
   return (
     <section
-      className="relative w-full h-[76svh] sm:h-[84svh] min-h-[500px] max-h-[820px] overflow-hidden bg-[#09120D] select-none"
+      className="relative w-full h-[76svh] sm:h-[84svh] min-h-[500px] max-h-[820px] overflow-hidden bg-[#0B0B0B] select-none"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      aria-label="Galeri utama HORAS Horseman Academy and Society"
+      aria-label="Galeri utama Academy Berkuda Al-Huur Stable, Kab. Bandung"
     >
       {/* Crossfading Full-Bleed Slides */}
       {slides.map((slide, idx) => {
@@ -86,11 +86,11 @@ export function HeroSlider({ slides, onAction }: HeroSliderProps) {
 
       {/* Measured Atmospheric Scrims for Exclusive Dark Contrast */}
       <div
-        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#070E0A]/92 via-[#070E0A]/36 to-[#070E0A]/28"
+        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#000000]/92 via-[#000000]/36 to-[#000000]/28"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-[#070E0A]/78 via-[#070E0A]/24 to-transparent"
+        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-[#000000]/78 via-[#000000]/24 to-transparent"
         aria-hidden="true"
       />
 
@@ -101,17 +101,17 @@ export function HeroSlider({ slides, onAction }: HeroSliderProps) {
             <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-amber-300/95">
               {activeSlide.kicker}
             </div>
-            <h1 className="mt-3 font-display text-4xl sm:text-6xl font-bold tracking-tight leading-[1.04] text-[#FAF8F4] text-balance">
+            <h1 className="mt-3 font-display text-4xl sm:text-6xl font-bold tracking-tight leading-[1.04] text-[#FFFFFF] text-balance">
               {activeSlide.title}
             </h1>
-            <p className="mt-3 max-w-lg text-sm sm:text-base leading-relaxed text-[#E6DFD1]">
+            <p className="mt-3 max-w-lg text-sm sm:text-base leading-relaxed text-[#E5E5EA]">
               {activeSlide.subtitle}
             </p>
             <div className="mt-6">
               <button
                 type="button"
                 onClick={() => onAction(activeSlide)}
-                className="inline-flex items-center gap-2.5 rounded-lg bg-amber-700 px-6 py-3 text-sm font-semibold text-[#FAF8F4] hover:bg-amber-600 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-amber-400"
+                className="inline-flex items-center gap-2.5 rounded-lg bg-amber-700 px-6 py-3 text-sm font-semibold text-[#FFFFFF] hover:bg-amber-600 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-amber-400"
               >
                 <span>{activeSlide.ctaLabel}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -126,7 +126,7 @@ export function HeroSlider({ slides, onAction }: HeroSliderProps) {
                 type="button"
                 onClick={goPrev}
                 aria-label="Foto sebelumnya"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#0A140E]/45 text-[#FAF8F4] backdrop-blur-sm hover:border-amber-400 hover:bg-[#0A140E]/75 transition-colors focus-visible:outline-2 focus-visible:outline-amber-400"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#0C0C0C]/45 text-[#FFFFFF] backdrop-blur-sm hover:border-amber-400 hover:bg-[#0C0C0C]/75 transition-colors focus-visible:outline-2 focus-visible:outline-amber-400"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -134,7 +134,7 @@ export function HeroSlider({ slides, onAction }: HeroSliderProps) {
                 type="button"
                 onClick={goNext}
                 aria-label="Foto berikutnya"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#0A140E]/45 text-[#FAF8F4] backdrop-blur-sm hover:border-amber-400 hover:bg-[#0A140E]/75 transition-colors focus-visible:outline-2 focus-visible:outline-amber-400"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#0C0C0C]/45 text-[#FFFFFF] backdrop-blur-sm hover:border-amber-400 hover:bg-[#0C0C0C]/75 transition-colors focus-visible:outline-2 focus-visible:outline-amber-400"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -160,7 +160,7 @@ export function HeroSlider({ slides, onAction }: HeroSliderProps) {
                     <span
                       className={`font-mono-tabular text-[11px] font-semibold tracking-wider transition-colors ${
                         active
-                          ? 'text-[#FAF8F4]'
+                          ? 'text-[#FFFFFF]'
                           : 'text-white/55 group-hover:text-white/85'
                       }`}
                     >

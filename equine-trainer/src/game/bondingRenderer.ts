@@ -107,7 +107,7 @@ export function renderBondingScene(
   drawVolumetricCloud(ctx, width * 0.62 - Math.cos(time * 0.06) * 14, Math.max(66, horizonY * 0.4), 140, 32, 0.48);
 
   // Distant pine ridge + estate hills
-  ctx.fillStyle = '#334F41';
+  ctx.fillStyle = '#373737';
   ctx.beginPath();
   ctx.moveTo(0, horizonY + 20);
   for (let x = 0; x <= width + 40; x += 40) {
@@ -122,9 +122,9 @@ export function renderBondingScene(
   for (let i = 0; i < 6; i++) {
     const tx = width * (0.08 + i * 0.18);
     if (i % 2 === 0) {
-      drawPineTree(ctx, tx, horizonY - 8, 56 + (i % 3) * 12, '#1D3528', '#335840');
+      drawPineTree(ctx, tx, horizonY - 8, 56 + (i % 3) * 12, '#222222', '#3B3B3B');
     } else {
-      drawOakTree(ctx, tx, horizonY - 6, 0.95, '#193221', '#274B30', '#587A48');
+      drawOakTree(ctx, tx, horizonY - 6, 0.95, '#1F1F1F', '#303030', '#587A48');
     }
   }
 
@@ -133,9 +133,9 @@ export function renderBondingScene(
 
   // Warm meadow paddock ground
   const turfGrad = ctx.createLinearGradient(0, horizonY, 0, height);
-  turfGrad.addColorStop(0, '#3C6242');
-  turfGrad.addColorStop(0.28, '#23472F');
-  turfGrad.addColorStop(1, '#0D1E14');
+  turfGrad.addColorStop(0, '#434343');
+  turfGrad.addColorStop(0.28, '#2D2D2D');
+  turfGrad.addColorStop(1, '#121212');
   ctx.fillStyle = turfGrad;
   ctx.fillRect(0, horizonY, width, height - horizonY);
 
@@ -261,7 +261,7 @@ export function renderBondingScene(
           ? '#6EE7B7'
           : c.tone === 'warn'
             ? '#FCA5A5'
-            : '#FCD34D';
+            : '#E6C97A';
       ctx.fillText(c.text, cx, cy);
     }
     ctx.restore();
@@ -453,9 +453,9 @@ function drawBondingHorse(
   ctx.fill();
 
   // Cream dressage saddle pad with gold piping + sculpted English saddle
-  ctx.fillStyle = '#F5EFE2';
+  ctx.fillStyle = '#F5F5F7';
   ctx.fillRect(-0.26 * ppm, -1.29 * ppm, 0.48 * ppm, 0.22 * ppm);
-  ctx.strokeStyle = '#B45309';
+  ctx.strokeStyle = '#A87B1F';
   ctx.lineWidth = Math.max(1.2, 0.018 * ppm);
   ctx.strokeRect(-0.26 * ppm, -1.29 * ppm, 0.48 * ppm, 0.22 * ppm);
 
@@ -673,8 +673,8 @@ function drawBondingRider(
 
   // Tailored forest green riding jacket
   const jGrad = ctx.createLinearGradient(-0.15 * ppm, -1.2 * ppm, 0.15 * ppm, -0.65 * ppm);
-  jGrad.addColorStop(0, '#26533A');
-  jGrad.addColorStop(1, '#122E1F');
+  jGrad.addColorStop(0, '#333333');
+  jGrad.addColorStop(1, '#1B1B1B');
   ctx.fillStyle = jGrad;
   const torsoY = mp > 0.65 ? -1.04 * ppm : -1.16 * ppm;
   ctx.beginPath();
@@ -695,7 +695,7 @@ function drawBondingRider(
     handX = -0.22 * ppm;
     handY = torsoY + 0.16 * ppm;
   }
-  drawTaperedSegment(ctx, 0.06 * ppm, torsoY + 0.1 * ppm, handX, handY, 0.05 * ppm, 0.038 * ppm, '#1B4332');
+  drawTaperedSegment(ctx, 0.06 * ppm, torsoY + 0.1 * ppm, handX, handY, 0.05 * ppm, 0.038 * ppm, '#272727');
   ctx.fillStyle = '#18110E';
   ctx.beginPath();
   ctx.arc(handX, handY, 0.038 * ppm, 0, Math.PI * 2);
@@ -741,7 +741,7 @@ function drawTreat(
     ctx.lineTo(-size * 0.9, size * 0.28);
     ctx.closePath();
     ctx.fill();
-    ctx.strokeStyle = '#15803D';
+    ctx.strokeStyle = '#3F3F3F';
     ctx.lineWidth = Math.max(2, size * 0.16);
     ctx.beginPath();
     ctx.moveTo(-size * 0.9, 0);

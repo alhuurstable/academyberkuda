@@ -40,7 +40,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     id: 'prestige',
     image: ACADEMY_IMAGES.sliderStallion,
     alt: 'Penunggang dan kuda jantan gagah di bawah cahaya pagi hutan pinus',
-    kicker: 'HORAS · Horseman Academy and Society',
+    kicker: 'Academy Berkuda · Al-Huur Stable, Kab. Bandung',
     title: 'Ketegasan. Kehormatan. Kendali.',
     subtitle: 'Akademi berkuda eksklusif dengan kurikulum terstruktur.',
     ctaLabel: 'Mulai Akademi',

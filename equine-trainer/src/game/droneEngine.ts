@@ -535,7 +535,7 @@ export class DroneEquestrianEngine {
         if (this.hoofPrints.length > 32) this.hoofPrints.shift();
 
         if (Math.abs(this.steerInput) > 0.45 || !onTrack) {
-          this.spawnDust(px, py, onTrack ? '#9E825E' : '#3A6B46');
+          this.spawnDust(px, py, onTrack ? '#9E825E' : '#464646');
         }
         break;
       }

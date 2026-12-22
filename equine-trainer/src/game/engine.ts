@@ -814,7 +814,7 @@ export class EquestrianEngine {
       vy: 26 + Math.random() * 25,
       size: 2.5,
       maxLife: 0.32,
-      color: '#3B6E47',
+      color: '#474747',
       kind: 'TURF',
     });
   }

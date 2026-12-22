@@ -59,7 +59,7 @@ export function renderDroneScene(
   ctx.translate(s.cameraShakeX, s.cameraShakeY);
 
   // 1. Rich estate pasture grass background (warm muted emerald tone)
-  ctx.fillStyle = '#1E432C';
+  ctx.fillStyle = '#292929';
   ctx.fillRect(-20, -20, width + 40, height + 40);
 
   // Alternating estate mowing lanes
@@ -173,7 +173,7 @@ export function renderDroneScene(
     ctx.fillStyle = 'rgba(7, 14, 10, 0.84)';
     ctx.fillText(c.text, sp.x + 1, drawY + 1.5);
     ctx.fillStyle =
-      c.tone === 'good' ? '#6EE7B7' : c.tone === 'warn' ? '#FCA5A5' : '#FCD34D';
+      c.tone === 'good' ? '#6EE7B7' : c.tone === 'warn' ? '#FCA5A5' : '#E6C97A';
     ctx.fillText(c.text, sp.x, drawY);
   }
   ctx.globalAlpha = 1;
@@ -236,7 +236,7 @@ function drawBridlePath(
 
   // Soft outer grass wear / border shoulder
   trace();
-  ctx.strokeStyle = '#335D3E';
+  ctx.strokeStyle = '#3D3D3D';
   ctx.lineWidth = (halfW * 2 + 1.8) * ppm;
   ctx.stroke();
 
@@ -322,7 +322,7 @@ function drawSlalomGate(
     gate.state === 'CLEARED'
       ? '#10B981'
       : isNext
-        ? '#F59E0B'
+        ? '#D4AF5A'
         : '#991B1B';
 
   [
@@ -335,7 +335,7 @@ function drawSlalomGate(
     ctx.ellipse(post.x + 6, post.y + 7, 8, 5, 0.5, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = '#F5EFE2';
+    ctx.fillStyle = '#F5F5F7';
     ctx.beginPath();
     ctx.arc(post.x, post.y, 7.5, 0, Math.PI * 2);
     ctx.fill();
@@ -370,7 +370,7 @@ function drawCone(
   ctx.arc(sp.x, sp.y, r, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.fillStyle = '#F5EFE2';
+  ctx.fillStyle = '#F5F5F7';
   ctx.beginPath();
   ctx.arc(sp.x, sp.y, r * 0.46, 0, Math.PI * 2);
   ctx.fill();
@@ -390,9 +390,9 @@ function drawFinishLine(
   const squares = 8;
   const sqW = (halfW * 2) / squares;
   for (let i = 0; i < squares; i++) {
-    ctx.fillStyle = i % 2 === 0 ? '#F5EFE2' : '#0E2318';
+    ctx.fillStyle = i % 2 === 0 ? '#F5F5F7' : '#141414';
     ctx.fillRect(-halfW + i * sqW, -6, sqW, 6);
-    ctx.fillStyle = i % 2 === 0 ? '#0E2318' : '#F5EFE2';
+    ctx.fillStyle = i % 2 === 0 ? '#141414' : '#F5F5F7';
     ctx.fillRect(-halfW + i * sqW, 0, sqW, 6);
   }
   ctx.restore();
@@ -448,8 +448,8 @@ function drawOuterTrees(
       radius
     );
     tGrad.addColorStop(0, '#4E7B44');
-    tGrad.addColorStop(0.55, '#254F32');
-    tGrad.addColorStop(1, '#102719');
+    tGrad.addColorStop(0.55, '#313131');
+    tGrad.addColorStop(1, '#171717');
     ctx.fillStyle = tGrad;
     ctx.beginPath();
     ctx.arc(sp.x, sp.y, radius, 0, Math.PI * 2);
@@ -578,9 +578,9 @@ function drawTopDownHorseAndRider(
   ctx.restore();
 
   // Cream Saddle Pad with gold trim + dark leather saddle
-  ctx.fillStyle = '#F5EFE2';
+  ctx.fillStyle = '#F5F5F7';
   ctx.fillRect(-11, -9.8, 19, 19.6);
-  ctx.strokeStyle = '#B45309';
+  ctx.strokeStyle = '#A87B1F';
   ctx.lineWidth = 1.2;
   ctx.strokeRect(-11, -9.8, 19, 19.6);
   ctx.fillStyle = '#3B1D0D';
@@ -616,7 +616,7 @@ function drawTopDownHorseAndRider(
   ctx.fill();
 
   // Rider Arms
-  const jacket = hitFlash > 0.2 ? '#8F2418' : '#133122';
+  const jacket = hitFlash > 0.2 ? '#8F2418' : '#1C1C1C';
   drawTaperedSegment(ctx, -1, -7.8, leftHandX, leftHandY, 2.4, 1.8, jacket);
   drawTaperedSegment(ctx, -1, 7.8, rightHandX, rightHandY, 2.4, 1.8, jacket);
 

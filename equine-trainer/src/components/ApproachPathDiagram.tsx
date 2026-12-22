@@ -52,13 +52,13 @@ export function ApproachPathDiagram() {
   const current = STEPS[stepIdx] ?? STEPS[0];
 
   return (
-    <div className="rounded-xl border border-[#E2DDD3] bg-white p-5 sm:p-6 dark:border-[#23382C] dark:bg-[#132018]">
+    <div className="rounded-xl border border-[#E5E5EA] bg-white p-5 sm:p-6 dark:border-[#1C1C1C] dark:bg-[#0B0B0B]">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
         <div>
-          <h3 className="text-base font-semibold text-[#12271C] dark:text-[#F3F0E8]">
+          <h3 className="text-base font-semibold text-[#0A0A0A] dark:text-[#F5F5F7]">
             Simulasi Jalur Pendekatan Bahu Kiri 45°
           </h3>
-          <p className="text-xs text-[#5E655E] dark:text-[#9AA398]">
+          <p className="text-xs text-[#5F5F5F] dark:text-[#9A9A9A]">
             Ikuti urutan langkah 1–5 untuk melihat posisi berdiri penunggang terhadap kuda.
           </p>
         </div>
@@ -68,11 +68,11 @@ export function ApproachPathDiagram() {
             disabled={stepIdx === 0}
             onClick={() => setStepIdx((i) => Math.max(0, i - 1))}
             aria-label="Langkah sebelumnya"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2DDD3] bg-[#FAF9F6] text-[#12271C] disabled:opacity-40 dark:border-[#23382C] dark:bg-[#0F1B14] dark:text-[#F3F0E8]"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E5EA] bg-[#FAFAFA] text-[#0A0A0A] disabled:opacity-40 dark:border-[#1C1C1C] dark:bg-[#050505] dark:text-[#F5F5F7]"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <span className="font-mono-tabular text-xs font-semibold px-1.5 text-[#12271C] dark:text-[#F3F0E8]">
+          <span className="font-mono-tabular text-xs font-semibold px-1.5 text-[#0A0A0A] dark:text-[#F5F5F7]">
             {current.number}/5
           </span>
           <button
@@ -80,7 +80,7 @@ export function ApproachPathDiagram() {
             disabled={stepIdx === STEPS.length - 1}
             onClick={() => setStepIdx((i) => Math.min(STEPS.length - 1, i + 1))}
             aria-label="Langkah berikutnya"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2DDD3] bg-[#FAF9F6] text-[#12271C] disabled:opacity-40 dark:border-[#23382C] dark:bg-[#0F1B14] dark:text-[#F3F0E8]"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E5EA] bg-[#FAFAFA] text-[#0A0A0A] disabled:opacity-40 dark:border-[#1C1C1C] dark:bg-[#050505] dark:text-[#F5F5F7]"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -89,7 +89,7 @@ export function ApproachPathDiagram() {
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
         {/* Top-down Approach SVG */}
-        <div className="md:col-span-7 flex justify-center rounded-xl bg-[#F4F2EC] p-4 border border-[#E8E3D9] dark:bg-[#0F1B14] dark:border-[#23382C]">
+        <div className="md:col-span-7 flex justify-center rounded-xl bg-[#F0F0F2] p-4 border border-[#E8E8ED] dark:bg-[#050505] dark:border-[#1C1C1C]">
           <svg
             viewBox="0 0 360 270"
             className="w-full max-w-[360px] h-auto select-none"
@@ -108,9 +108,9 @@ export function ApproachPathDiagram() {
             {/* Front blind spot */}
             <path
               d="M 192 86 L 166 22 A 70 70 0 0 1 218 22 Z"
-              fill="#D97706"
+              fill="#B8892A"
               fillOpacity="0.22"
-              stroke="#D97706"
+              stroke="#B8892A"
               strokeDasharray="3 3"
               strokeWidth="1.2"
             />
@@ -118,7 +118,7 @@ export function ApproachPathDiagram() {
               x="192"
               y="44"
               textAnchor="middle"
-              className="fill-[#92400E] dark:fill-[#FCD34D] text-[9px] font-semibold"
+              className="fill-[#6B4D10] dark:fill-[#E6C97A] text-[9px] font-semibold"
             >
               Jangan lurus
             </text>
@@ -145,7 +145,7 @@ export function ApproachPathDiagram() {
             <path
               d="M 54 52 Q 86 116 150 136"
               fill="none"
-              stroke="#047857"
+              stroke="#343434"
               strokeWidth="3"
               strokeDasharray="6 4"
               strokeLinecap="round"
@@ -159,7 +159,7 @@ export function ApproachPathDiagram() {
               <ellipse cx="192" cy="108" rx="11" ry="15" fill="#7C3F20" />
               <rect x="190" y="96" width="4" height="22" fill="#271710" />
               <ellipse cx="192" cy="88" rx="9" ry="13" fill="#7C3F20" />
-              <rect x="190" y="79" width="4" height="12" rx="2" fill="#F5EFE6" />
+              <rect x="190" y="79" width="4" height="12" rx="2" fill="#EDEDEF" />
               <ellipse
                 cx="184"
                 cy="92"
@@ -194,12 +194,12 @@ export function ApproachPathDiagram() {
                     r={isActive ? 13 : 9}
                     fill={
                       isActive
-                        ? '#B45309'
+                        ? '#A87B1F'
                         : isPassed
-                          ? '#047857'
-                          : '#1F3A2B'
+                          ? '#343434'
+                          : '#252525'
                     }
-                    stroke="#FAF8F4"
+                    stroke="#FFFFFF"
                     strokeWidth={isActive ? 2.5 : 1.5}
                     className="transition-all duration-200"
                   />
@@ -207,7 +207,7 @@ export function ApproachPathDiagram() {
                     x={st.x}
                     y={st.y + 3.5}
                     textAnchor="middle"
-                    fill="#FAF8F4"
+                    fill="#FFFFFF"
                     fontSize={isActive ? 11 : 9}
                     fontWeight="700"
                   >
@@ -222,7 +222,7 @@ export function ApproachPathDiagram() {
               x="286"
               y="138"
               textAnchor="middle"
-              className="fill-[#5E655E] dark:fill-[#9AA398] text-[10px] font-medium"
+              className="fill-[#5F5F5F] dark:fill-[#9A9A9A] text-[10px] font-medium"
             >
               Sisi Kanan
             </text>
@@ -240,26 +240,26 @@ export function ApproachPathDiagram() {
                 onClick={() => setStepIdx(idx)}
                 className={`w-full text-left rounded-lg border px-3.5 py-2.5 transition-colors ${
                   active
-                    ? 'border-[#12271C] bg-[#F5F2EB] dark:border-amber-500 dark:bg-[#192D21]'
-                    : 'border-[#E8E3D9] bg-[#FAF9F6] hover:border-[#B45309] dark:border-[#23382C] dark:bg-[#0F1B14]'
+                    ? 'border-[#0A0A0A] bg-[#F0F0F2] dark:border-amber-500 dark:bg-[#1D1D1D]'
+                    : 'border-[#E8E8ED] bg-[#FAFAFA] hover:border-[#A87B1F] dark:border-[#1C1C1C] dark:bg-[#050505]'
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <span
                     className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono-tabular text-[11px] font-bold ${
                       active
-                        ? 'bg-amber-700 text-[#FAF8F4]'
-                        : 'bg-[#E2DDD3] text-[#354037] dark:bg-[#23382C] dark:text-[#C8C4B8]'
+                        ? 'bg-amber-700 text-[#FFFFFF]'
+                        : 'bg-[#E5E5EA] text-[#363636] dark:bg-[#1C1C1C] dark:text-[#C7C7CC]'
                     }`}
                   >
                     {st.number}
                   </span>
-                  <span className="text-xs sm:text-sm font-semibold text-[#12271C] dark:text-[#F3F0E8]">
+                  <span className="text-xs sm:text-sm font-semibold text-[#0A0A0A] dark:text-[#F5F5F7]">
                     {st.title}
                   </span>
                 </div>
                 {active && (
-                  <p className="mt-1.5 pl-7 text-xs leading-relaxed text-[#3F4840] dark:text-[#C8C4B8]">
+                  <p className="mt-1.5 pl-7 text-xs leading-relaxed text-[#404040] dark:text-[#C7C7CC]">
                     {st.tip}
                   </p>
                 )}

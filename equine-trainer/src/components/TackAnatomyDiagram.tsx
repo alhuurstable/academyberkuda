@@ -93,23 +93,23 @@ export function TackAnatomyDiagram() {
     TACK_HOTSPOTS.find((item) => item.id === activeId) ?? TACK_HOTSPOTS[0];
 
   return (
-    <div className="rounded-xl border border-[#E2DDD3] bg-white p-5 sm:p-6 dark:border-[#23382C] dark:bg-[#132018]">
+    <div className="rounded-xl border border-[#E5E5EA] bg-white p-5 sm:p-6 dark:border-[#1C1C1C] dark:bg-[#0B0B0B]">
       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-4">
         <div>
-          <h3 className="text-base font-semibold text-[#12271C] dark:text-[#F3F0E8]">
+          <h3 className="text-base font-semibold text-[#0A0A0A] dark:text-[#F5F5F7]">
             Peta Visual Penempatan Alat Berkuda (Tack)
           </h3>
-          <p className="text-xs text-[#5E655E] dark:text-[#9AA398]">
+          <p className="text-xs text-[#5F5F5F] dark:text-[#9A9A9A]">
             Ketuk angka pada foto untuk mengenali nama, fungsi, dan pemeriksaan cepat setiap alat.
           </p>
         </div>
-        <span className="font-mono-tabular text-xs font-medium text-[#5E655E] dark:text-[#9AA398]">
+        <span className="font-mono-tabular text-xs font-medium text-[#5F5F5F] dark:text-[#9A9A9A]">
           6 titik utama
         </span>
       </div>
 
       {/* Annotated Real Photo */}
-      <div className="relative overflow-hidden rounded-xl border border-[#E2DDD3] bg-[#0B1610] aspect-[16/9] select-none dark:border-[#23382C]">
+      <div className="relative overflow-hidden rounded-xl border border-[#E5E5EA] bg-[#0E0E0E] aspect-[16/9] select-none dark:border-[#1C1C1C]">
         <img
           src={ACADEMY_IMAGES.tackAnatomy}
           alt="Ilustrasi penempatan perlengkapan pelana, bridle, girth, dan sanggurdi pada kuda"
@@ -129,8 +129,8 @@ export function TackAnatomyDiagram() {
               style={{ left: `${spot.xPct}%`, top: `${spot.yPct}%` }}
               className={`absolute -translate-x-1/2 -translate-y-1/2 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full border-2 font-mono-tabular text-xs font-bold transition-transform focus-visible:outline-2 focus-visible:outline-amber-300 ${
                 isSelected
-                  ? 'scale-115 bg-amber-600 border-[#FAF8F4] text-[#FAF8F4] shadow-lg z-10'
-                  : 'bg-[#09140E]/85 border-[#FAF8F4]/85 text-[#FAF8F4] hover:scale-110 hover:bg-amber-700'
+                  ? 'scale-115 bg-amber-600 border-[#FFFFFF] text-[#FFFFFF] shadow-lg z-10'
+                  : 'bg-[#000000]/85 border-[#FFFFFF]/85 text-[#FFFFFF] hover:scale-110 hover:bg-amber-700'
               }`}
             >
               {spot.number}
@@ -150,8 +150,8 @@ export function TackAnatomyDiagram() {
               onClick={() => setActiveId(spot.id)}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
                 isSelected
-                  ? 'bg-[#12271C] border-[#12271C] text-[#FAF8F4] dark:bg-amber-700 dark:border-amber-600 dark:text-[#FAF8F4]'
-                  : 'bg-[#FAF9F6] border-[#E2DDD3] text-[#354037] hover:border-[#B45309] dark:bg-[#16251C] dark:border-[#23382C] dark:text-[#C8C4B8] dark:hover:border-amber-500/70'
+                  ? 'bg-[#0A0A0A] border-[#0A0A0A] text-[#FFFFFF] dark:bg-amber-700 dark:border-amber-600 dark:text-[#FFFFFF]'
+                  : 'bg-[#FAFAFA] border-[#E5E5EA] text-[#363636] hover:border-[#A87B1F] dark:bg-[#0D0D0D] dark:border-[#1C1C1C] dark:text-[#C7C7CC] dark:hover:border-amber-500/70'
               }`}
             >
               <span className="font-mono-tabular font-bold opacity-80">
@@ -164,20 +164,20 @@ export function TackAnatomyDiagram() {
       </div>
 
       {/* Active Detail Card */}
-      <div className="mt-4 pt-4 border-t border-[#E8E3D9] dark:border-[#1E3126] grid grid-cols-1 sm:grid-cols-12 gap-3">
+      <div className="mt-4 pt-4 border-t border-[#E8E8ED] dark:border-[#161616] grid grid-cols-1 sm:grid-cols-12 gap-3">
         <div className="sm:col-span-7">
           <div className="text-xs font-medium text-amber-800 dark:text-amber-400">
             Titik 0{active.number} · {active.english}
           </div>
-          <h4 className="mt-0.5 text-base font-semibold text-[#12271C] dark:text-[#F3F0E8]">
+          <h4 className="mt-0.5 text-base font-semibold text-[#0A0A0A] dark:text-[#F5F5F7]">
             {active.label}
           </h4>
-          <p className="mt-1 text-sm leading-relaxed text-[#3F4840] dark:text-[#C8C4B8]">
+          <p className="mt-1 text-sm leading-relaxed text-[#404040] dark:text-[#C7C7CC]">
             {active.functionText}
           </p>
         </div>
-        <div className="sm:col-span-5 rounded-lg bg-[#F5F2EB] p-3.5 text-xs leading-relaxed text-[#354037] dark:bg-[#0F1B14] dark:text-[#C8C4B8]">
-          <strong className="block text-[#12271C] dark:text-amber-300 mb-1">
+        <div className="sm:col-span-5 rounded-lg bg-[#F0F0F2] p-3.5 text-xs leading-relaxed text-[#363636] dark:bg-[#050505] dark:text-[#C7C7CC]">
+          <strong className="block text-[#0A0A0A] dark:text-amber-300 mb-1">
             Pemeriksaan Aman
           </strong>
           {active.checkTip}

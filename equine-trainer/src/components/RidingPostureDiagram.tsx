@@ -93,7 +93,7 @@ function PostureStickFigure({ info }: { info: PostureInfo }) {
         y1="14"
         x2="110"
         y2="146"
-        stroke="#D97706"
+        stroke="#B8892A"
         strokeWidth="1.5"
         strokeDasharray="4 4"
         opacity="0.7"
@@ -103,8 +103,8 @@ function PostureStickFigure({ info }: { info: PostureInfo }) {
       <path
         d={`M ${hipX} ${hipY} L ${kneeX} ${kneeY} L ${heelX} ${heelY}`}
         fill="none"
-        stroke="#12271C"
-        className="dark:stroke-[#E6DFD1]"
+        stroke="#0A0A0A"
+        className="dark:stroke-[#E5E5EA]"
         strokeWidth="6"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -115,8 +115,8 @@ function PostureStickFigure({ info }: { info: PostureInfo }) {
         y1={heelY + 2}
         x2={heelX + 14}
         y2={heelY - 4}
-        stroke="#12271C"
-        className="dark:stroke-[#E6DFD1]"
+        stroke="#0A0A0A"
+        className="dark:stroke-[#E5E5EA]"
         strokeWidth="5"
         strokeLinecap="round"
       />
@@ -127,7 +127,7 @@ function PostureStickFigure({ info }: { info: PostureInfo }) {
         y1={hipY}
         x2={shoulderX}
         y2={shoulderY}
-        stroke="#047857"
+        stroke="#343434"
         strokeWidth="7"
         strokeLinecap="round"
       />
@@ -135,7 +135,7 @@ function PostureStickFigure({ info }: { info: PostureInfo }) {
       <path
         d={`M ${shoulderX} ${shoulderY} L ${handX - 10} ${handY - 6} L ${handX} ${handY}`}
         fill="none"
-        stroke="#065F46"
+        stroke="#2A2A2A"
         strokeWidth="4.5"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -145,7 +145,7 @@ function PostureStickFigure({ info }: { info: PostureInfo }) {
         y1={handY}
         x2="188"
         y2="70"
-        stroke="#92400E"
+        stroke="#6B4D10"
         strokeWidth="1.5"
       />
 
@@ -157,9 +157,9 @@ function PostureStickFigure({ info }: { info: PostureInfo }) {
       />
 
       {/* Joint alignment dots */}
-      <circle cx={shoulderX} cy={shoulderY} r="3" fill="#F59E0B" />
-      <circle cx={hipX} cy={hipY} r="3" fill="#F59E0B" />
-      <circle cx={heelX} cy={heelY} r="3" fill="#F59E0B" />
+      <circle cx={shoulderX} cy={shoulderY} r="3" fill="#D4AF5A" />
+      <circle cx={hipX} cy={hipY} r="3" fill="#D4AF5A" />
+      <circle cx={heelX} cy={heelY} r="3" fill="#D4AF5A" />
     </svg>
   );
 }
@@ -172,20 +172,20 @@ export function RidingPostureDiagram() {
   return (
     <div className="space-y-4">
       {/* Real Side-Profile Alignment Photo with Toggleable Vertical Line */}
-      <div className="rounded-xl border border-[#E2DDD3] bg-white p-5 sm:p-6 dark:border-[#23382C] dark:bg-[#132018]">
+      <div className="rounded-xl border border-[#E5E5EA] bg-white p-5 sm:p-6 dark:border-[#1C1C1C] dark:bg-[#0B0B0B]">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
-            <h3 className="text-base font-semibold text-[#12271C] dark:text-[#F3F0E8]">
+            <h3 className="text-base font-semibold text-[#0A0A0A] dark:text-[#F5F5F7]">
               Garis Keseimbangan Vertikal di Atas Pelana
             </h3>
-            <p className="text-xs text-[#5E655E] dark:text-[#9AA398]">
+            <p className="text-xs text-[#5F5F5F] dark:text-[#9A9A9A]">
               Telinga, bahu, pinggul, dan tumit harus sejajar dalam satu garis tegak lurus.
             </p>
           </div>
           <button
             type="button"
             onClick={() => setShowOverlay((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2DDD3] bg-[#FAF9F6] px-3 py-1.5 text-xs font-semibold text-[#12271C] hover:border-[#B45309] transition-colors dark:border-[#2A4234] dark:bg-[#0F1B14] dark:text-[#EAE3D5]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E5EA] bg-[#FAFAFA] px-3 py-1.5 text-xs font-semibold text-[#0A0A0A] hover:border-[#A87B1F] transition-colors dark:border-[#262626] dark:bg-[#050505] dark:text-[#E8E8ED]"
           >
             {showOverlay ? (
               <>
@@ -201,7 +201,7 @@ export function RidingPostureDiagram() {
           </button>
         </div>
 
-        <div className="relative overflow-hidden rounded-xl border border-[#E2DDD3] bg-[#0B1610] aspect-[16/9] dark:border-[#23382C]">
+        <div className="relative overflow-hidden rounded-xl border border-[#E5E5EA] bg-[#0E0E0E] aspect-[16/9] dark:border-[#1C1C1C]">
           <img
             src={ACADEMY_IMAGES.balancedSeat}
             alt="Postur duduk berkuda seimbang: garis lurus telinga, bahu, pinggul, dan tumit"
@@ -222,7 +222,7 @@ export function RidingPostureDiagram() {
                 y1="5.5"
                 x2="50.8"
                 y2="37.5"
-                stroke="#F59E0B"
+                stroke="#D4AF5A"
                 strokeWidth="0.45"
                 strokeDasharray="1.2 0.8"
               />
@@ -237,8 +237,8 @@ export function RidingPostureDiagram() {
                     cx={pt.cx}
                     cy={pt.cy}
                     r="0.95"
-                    fill="#F59E0B"
-                    stroke="#070E0A"
+                    fill="#D4AF5A"
+                    stroke="#000000"
                     strokeWidth="0.3"
                   />
                   <rect
@@ -253,7 +253,7 @@ export function RidingPostureDiagram() {
                     x={pt.cx + 7.55}
                     y={pt.cy + 0.65}
                     textAnchor="middle"
-                    fill="#FAF8F4"
+                    fill="#FFFFFF"
                     fontSize="2.1"
                     fontWeight="600"
                   >
@@ -267,12 +267,12 @@ export function RidingPostureDiagram() {
       </div>
 
       {/* 3-Mode Interactive Posture Comparison */}
-      <div className="rounded-xl border border-[#E2DDD3] bg-white p-5 sm:p-6 dark:border-[#23382C] dark:bg-[#132018]">
+      <div className="rounded-xl border border-[#E5E5EA] bg-white p-5 sm:p-6 dark:border-[#1C1C1C] dark:bg-[#0B0B0B]">
         <div className="mb-4">
-          <h3 className="text-base font-semibold text-[#12271C] dark:text-[#F3F0E8]">
+          <h3 className="text-base font-semibold text-[#0A0A0A] dark:text-[#F5F5F7]">
             Perbandingan 3 Posisi Badan Saat Berkuda
           </h3>
-          <p className="text-xs text-[#5E655E] dark:text-[#9AA398]">
+          <p className="text-xs text-[#5F5F5F] dark:text-[#9A9A9A]">
             Klik tiap posisi untuk melihat perubahan titik berat badan terhadap garis lurus emas.
           </p>
         </div>
@@ -287,15 +287,15 @@ export function RidingPostureDiagram() {
                 onClick={() => setMode(p.id)}
                 className={`flex flex-col items-center rounded-xl border p-3 text-center transition-colors ${
                   isSelected
-                    ? 'border-[#12271C] bg-[#F5F2EB] dark:border-amber-500 dark:bg-[#192D21]'
-                    : 'border-[#E8E3D9] bg-[#FAF9F6] hover:border-[#B45309] dark:border-[#23382C] dark:bg-[#0F1B14]'
+                    ? 'border-[#0A0A0A] bg-[#F0F0F2] dark:border-amber-500 dark:bg-[#1D1D1D]'
+                    : 'border-[#E8E8ED] bg-[#FAFAFA] hover:border-[#A87B1F] dark:border-[#1C1C1C] dark:bg-[#050505]'
                 }`}
               >
                 <PostureStickFigure info={p} />
-                <div className="mt-1.5 text-sm font-semibold text-[#12271C] dark:text-[#F3F0E8]">
+                <div className="mt-1.5 text-sm font-semibold text-[#0A0A0A] dark:text-[#F5F5F7]">
                   {p.label}
                 </div>
-                <div className="text-[11px] text-[#5E655E] dark:text-[#9AA398]">
+                <div className="text-[11px] text-[#5F5F5F] dark:text-[#9A9A9A]">
                   {p.useCase}
                 </div>
               </button>
@@ -303,8 +303,8 @@ export function RidingPostureDiagram() {
           })}
         </div>
 
-        <p className="mt-4 pt-3 border-t border-[#E8E3D9] dark:border-[#1E3126] text-sm leading-relaxed text-[#3F4840] dark:text-[#C8C4B8]">
-          <strong className="text-[#12271C] dark:text-amber-300">
+        <p className="mt-4 pt-3 border-t border-[#E8E8ED] dark:border-[#161616] text-sm leading-relaxed text-[#404040] dark:text-[#C7C7CC]">
+          <strong className="text-[#0A0A0A] dark:text-amber-300">
             {active.label}:{' '}
           </strong>
           {active.description}

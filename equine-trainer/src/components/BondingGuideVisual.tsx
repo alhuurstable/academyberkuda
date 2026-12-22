@@ -50,18 +50,18 @@ export function BondingGuideVisual() {
   return (
     <div className="space-y-4">
       {/* Touch Zones Interactive Side Diagram */}
-      <div className="rounded-xl border border-[#E2DDD3] bg-white p-5 sm:p-6 dark:border-[#23382C] dark:bg-[#132018]">
+      <div className="rounded-xl border border-[#E5E5EA] bg-white p-5 sm:p-6 dark:border-[#1C1C1C] dark:bg-[#0B0B0B]">
         <div className="mb-4">
-          <h3 className="text-base font-semibold text-[#12271C] dark:text-[#F3F0E8]">
+          <h3 className="text-base font-semibold text-[#0A0A0A] dark:text-[#F5F5F7]">
             Peta Zona Usapan Favorit &amp; Sensitif
           </h3>
-          <p className="text-xs text-[#5E655E] dark:text-[#9AA398]">
+          <p className="text-xs text-[#5F5F5F] dark:text-[#9A9A9A]">
             Klik lingkaran hijau atau merah pada ilustrasi kuda untuk mengetahui area yang nyaman disentuh.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-          <div className="md:col-span-7 flex justify-center rounded-xl bg-[#F4F2EC] p-4 border border-[#E8E3D9] dark:bg-[#0F1B14] dark:border-[#23382C]">
+          <div className="md:col-span-7 flex justify-center rounded-xl bg-[#F0F0F2] p-4 border border-[#E8E8ED] dark:bg-[#050505] dark:border-[#1C1C1C]">
             <svg
               viewBox="0 0 360 220"
               className="w-full max-w-[360px] h-auto select-none"
@@ -134,9 +134,9 @@ export function BondingGuideVisual() {
                       cx={dot.cx}
                       cy={dot.cy}
                       r={isSelected ? 13 : 9}
-                      fill={info.safe ? '#059669' : '#DC2626'}
+                      fill={info.safe ? '#414141' : '#DC2626'}
                       fillOpacity={isSelected ? 0.92 : 0.72}
-                      stroke="#FAF8F4"
+                      stroke="#FFFFFF"
                       strokeWidth={isSelected ? 2.5 : 1.5}
                       className="transition-all duration-150"
                     />
@@ -144,7 +144,7 @@ export function BondingGuideVisual() {
                       x={dot.cx}
                       y={dot.cy + 3.5}
                       textAnchor="middle"
-                      fill="#FAF8F4"
+                      fill="#FFFFFF"
                       fontSize="10"
                       fontWeight="700"
                     >
@@ -170,7 +170,7 @@ export function BondingGuideVisual() {
                         ? z.safe
                           ? 'bg-emerald-700 border-emerald-700 text-white'
                           : 'bg-rose-700 border-rose-700 text-white'
-                        : 'bg-[#FAF9F6] border-[#E2DDD3] text-[#354037] dark:bg-[#16251C] dark:border-[#23382C] dark:text-[#C8C4B8]'
+                        : 'bg-[#FAFAFA] border-[#E5E5EA] text-[#363636] dark:bg-[#0D0D0D] dark:border-[#1C1C1C] dark:text-[#C7C7CC]'
                     }`}
                   >
                     {z.label}
@@ -178,7 +178,7 @@ export function BondingGuideVisual() {
                 );
               })}
             </div>
-            <div className="pt-2 border-t border-[#E8E3D9] dark:border-[#1E3126]">
+            <div className="pt-2 border-t border-[#E8E8ED] dark:border-[#161616]">
               <div
                 className={`text-xs font-semibold ${
                   active.safe
@@ -188,10 +188,10 @@ export function BondingGuideVisual() {
               >
                 {active.safe ? 'Zona Nyaman · Disarankan' : 'Zona Sensitif · Hati-hati'}
               </div>
-              <h4 className="mt-0.5 text-base font-semibold text-[#12271C] dark:text-[#F3F0E8]">
+              <h4 className="mt-0.5 text-base font-semibold text-[#0A0A0A] dark:text-[#F5F5F7]">
                 {active.label}
               </h4>
-              <p className="mt-1 text-sm leading-relaxed text-[#3F4840] dark:text-[#C8C4B8]">
+              <p className="mt-1 text-sm leading-relaxed text-[#404040] dark:text-[#C7C7CC]">
                 {active.note}
               </p>
             </div>
@@ -222,7 +222,7 @@ export function BondingGuideVisual() {
               strokeWidth="1.5"
             />
             {/* Wrist sleeve */}
-            <rect x="8" y="48" width="28" height="19" rx="3" fill="#1C3A2B" />
+            <rect x="8" y="48" width="28" height="19" rx="3" fill="#242424" />
             {/* Carrot lying flat */}
             <path
               d="M 96 49 L 146 41 L 148 48 L 96 52 Z"
@@ -230,7 +230,7 @@ export function BondingGuideVisual() {
             />
             <path d="M 146 41 L 158 36 M 147 45 L 160 44" stroke="#16A34A" strokeWidth="2.5" strokeLinecap="round" />
             {/* Flat guideline */}
-            <line x1="60" y1="70" x2="168" y2="70" stroke="#059669" strokeWidth="1.5" strokeDasharray="4 3" />
+            <line x1="60" y1="70" x2="168" y2="70" stroke="#414141" strokeWidth="1.5" strokeDasharray="4 3" />
           </svg>
           <p className="mt-1 text-xs leading-relaxed text-emerald-950/85 dark:text-emerald-200/90">
             Rapatkan semua jari membentuk piring datar agar bibir kuda mengambil camilan tanpa menyentuh jari.
@@ -257,7 +257,7 @@ export function BondingGuideVisual() {
               stroke="#A46B43"
               strokeWidth="1.5"
             />
-            <rect x="8" y="60" width="28" height="19" rx="3" fill="#1C3A2B" />
+            <rect x="8" y="60" width="28" height="19" rx="3" fill="#242424" />
             {/* Carrot sticking out vertically toward fingertips */}
             <path
               d="M 106 45 L 146 32 L 148 40 L 108 50 Z"

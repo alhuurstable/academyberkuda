@@ -101,7 +101,7 @@ export class BondingEngine {
         size: 6,
         life: 0,
         maxLife: 1,
-        color: '#F59E0B',
+        color: '#D4AF5A',
         kind: 'SPARK',
       });
     }
@@ -666,7 +666,7 @@ export class BondingEngine {
       slot.size = 7 + Math.random() * 4;
       slot.maxLife = 0.95;
       slot.life = 0.95;
-      slot.color = i % 2 === 0 ? '#F59E0B' : '#FB7185';
+      slot.color = i % 2 === 0 ? '#D4AF5A' : '#FB7185';
       slot.kind = 'HEART';
     }
   }

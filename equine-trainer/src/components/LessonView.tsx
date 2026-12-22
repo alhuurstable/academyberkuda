@@ -90,15 +90,15 @@ export function LessonView({
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4A534B] hover:text-[#12271C] transition-colors dark:text-[#B9C1B6] dark:hover:text-[#F3F0E8]"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4B4B4B] hover:text-[#0A0A0A] transition-colors dark:text-[#BCBCBC] dark:hover:text-[#F5F5F7]"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>Kembali ke Kurikulum</span>
       </button>
 
       {/* Lesson Header */}
-      <header className="mt-6 pb-8 border-b border-[#E2DDD3] dark:border-[#23382C]">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#5E655E] dark:text-[#9AA398]">
+      <header className="mt-6 pb-8 border-b border-[#E5E5EA] dark:border-[#1C1C1C]">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#5F5F5F] dark:text-[#9A9A9A]">
           <span>Modul {lesson.number}</span>
           <span aria-hidden="true">·</span>
           <span>Tingkat {lesson.level}</span>
@@ -114,15 +114,15 @@ export function LessonView({
             </>
           )}
         </div>
-        <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#12271C] dark:text-[#F3F0E8] text-balance">
+        <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0A0A0A] dark:text-[#F5F5F7] text-balance">
           {lesson.number}. {lesson.title}
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-[#3F4840] dark:text-[#C8C4B8] max-w-2xl">
+        <p className="mt-3 text-base leading-relaxed text-[#404040] dark:text-[#C7C7CC] max-w-2xl">
           {lesson.summary}
         </p>
 
         {lesson.coverImage && (
-          <div className="mt-6 h-56 sm:h-72 w-full overflow-hidden rounded-xl border border-[#E2DDD3] bg-[#DFD7C8] dark:border-[#23382C] dark:bg-[#132018]">
+          <div className="mt-6 h-56 sm:h-72 w-full overflow-hidden rounded-xl border border-[#E5E5EA] bg-[#DADADF] dark:border-[#1C1C1C] dark:bg-[#0B0B0B]">
             <img
               src={lesson.coverImage}
               alt={lesson.title}
@@ -134,11 +134,11 @@ export function LessonView({
       </header>
 
       {/* Learning Objectives */}
-      <section className="py-8 border-b border-[#E2DDD3] dark:border-[#23382C]">
-        <h2 className="text-sm font-semibold text-[#12271C] dark:text-[#F3F0E8]">
+      <section className="py-8 border-b border-[#E5E5EA] dark:border-[#1C1C1C]">
+        <h2 className="text-sm font-semibold text-[#0A0A0A] dark:text-[#F5F5F7]">
           Tujuan Pembelajaran
         </h2>
-        <ul className="mt-3 space-y-2 text-sm text-[#3F4840] dark:text-[#C8C4B8]">
+        <ul className="mt-3 space-y-2 text-sm text-[#404040] dark:text-[#C7C7CC]">
           {lesson.objectives.map((obj, idx) => (
             <li key={idx} className="flex items-start gap-2.5">
               <span className="mt-0.5 font-mono-tabular text-xs font-semibold text-amber-700 dark:text-amber-400">
@@ -151,21 +151,21 @@ export function LessonView({
       </section>
 
       {/* Core Concept Sections */}
-      <section className="py-8 space-y-8 border-b border-[#E2DDD3] dark:border-[#23382C]">
+      <section className="py-8 space-y-8 border-b border-[#E5E5EA] dark:border-[#1C1C1C]">
         {lesson.sections.map((sec, idx) => (
           <div key={idx}>
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#12271C] dark:text-[#F3F0E8]">
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0A0A0A] dark:text-[#F5F5F7]">
               {sec.title}
             </h2>
-            <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#354037] dark:text-[#C8C4B8]">
+            <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#363636] dark:text-[#C7C7CC]">
               {sec.body}
             </p>
             {sec.points && (
-              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#354037] dark:text-[#D5D1C6]">
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#363636] dark:text-[#D5D1C6]">
                 {sec.points.map((pt, pIdx) => (
                   <li
                     key={pIdx}
-                    className="rounded-lg border border-[#E8E3D9] bg-white px-4 py-3 dark:border-[#23382C] dark:bg-[#132018]"
+                    className="rounded-lg border border-[#E8E8ED] bg-white px-4 py-3 dark:border-[#1C1C1C] dark:bg-[#0B0B0B]"
                   >
                     {pt}
                   </li>
@@ -179,19 +179,19 @@ export function LessonView({
         {lesson.interactiveWidget === 'EQUIPMENT_LINK' && (
           <div className="space-y-4">
             <TackAnatomyDiagram />
-            <div className="rounded-xl border border-[#E2DDD3] bg-[#F2EFE8] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 dark:border-[#23382C] dark:bg-[#16251C]">
+            <div className="rounded-xl border border-[#E5E5EA] bg-[#EDEDEF] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 dark:border-[#1C1C1C] dark:bg-[#0D0D0D]">
               <div>
-                <h3 className="text-base font-semibold text-[#12271C] dark:text-[#F3F0E8]">
+                <h3 className="text-base font-semibold text-[#0A0A0A] dark:text-[#F5F5F7]">
                   Jelajahi Katalog Interaktif Alat Berkuda
                 </h3>
-                <p className="mt-1 text-sm text-[#4A534B] dark:text-[#B9C1B6]">
+                <p className="mt-1 text-sm text-[#4B4B4B] dark:text-[#BCBCBC]">
                   Lihat daftar 10 perlengkapan penunggang dan kuda lengkap dengan pemeriksaan keselamatannya.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onOpenEquipment}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#12271C] px-4 py-2.5 text-sm font-semibold text-[#FAF8F4] hover:bg-[#1B3A2A] transition-colors whitespace-nowrap shrink-0 dark:bg-amber-700 dark:hover:bg-amber-600"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0A0A0A] px-4 py-2.5 text-sm font-semibold text-[#FFFFFF] hover:bg-[#242424] transition-colors whitespace-nowrap shrink-0 dark:bg-amber-700 dark:hover:bg-amber-600"
               >
                 <span>Buka Katalog Alat</span>
                 <ArrowRight className="h-4 w-4" />
@@ -221,11 +221,11 @@ export function LessonView({
       </section>
 
       {/* Practical Checklist */}
-      <section className="py-8 border-b border-[#E2DDD3] dark:border-[#23382C]">
-        <h2 className="text-lg font-semibold text-[#12271C] dark:text-[#F3F0E8]">
+      <section className="py-8 border-b border-[#E5E5EA] dark:border-[#1C1C1C]">
+        <h2 className="text-lg font-semibold text-[#0A0A0A] dark:text-[#F5F5F7]">
           Daftar Periksa Praktik
         </h2>
-        <p className="mt-1 text-xs text-[#5E655E] dark:text-[#9AA398]">
+        <p className="mt-1 text-xs text-[#5F5F5F] dark:text-[#9A9A9A]">
           Centang poin di bawah saat Anda sudah memahaminya atau menerapkannya di kandang.
         </p>
         <div className="mt-4 space-y-2">
@@ -241,14 +241,14 @@ export function LessonView({
                 className={`w-full flex items-center gap-3 text-left rounded-lg border px-4 py-3 text-sm transition-colors ${
                   checked
                     ? 'bg-emerald-50 border-emerald-300 text-emerald-950 dark:bg-emerald-950/40 dark:border-emerald-700 dark:text-emerald-200'
-                    : 'bg-white border-[#E2DDD3] text-[#354037] hover:border-[#B45309] dark:bg-[#132018] dark:border-[#23382C] dark:text-[#D5D1C6] dark:hover:border-amber-500/70'
+                    : 'bg-white border-[#E5E5EA] text-[#363636] hover:border-[#A87B1F] dark:bg-[#0B0B0B] dark:border-[#1C1C1C] dark:text-[#D5D1C6] dark:hover:border-amber-500/70'
                 }`}
               >
                 <span
                   className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
                     checked
                       ? 'bg-emerald-700 border-emerald-700 text-white dark:bg-emerald-600 dark:border-emerald-600'
-                      : 'border-[#C8C0B2] bg-white dark:border-[#355240] dark:bg-[#0F1B14]'
+                      : 'border-[#C8C0B2] bg-white dark:border-[#393939] dark:bg-[#050505]'
                   }`}
                 >
                   {checked && <Check className="h-3.5 w-3.5" />}
@@ -262,10 +262,10 @@ export function LessonView({
 
       {/* Practice Simulator CTA */}
       {lesson.practiceMode && (
-        <section className="py-8 border-b border-[#E2DDD3] dark:border-[#23382C]">
-          <div className="rounded-xl bg-[#12271C] p-6 text-[#FAF8F4] flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-transparent dark:bg-[#16281E] dark:border-[#284434]">
+        <section className="py-8 border-b border-[#E5E5EA] dark:border-[#1C1C1C]">
+          <div className="rounded-xl bg-[#0A0A0A] p-6 text-[#FFFFFF] flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-transparent dark:bg-[#1A1A1A] dark:border-[#2D2D2D]">
             <div>
-              <div className="text-xs font-medium text-[#D6D0C4]">
+              <div className="text-xs font-medium text-[#D2D2D7]">
                 Praktik Interaktif
               </div>
               <h3 className="mt-1 font-display text-xl font-bold">
@@ -278,7 +278,7 @@ export function LessonView({
             <button
               type="button"
               onClick={() => onLaunchSimulator(lesson.practiceMode!.mode)}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-600 px-5 py-3 text-sm font-semibold text-[#FAF8F4] hover:bg-amber-500 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-600 px-5 py-3 text-sm font-semibold text-[#FFFFFF] hover:bg-amber-500 transition-colors whitespace-nowrap shrink-0"
             >
               <Play className="h-4 w-4 fill-current" />
               <span>Buka Simulasi</span>
@@ -288,13 +288,13 @@ export function LessonView({
       )}
 
       {/* Interactive Mini Quiz */}
-      <section className="py-8 border-b border-[#E2DDD3] dark:border-[#23382C]">
+      <section className="py-8 border-b border-[#E5E5EA] dark:border-[#1C1C1C]">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#12271C] dark:text-[#F3F0E8]">
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0A0A0A] dark:text-[#F5F5F7]">
               Kuis Singkat
             </h2>
-            <p className="mt-1 text-xs text-[#5E655E] dark:text-[#9AA398]">
+            <p className="mt-1 text-xs text-[#5F5F5F] dark:text-[#9A9A9A]">
               Jawab {lesson.quiz.length} pertanyaan sederhana untuk mengunci pemahaman Anda.
             </p>
           </div>
@@ -311,9 +311,9 @@ export function LessonView({
             return (
               <div
                 key={q.id}
-                className="rounded-xl border border-[#E2DDD3] bg-white p-5 dark:border-[#23382C] dark:bg-[#132018]"
+                className="rounded-xl border border-[#E5E5EA] bg-white p-5 dark:border-[#1C1C1C] dark:bg-[#0B0B0B]"
               >
-                <div className="text-sm font-semibold text-[#12271C] dark:text-[#F3F0E8]">
+                <div className="text-sm font-semibold text-[#0A0A0A] dark:text-[#F5F5F7]">
                   {qIdx + 1}. {q.question}
                 </div>
                 <div className="mt-3 space-y-2">
@@ -321,7 +321,7 @@ export function LessonView({
                     const isPicked = chosen === optIdx;
                     const isCorrect = optIdx === q.correctIndex;
                     let cls =
-                      'bg-[#FAF9F6] border-[#E2DDD3] text-[#354037] hover:border-[#B45309] dark:bg-[#16251C] dark:border-[#23382C] dark:text-[#D5D1C6] dark:hover:border-amber-500/70';
+                      'bg-[#FAFAFA] border-[#E5E5EA] text-[#363636] hover:border-[#A87B1F] dark:bg-[#0D0D0D] dark:border-[#1C1C1C] dark:text-[#D5D1C6] dark:hover:border-amber-500/70';
                     if (quizSubmitted) {
                       if (isCorrect) {
                         cls =
@@ -332,7 +332,7 @@ export function LessonView({
                       }
                     } else if (isPicked) {
                       cls =
-                        'bg-[#12271C] border-[#12271C] text-[#FAF8F4] dark:bg-amber-700 dark:border-amber-700 dark:text-[#FAF8F4]';
+                        'bg-[#0A0A0A] border-[#0A0A0A] text-[#FFFFFF] dark:bg-amber-700 dark:border-amber-700 dark:text-[#FFFFFF]';
                     }
 
                     return (
@@ -351,7 +351,7 @@ export function LessonView({
                   })}
                 </div>
                 {quizSubmitted && (
-                  <p className="mt-3 pt-3 border-t border-[#EFEAE0] dark:border-[#1E3126] text-xs leading-relaxed text-[#3F4840] dark:text-[#C8C4B8]">
+                  <p className="mt-3 pt-3 border-t border-[#E7E7E9] dark:border-[#161616] text-xs leading-relaxed text-[#404040] dark:text-[#C7C7CC]">
                     <strong
                       className={
                         chosen === q.correctIndex
@@ -377,21 +377,21 @@ export function LessonView({
               onClick={handleSubmitQuiz}
               className={`rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
                 allAnswered
-                  ? 'bg-amber-700 text-[#FAF8F4] hover:bg-amber-600'
-                  : 'bg-[#E2DDD3] text-[#8A8377] cursor-not-allowed dark:bg-[#1C2D23] dark:text-[#6B786E]'
+                  ? 'bg-amber-700 text-[#FFFFFF] hover:bg-amber-600'
+                  : 'bg-[#E5E5EA] text-[#8A8377] cursor-not-allowed dark:bg-[#1F1F1F] dark:text-[#6B786E]'
               }`}
             >
               Periksa Jawaban
             </button>
           ) : (
             <div className="flex flex-wrap items-center gap-4">
-              <div className="text-sm font-semibold text-[#12271C] dark:text-[#F3F0E8] tabular-nums">
+              <div className="text-sm font-semibold text-[#0A0A0A] dark:text-[#F5F5F7] tabular-nums">
                 Nilai Kuis: {correctCount}/{lesson.quiz.length} ({quizPct}%)
               </div>
               <button
                 type="button"
                 onClick={handleResetQuiz}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D1C5] bg-white px-3.5 py-2 text-xs font-semibold text-[#12271C] hover:border-[#B45309] transition-colors whitespace-nowrap dark:border-[#2A4234] dark:bg-[#132018] dark:text-[#EAE3D5] dark:hover:border-amber-500"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#D6D6DB] bg-white px-3.5 py-2 text-xs font-semibold text-[#0A0A0A] hover:border-[#A87B1F] transition-colors whitespace-nowrap dark:border-[#262626] dark:bg-[#0B0B0B] dark:text-[#E8E8ED] dark:hover:border-amber-500"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Coba Lagi</span>
@@ -405,7 +405,7 @@ export function LessonView({
             className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
               isCompleted
                 ? 'border-emerald-600 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/45 dark:text-emerald-300 dark:border-emerald-500'
-                : 'border-[#12271C] bg-white text-[#12271C] hover:bg-[#12271C] hover:text-[#FAF8F4] dark:border-[#3A5A46] dark:bg-[#132018] dark:text-[#F3F0E8] dark:hover:bg-amber-700 dark:hover:border-amber-700'
+                : 'border-[#0A0A0A] bg-white text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-[#FFFFFF] dark:border-[#3E3E3E] dark:bg-[#0B0B0B] dark:text-[#F5F5F7] dark:hover:bg-amber-700 dark:hover:border-amber-700'
             }`}
           >
             <CheckCircle2 className="h-4 w-4" />
@@ -420,11 +420,11 @@ export function LessonView({
           <button
             type="button"
             onClick={() => onOpenLesson(prevLesson.id)}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#E2DDD3] bg-white px-4 py-3 text-left text-sm font-medium text-[#12271C] hover:border-[#B45309] transition-colors dark:border-[#23382C] dark:bg-[#132018] dark:text-[#F3F0E8] dark:hover:border-amber-500"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#E5E5EA] bg-white px-4 py-3 text-left text-sm font-medium text-[#0A0A0A] hover:border-[#A87B1F] transition-colors dark:border-[#1C1C1C] dark:bg-[#0B0B0B] dark:text-[#F5F5F7] dark:hover:border-amber-500"
           >
-            <ArrowLeft className="h-4 w-4 shrink-0 text-[#5E655E] dark:text-[#9AA398]" />
+            <ArrowLeft className="h-4 w-4 shrink-0 text-[#5F5F5F] dark:text-[#9A9A9A]" />
             <span>
-              <span className="block text-xs text-[#5E655E] dark:text-[#9AA398]">Sebelumnya</span>
+              <span className="block text-xs text-[#5F5F5F] dark:text-[#9A9A9A]">Sebelumnya</span>
               <span>
                 {prevLesson.number}. {prevLesson.title}
               </span>
@@ -438,10 +438,10 @@ export function LessonView({
           <button
             type="button"
             onClick={() => onOpenLesson(nextLesson.id)}
-            className="inline-flex items-center justify-between sm:justify-end gap-2 rounded-xl border border-[#12271C] bg-[#12271C] px-4 py-3 text-left sm:text-right text-sm font-semibold text-[#FAF8F4] hover:bg-[#1B3A2A] transition-colors dark:border-amber-700 dark:bg-amber-700 dark:hover:bg-amber-600"
+            className="inline-flex items-center justify-between sm:justify-end gap-2 rounded-xl border border-[#0A0A0A] bg-[#0A0A0A] px-4 py-3 text-left sm:text-right text-sm font-semibold text-[#FFFFFF] hover:bg-[#242424] transition-colors dark:border-amber-700 dark:bg-amber-700 dark:hover:bg-amber-600"
           >
             <span>
-              <span className="block text-xs font-normal text-[#D6D0C4] dark:text-amber-100">
+              <span className="block text-xs font-normal text-[#D2D2D7] dark:text-amber-100">
                 Modul Berikutnya
               </span>
               <span>

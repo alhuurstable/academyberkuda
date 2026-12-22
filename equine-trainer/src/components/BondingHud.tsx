@@ -61,7 +61,7 @@ export function BondingHud({
       <div className="flex flex-col gap-2">
         <div className="flex items-start justify-between gap-2 sm:gap-3">
           {/* Top-Left: 4-Step Bonding Trail */}
-          <div className="min-w-0 flex-1 sm:flex-none rounded-xl bg-[#09140E]/82 backdrop-blur-md border border-[#EAE3D5]/16 px-3 py-2 sm:px-3.5 sm:py-2.5 text-[#FAF8F4] sm:min-w-[320px]">
+          <div className="min-w-0 flex-1 sm:flex-none rounded-xl bg-[#000000]/82 backdrop-blur-md border border-[#E8E8ED]/16 px-3 py-2 sm:px-3.5 sm:py-2.5 text-[#FFFFFF] sm:min-w-[320px]">
             <div className="flex items-center justify-between gap-2 text-[11px] sm:text-xs">
               {STEPS.map((st, idx) => {
                 const done = idx + 1 < hud.stepIndex;
@@ -84,38 +84,38 @@ export function BondingHud({
               })}
             </div>
 
-            <div className="mt-2 h-1.5 w-full rounded-full bg-[#FAF8F4]/15 overflow-hidden">
+            <div className="mt-2 h-1.5 w-full rounded-full bg-[#FFFFFF]/15 overflow-hidden">
               <div
                 className="h-full bg-amber-500 transition-[width] duration-75"
                 style={{ width: `${hud.stepProgress}%` }}
               />
             </div>
 
-            <div className="mt-1.5 text-[11px] sm:text-xs text-[#E6E0D4] leading-snug">
+            <div className="mt-1.5 text-[11px] sm:text-xs text-[#E5E5EA] leading-snug">
               {hud.instruction}
             </div>
           </div>
 
           {/* Top-Right: Trust, Mood, Score & Utilities */}
           <div className="flex items-start gap-1.5 sm:gap-2 shrink-0">
-            <div className="hidden sm:flex rounded-xl bg-[#09140E]/82 backdrop-blur-md border border-[#EAE3D5]/16 px-3.5 py-2.5 text-[#FAF8F4] items-center gap-4 text-sm">
+            <div className="hidden sm:flex rounded-xl bg-[#000000]/82 backdrop-blur-md border border-[#E8E8ED]/16 px-3.5 py-2.5 text-[#FFFFFF] items-center gap-4 text-sm">
               <div>
-                <div className="text-[11px] text-[#BFB8AA]">Kepercayaan</div>
+                <div className="text-[11px] text-[#B8B8BD]">Kepercayaan</div>
                 <div className="font-mono-tabular font-semibold text-base leading-tight text-amber-300 inline-flex items-center gap-1">
                   <Heart className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                   <span>{hud.trust}%</span>
                 </div>
               </div>
-              <div className="h-7 w-px bg-[#FAF8F4]/15" />
+              <div className="h-7 w-px bg-[#FFFFFF]/15" />
               <div>
-                <div className="text-[11px] text-[#BFB8AA]">Suasana Kuda</div>
+                <div className="text-[11px] text-[#B8B8BD]">Suasana Kuda</div>
                 <div className="font-semibold text-sm leading-tight text-emerald-300">
                   {moodLabel}
                 </div>
               </div>
-              <div className="h-7 w-px bg-[#FAF8F4]/15" />
+              <div className="h-7 w-px bg-[#FFFFFF]/15" />
               <div>
-                <div className="text-[11px] text-[#BFB8AA]">Skor</div>
+                <div className="text-[11px] text-[#B8B8BD]">Skor</div>
                 <div className="font-mono-tabular font-semibold text-base leading-tight">
                   {hud.score.toLocaleString('id-ID')}
                 </div>
@@ -127,7 +127,7 @@ export function BondingHud({
                 type="button"
                 onClick={onToggleMute}
                 aria-label={muted ? 'Aktifkan suara' : 'Bisukan suara'}
-                className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-[#EAE3D5]/16 bg-[#09140E]/82 backdrop-blur-md text-[#FAF8F4] hover:border-amber-500/70 transition-colors"
+                className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-[#E8E8ED]/16 bg-[#000000]/82 backdrop-blur-md text-[#FFFFFF] hover:border-amber-500/70 transition-colors"
               >
                 {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
               </button>
@@ -135,7 +135,7 @@ export function BondingHud({
                 type="button"
                 onClick={onPause}
                 aria-label="Jeda latihan"
-                className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-[#EAE3D5]/16 bg-[#09140E]/82 backdrop-blur-md text-[#FAF8F4] hover:border-amber-500/70 transition-colors"
+                className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-[#E8E8ED]/16 bg-[#000000]/82 backdrop-blur-md text-[#FFFFFF] hover:border-amber-500/70 transition-colors"
               >
                 <Pause className="h-4 w-4" />
               </button>
@@ -144,13 +144,13 @@ export function BondingHud({
         </div>
 
         {/* Mobile Compact Trust Strip */}
-        <div className="flex sm:hidden items-center justify-between gap-2 rounded-lg bg-[#09140E]/82 backdrop-blur-md border border-[#EAE3D5]/16 px-3 py-1.5 text-[11px] text-[#FAF8F4]">
+        <div className="flex sm:hidden items-center justify-between gap-2 rounded-lg bg-[#000000]/82 backdrop-blur-md border border-[#E8E8ED]/16 px-3 py-1.5 text-[11px] text-[#FFFFFF]">
           <span className="font-mono-tabular text-amber-300">
             Kepercayaan <strong>{hud.trust}%</strong>
           </span>
-          <span className="text-[#BFB8AA]">·</span>
+          <span className="text-[#B8B8BD]">·</span>
           <span className="text-emerald-300">{moodLabel}</span>
-          <span className="text-[#BFB8AA]">·</span>
+          <span className="text-[#B8B8BD]">·</span>
           <span className="font-mono-tabular">
             Skor <strong>{hud.score.toLocaleString('id-ID')}</strong>
           </span>
@@ -164,7 +164,7 @@ export function BondingHud({
             <button
               type="button"
               {...holdProps}
-              className="touch-none select-none flex h-12 w-full sm:w-auto px-6 items-center justify-center gap-2 rounded-xl border border-amber-500/60 bg-amber-700 text-sm font-semibold text-[#FAF8F4] hover:bg-amber-600 active:bg-amber-600 transition-colors whitespace-nowrap"
+              className="touch-none select-none flex h-12 w-full sm:w-auto px-6 items-center justify-center gap-2 rounded-xl border border-amber-500/60 bg-amber-700 text-sm font-semibold text-[#FFFFFF] hover:bg-amber-600 active:bg-amber-600 transition-colors whitespace-nowrap"
             >
               <span>Tahan: Langkah Pelan</span>
               <ArrowRight className="h-4 w-4" />
@@ -177,7 +177,7 @@ export function BondingHud({
             <button
               type="button"
               {...holdProps}
-              className="touch-none select-none flex h-12 w-full sm:w-auto px-6 items-center justify-center gap-2 rounded-xl border border-amber-500/60 bg-amber-700 text-sm font-semibold text-[#FAF8F4] hover:bg-amber-600 active:bg-amber-600 transition-colors whitespace-nowrap"
+              className="touch-none select-none flex h-12 w-full sm:w-auto px-6 items-center justify-center gap-2 rounded-xl border border-amber-500/60 bg-amber-700 text-sm font-semibold text-[#FFFFFF] hover:bg-amber-600 active:bg-amber-600 transition-colors whitespace-nowrap"
             >
               <Hand className="h-4 w-4" />
               <span>Tahan: Usap Lembut</span>
@@ -187,14 +187,14 @@ export function BondingHud({
 
         {hud.step === 'FEED' && (
           <div className="pointer-events-auto flex w-full sm:w-auto flex-wrap items-center justify-center gap-2">
-            <div className="flex items-center gap-1.5 rounded-xl bg-[#09140E]/84 backdrop-blur-md border border-[#EAE3D5]/16 p-1">
+            <div className="flex items-center gap-1.5 rounded-xl bg-[#000000]/84 backdrop-blur-md border border-[#E8E8ED]/16 p-1">
               <button
                 type="button"
                 onClick={() => onSelectTreat('CARROT')}
                 className={`h-10 px-3.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
                   hud.selectedTreat === 'CARROT'
-                    ? 'bg-amber-600 text-[#FAF8F4]'
-                    : 'text-[#D6D0C4] hover:text-[#FAF8F4]'
+                    ? 'bg-amber-600 text-[#FFFFFF]'
+                    : 'text-[#D2D2D7] hover:text-[#FFFFFF]'
                 }`}
               >
                 Wortel
@@ -204,8 +204,8 @@ export function BondingHud({
                 onClick={() => onSelectTreat('APPLE')}
                 className={`h-10 px-3.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
                   hud.selectedTreat === 'APPLE'
-                    ? 'bg-amber-600 text-[#FAF8F4]'
-                    : 'text-[#D6D0C4] hover:text-[#FAF8F4]'
+                    ? 'bg-amber-600 text-[#FFFFFF]'
+                    : 'text-[#D2D2D7] hover:text-[#FFFFFF]'
                 }`}
               >
                 Apel
@@ -215,7 +215,7 @@ export function BondingHud({
             <button
               type="button"
               onClick={onQuickAction}
-              className="touch-none select-none flex h-12 px-5 items-center justify-center gap-2 rounded-xl border border-amber-500/60 bg-amber-700 text-sm font-semibold text-[#FAF8F4] hover:bg-amber-600 active:bg-amber-600 transition-colors whitespace-nowrap"
+              className="touch-none select-none flex h-12 px-5 items-center justify-center gap-2 rounded-xl border border-amber-500/60 bg-amber-700 text-sm font-semibold text-[#FFFFFF] hover:bg-amber-600 active:bg-amber-600 transition-colors whitespace-nowrap"
             >
               <span>
                 Suapi Kuda ({hud.treatsGiven}/{hud.treatsNeeded})
@@ -229,7 +229,7 @@ export function BondingHud({
             <button
               type="button"
               {...holdProps}
-              className="touch-none select-none flex h-12 w-full sm:w-auto px-6 items-center justify-center gap-2 rounded-xl border border-amber-500/60 bg-amber-700 text-sm font-semibold text-[#FAF8F4] hover:bg-amber-600 active:bg-amber-600 transition-colors whitespace-nowrap"
+              className="touch-none select-none flex h-12 w-full sm:w-auto px-6 items-center justify-center gap-2 rounded-xl border border-amber-500/60 bg-amber-700 text-sm font-semibold text-[#FFFFFF] hover:bg-amber-600 active:bg-amber-600 transition-colors whitespace-nowrap"
             >
               <ArrowUp className="h-4 w-4" />
               <span>Tahan: Naik ke Pelana</span>

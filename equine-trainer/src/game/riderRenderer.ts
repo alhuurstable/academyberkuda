@@ -70,7 +70,7 @@ export function renderRiderScene(
   ctx.rotate(camTilt);
   ctx.translate(-width * 0.5, -horizonY);
 
-  // 1. Golden-hour atmospheric sky matching HORAS landing imagery
+  // 1. Golden-hour atmospheric sky matching Academy Berkuda landing imagery
   const skyGrad = ctx.createLinearGradient(0, -30, 0, horizonY + 12);
   skyGrad.addColorStop(0, '#2B4249');
   skyGrad.addColorStop(0.35, '#647C7A');
@@ -106,9 +106,9 @@ export function renderRiderScene(
 
   // 2. Estate pasture ground plane
   const turfGrad = ctx.createLinearGradient(0, horizonY, 0, height + 40);
-  turfGrad.addColorStop(0, '#446346');
-  turfGrad.addColorStop(0.24, '#244A31');
-  turfGrad.addColorStop(1, '#0F2217');
+  turfGrad.addColorStop(0, '#464646');
+  turfGrad.addColorStop(0.24, '#2E2E2E');
+  turfGrad.addColorStop(1, '#141414');
   ctx.fillStyle = turfGrad;
   ctx.fillRect(-40, horizonY, width + 80, height - horizonY + 60);
 
@@ -196,7 +196,7 @@ export function renderRiderScene(
             const h = Math.max(12, base.y - top.y);
             ctx.save();
             ctx.globalAlpha = Math.max(0.32, 1 - tLoc.z / (farZ * 1.15));
-            drawPineTree(ctx, base.x, base.y, h, '#173022', '#2D5239');
+            drawPineTree(ctx, base.x, base.y, h, '#1E1E1E', '#353535');
             ctx.restore();
           },
         });
@@ -336,8 +336,8 @@ function drawRiderHills(
   scrollPx: number
 ): void {
   const grad = ctx.createLinearGradient(0, horizonY - 38, 0, horizonY);
-  grad.addColorStop(0, '#2F4D3D');
-  grad.addColorStop(1, '#446848');
+  grad.addColorStop(0, '#343434');
+  grad.addColorStop(1, '#494949');
   ctx.fillStyle = grad;
   ctx.beginPath();
   ctx.moveTo(-40, horizonY + 4);
@@ -427,7 +427,7 @@ function drawPerspectiveTrack(
   quads.sort((q1, q2) => q2.midZ - q1.midZ);
 
   for (const q of quads) {
-    ctx.fillStyle = q.striped ? '#335D3E' : '#2C5336';
+    ctx.fillStyle = q.striped ? '#3D3D3D' : '#353535';
     ctx.beginPath();
     ctx.moveTo(q.sL0.x, q.sL0.y);
     ctx.lineTo(q.sR0.x, q.sR0.y);
@@ -483,7 +483,7 @@ function drawPerspectiveGate(
     gate.state === 'CLEARED'
       ? '#10B981'
       : isNext
-        ? '#F59E0B'
+        ? '#D4AF5A'
         : '#991B1B';
 
   ctx.save();
@@ -502,7 +502,7 @@ function drawPerspectiveGate(
   const drawPost = (base: Vec2, top: Vec2, flipFlag: number) => {
     const postH = Math.max(8, base.y - top.y);
     const poleW = Math.max(2.2, postH * 0.085);
-    ctx.strokeStyle = '#F5EFE2';
+    ctx.strokeStyle = '#F5F5F7';
     ctx.lineWidth = poleW;
     ctx.lineCap = 'round';
     ctx.beginPath();
@@ -564,7 +564,7 @@ function drawPerspectiveCone(
   ctx.closePath();
   ctx.fill();
 
-  ctx.fillStyle = '#F5EFE2';
+  ctx.fillStyle = '#F5F5F7';
   ctx.beginPath();
   ctx.moveTo(base.x - w * 0.43, base.y - h * 0.36);
   ctx.lineTo(base.x - w * 0.28, base.y - h * 0.62);
@@ -597,7 +597,7 @@ function drawPerspectiveFinish(
 
   ctx.save();
   const bannerDrop = (lBase.y - lTop.y) * 0.25;
-  ctx.fillStyle = '#0D2116';
+  ctx.fillStyle = '#131313';
   ctx.beginPath();
   ctx.moveTo(lTop.x, lTop.y);
   ctx.lineTo(rTop.x, rTop.y);
@@ -610,7 +610,7 @@ function drawPerspectiveFinish(
   ctx.lineWidth = 1.5;
   ctx.stroke();
 
-  ctx.strokeStyle = '#F5EFE2';
+  ctx.strokeStyle = '#F5F5F7';
   ctx.lineWidth = Math.max(3, (lBase.y - lTop.y) * 0.06);
   ctx.beginPath();
   ctx.moveTo(lBase.x, lBase.y);
@@ -661,7 +661,7 @@ function drawFirstPersonHorse(
   ctx.scale(scale, scale);
 
   // Subtle pommel & cream saddle pad rim at bottom
-  ctx.fillStyle = '#F5EFE2';
+  ctx.fillStyle = '#F5F5F7';
   ctx.beginPath();
   ctx.ellipse(0, -10, 128, 36, 0, Math.PI, Math.PI * 2);
   ctx.fill();
@@ -811,7 +811,7 @@ function drawFirstPersonHorse(
   const rightPullOffset = Math.max(0, steerInput) * 18;
 
   // Left Rein
-  ctx.strokeStyle = steerInput < -0.15 ? '#F59E0B' : '#26140A';
+  ctx.strokeStyle = steerInput < -0.15 ? '#D4AF5A' : '#26140A';
   ctx.lineWidth = steerInput < -0.15 ? 5 : 4;
   ctx.lineCap = 'round';
   ctx.beginPath();
@@ -820,7 +820,7 @@ function drawFirstPersonHorse(
   ctx.stroke();
 
   // Right Rein
-  ctx.strokeStyle = steerInput > 0.15 ? '#F59E0B' : '#26140A';
+  ctx.strokeStyle = steerInput > 0.15 ? '#D4AF5A' : '#26140A';
   ctx.lineWidth = steerInput > 0.15 ? 5 : 4;
   ctx.beginPath();
   ctx.moveTo(104, 10 + rightPullOffset);
@@ -837,7 +837,7 @@ function drawFirstPersonHorse(
     ctx.ellipse(0, 0, 14, 11, 0, 0, Math.PI * 2);
     ctx.fill();
     // Forest green cuff of show jacket
-    ctx.fillStyle = '#133122';
+    ctx.fillStyle = '#1C1C1C';
     ctx.fillRect(-10, 6, 20, 22);
     ctx.restore();
   };
@@ -870,14 +870,14 @@ function drawRiderFloatingCues(
       ? '#6EE7B7'
       : latest.tone === 'warn'
         ? '#FCA5A5'
-        : '#FCD34D';
+        : '#E6C97A';
   ctx.fillText(latest.text, width * 0.5, sy);
 
   if (latest.subtext) {
     ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
     ctx.fillStyle = 'rgba(7, 14, 10, 0.8)';
     ctx.fillText(latest.subtext, width * 0.5 + 1, sy + 18.5);
-    ctx.fillStyle = '#FAF8F4';
+    ctx.fillStyle = '#FFFFFF';
     ctx.fillText(latest.subtext, width * 0.5, sy + 17);
   }
   ctx.restore();

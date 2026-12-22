@@ -202,7 +202,7 @@ export function drawTaperedSegment(
 }
 
 /**
- * Draw subtle cinematic edge vignette matching HORAS's dark-editorial landing page.
+ * Draw subtle cinematic edge vignette matching Academy Berkuda's dark-editorial landing page.
  */
 export function drawAtmosphericVignette(
   ctx: CanvasRenderingContext2D,

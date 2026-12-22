@@ -80,7 +80,7 @@ function drawLeg(
   ctx.save();
   ctx.translate(leg.hoof.x, leg.hoof.y);
   ctx.rotate(leg.hoofAngle);
-  ctx.fillStyle = leg.isStance ? '#B45309' : '#181310';
+  ctx.fillStyle = leg.isStance ? '#A87B1F' : '#181310';
   ctx.beginPath();
   ctx.moveTo(-3.4, 1.5);
   ctx.lineTo(-2.5, -3.2);
@@ -177,14 +177,14 @@ export function GaitVisualizer({ darkMode = false }: GaitVisualizerProps) {
 
       // Clean arena study background matched to theme
       const isDark = s.darkMode;
-      ctx.fillStyle = isDark ? '#0F1B14' : '#F2EFE8';
+      ctx.fillStyle = isDark ? '#050505' : '#EDEDEF';
       ctx.fillRect(0, 0, cssW, cssH);
 
       const groundY = cssH - 40;
-      ctx.fillStyle = isDark ? '#1A2B20' : '#DFD5C3';
+      ctx.fillStyle = isDark ? '#1D1D1D' : '#DFD5C3';
       ctx.fillRect(0, groundY, cssW, cssH - groundY);
 
-      ctx.strokeStyle = isDark ? '#2B4434' : '#C9BBA3';
+      ctx.strokeStyle = isDark ? '#2F2F2F' : '#C9BBA3';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(0, groundY);
@@ -192,7 +192,7 @@ export function GaitVisualizer({ darkMode = false }: GaitVisualizerProps) {
       ctx.stroke();
 
       // Gentle scrolling track markers to convey forward motion
-      ctx.fillStyle = isDark ? '#2E4736' : '#B8A88C';
+      ctx.fillStyle = isDark ? '#313131' : '#B8A88C';
       const scroll = (s.time * (s.gait === 'WALK' ? 40 : s.gait === 'TROT' ? 88 : s.gait === 'CANTER' ? 125 : 175)) % 64;
       for (let x = -scroll; x < cssW + 64; x += 64) {
         ctx.fillRect(x, groundY + 12, 22, 3);
@@ -293,7 +293,7 @@ export function GaitVisualizer({ darkMode = false }: GaitVisualizerProps) {
       ctx.restore();
 
       // Saddle pad + near legs
-      ctx.fillStyle = '#F7F3EA';
+      ctx.fillStyle = '#F0F0F2';
       ctx.fillRect(-15, -63 - arch * 0.85, 26, 11);
       ctx.fillStyle = '#3F2010';
       ctx.beginPath();
@@ -326,19 +326,19 @@ export function GaitVisualizer({ darkMode = false }: GaitVisualizerProps) {
   const meta = GAIT_DESCRIPTIONS[gait];
 
   return (
-    <div className="rounded-xl border border-[#E2DDD3] bg-white p-5 sm:p-6 dark:border-[#23382C] dark:bg-[#132018]">
+    <div className="rounded-xl border border-[#E5E5EA] bg-white p-5 sm:p-6 dark:border-[#1C1C1C] dark:bg-[#0B0B0B]">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
-          <h4 className="text-base font-semibold text-[#12271C] dark:text-[#F3F0E8]">
+          <h4 className="text-base font-semibold text-[#0A0A0A] dark:text-[#F5F5F7]">
             Laboratorium Gerak Kuda (Interaktif)
           </h4>
-          <p className="text-xs text-[#5E655E] dark:text-[#9AA398]">
+          <p className="text-xs text-[#5F5F5F] dark:text-[#9A9A9A]">
             Pilih gaya langkah untuk melihat kuku yang sedang menapak tanah (kuning keemasan).
           </p>
         </div>
 
         {/* Interactive Gait Selector */}
-        <div className="inline-flex rounded-lg bg-[#F2EFE8] p-1 border border-[#E2DDD3] gap-0.5 self-start dark:bg-[#0F1B14] dark:border-[#23382C]">
+        <div className="inline-flex rounded-lg bg-[#EDEDEF] p-1 border border-[#E5E5EA] gap-0.5 self-start dark:bg-[#050505] dark:border-[#1C1C1C]">
           {GAIT_ORDER.map((g) => (
             <button
               key={g}
@@ -346,8 +346,8 @@ export function GaitVisualizer({ darkMode = false }: GaitVisualizerProps) {
               onClick={() => setGait(g)}
               className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
                 gait === g
-                  ? 'bg-[#12271C] text-[#FAF8F4] dark:bg-amber-700 dark:text-[#FAF8F4]'
-                  : 'text-[#4A534B] hover:text-[#12271C] dark:text-[#B9C1B6] dark:hover:text-[#F3F0E8]'
+                  ? 'bg-[#0A0A0A] text-[#FFFFFF] dark:bg-amber-700 dark:text-[#FFFFFF]'
+                  : 'text-[#4B4B4B] hover:text-[#0A0A0A] dark:text-[#BCBCBC] dark:hover:text-[#F5F5F7]'
               }`}
             >
               {g === 'WALK'
@@ -362,7 +362,7 @@ export function GaitVisualizer({ darkMode = false }: GaitVisualizerProps) {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-[#E8E3D9] dark:border-[#23382C]">
+      <div className="overflow-hidden rounded-xl border border-[#E8E8ED] dark:border-[#1C1C1C]">
         <canvas
           ref={canvasRef}
           className="block h-[220px] sm:h-[250px] w-full"
@@ -371,12 +371,12 @@ export function GaitVisualizer({ darkMode = false }: GaitVisualizerProps) {
       </div>
 
       {/* Controls & Live Stance Readout */}
-      <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E8E3D9] dark:border-[#1E3126]">
+      <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E8E8ED] dark:border-[#161616]">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setPlaying((p) => !p)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D8D1C5] bg-[#FAF9F6] text-xs font-semibold text-[#12271C] hover:border-[#B45309] transition-colors whitespace-nowrap dark:border-[#2A4234] dark:bg-[#16251C] dark:text-[#EAE3D5] dark:hover:border-amber-500"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D6D6DB] bg-[#FAFAFA] text-xs font-semibold text-[#0A0A0A] hover:border-[#A87B1F] transition-colors whitespace-nowrap dark:border-[#262626] dark:bg-[#0D0D0D] dark:text-[#E8E8ED] dark:hover:border-amber-500"
           >
             {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
             <span>{playing ? 'Jeda' : 'Putar'}</span>
@@ -387,7 +387,7 @@ export function GaitVisualizer({ darkMode = false }: GaitVisualizerProps) {
             className={`px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors whitespace-nowrap ${
               slowMo
                 ? 'bg-amber-700 border-amber-700 text-white'
-                : 'border-[#D8D1C5] bg-[#FAF9F6] text-[#12271C] hover:border-[#B45309] dark:border-[#2A4234] dark:bg-[#16251C] dark:text-[#EAE3D5] dark:hover:border-amber-500'
+                : 'border-[#D6D6DB] bg-[#FAFAFA] text-[#0A0A0A] hover:border-[#A87B1F] dark:border-[#262626] dark:bg-[#0D0D0D] dark:text-[#E8E8ED] dark:hover:border-amber-500'
             }`}
           >
             {slowMo ? 'Lambat 0.45×' : 'Kecepatan Normal'}
@@ -400,8 +400,8 @@ export function GaitVisualizer({ darkMode = false }: GaitVisualizerProps) {
             }}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors whitespace-nowrap ${
               soundOn
-                ? 'bg-[#12271C] border-[#12271C] text-[#FAF8F4] dark:bg-emerald-800 dark:border-emerald-600'
-                : 'border-[#D8D1C5] bg-[#FAF9F6] text-[#12271C] hover:border-[#B45309] dark:border-[#2A4234] dark:bg-[#16251C] dark:text-[#EAE3D5] dark:hover:border-amber-500'
+                ? 'bg-[#0A0A0A] border-[#0A0A0A] text-[#FFFFFF] dark:bg-emerald-800 dark:border-emerald-600'
+                : 'border-[#D6D6DB] bg-[#FAFAFA] text-[#0A0A0A] hover:border-[#A87B1F] dark:border-[#262626] dark:bg-[#0D0D0D] dark:text-[#E8E8ED] dark:hover:border-amber-500'
             }`}
           >
             {soundOn ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
@@ -411,7 +411,7 @@ export function GaitVisualizer({ darkMode = false }: GaitVisualizerProps) {
 
         {/* Live Footfall Readout */}
         <div className="flex items-center gap-1.5 text-[11px] font-mono-tabular">
-          <span className="font-sans text-[#5E655E] dark:text-[#9AA398] mr-1">Menapak:</span>
+          <span className="font-sans text-[#5F5F5F] dark:text-[#9A9A9A] mr-1">Menapak:</span>
           {[
             { key: 'backFar' as const, label: 'LH' },
             { key: 'backNear' as const, label: 'RH' },
@@ -423,7 +423,7 @@ export function GaitVisualizer({ darkMode = false }: GaitVisualizerProps) {
               className={`px-2 py-0.5 rounded font-semibold transition-colors ${
                 stanceState[foot.key]
                   ? 'bg-amber-600 text-white'
-                  : 'bg-[#F2EFE8] text-[#7A827A] dark:bg-[#0F1B14] dark:text-[#728075]'
+                  : 'bg-[#EDEDEF] text-[#7A827A] dark:bg-[#050505] dark:text-[#728075]'
               }`}
             >
               {foot.label}
@@ -435,16 +435,16 @@ export function GaitVisualizer({ darkMode = false }: GaitVisualizerProps) {
       {/* Concise Gait Summary */}
       <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
         <div>
-          <div className="text-[#5E655E] dark:text-[#9AA398]">Ketukan</div>
-          <div className="mt-0.5 font-semibold text-[#12271C] dark:text-[#F3F0E8]">{meta.beats}</div>
+          <div className="text-[#5F5F5F] dark:text-[#9A9A9A]">Ketukan</div>
+          <div className="mt-0.5 font-semibold text-[#0A0A0A] dark:text-[#F5F5F7]">{meta.beats}</div>
         </div>
         <div>
-          <div className="text-[#5E655E] dark:text-[#9AA398]">Rasa Gerakan</div>
-          <div className="mt-0.5 text-[#354037] dark:text-[#C8C4B8]">{meta.feel}</div>
+          <div className="text-[#5F5F5F] dark:text-[#9A9A9A]">Rasa Gerakan</div>
+          <div className="mt-0.5 text-[#363636] dark:text-[#C7C7CC]">{meta.feel}</div>
         </div>
         <div>
-          <div className="text-[#5E655E] dark:text-[#9AA398]">Posisi Penunggang</div>
-          <div className="mt-0.5 text-[#354037] dark:text-[#C8C4B8]">{meta.posture}</div>
+          <div className="text-[#5F5F5F] dark:text-[#9A9A9A]">Posisi Penunggang</div>
+          <div className="mt-0.5 text-[#363636] dark:text-[#C7C7CC]">{meta.posture}</div>
         </div>
       </div>
     </div>

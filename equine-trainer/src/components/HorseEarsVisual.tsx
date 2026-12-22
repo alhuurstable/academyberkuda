@@ -104,7 +104,7 @@ function EarSilhouette({ mood }: { mood: EarMood }) {
       {/* White blaze hint */}
       <path
         d="M 70 50 L 38 82 L 43 85 L 74 54 Z"
-        fill="#F5EFE6"
+        fill="#EDEDEF"
         opacity="0.55"
       />
 
@@ -160,7 +160,7 @@ function EarSilhouette({ mood }: { mood: EarMood }) {
         <path
           d="M 112 22 A 10 10 0 0 1 120 30"
           fill="none"
-          stroke="#D97706"
+          stroke="#B8892A"
           strokeWidth="2"
           strokeLinecap="round"
         />
@@ -175,12 +175,12 @@ export function HorseEarsVisual() {
     EAR_STATES.find((state) => state.id === selected) ?? EAR_STATES[0];
 
   return (
-    <div className="rounded-xl border border-[#E2DDD3] bg-white p-5 sm:p-6 dark:border-[#23382C] dark:bg-[#132018]">
+    <div className="rounded-xl border border-[#E5E5EA] bg-white p-5 sm:p-6 dark:border-[#1C1C1C] dark:bg-[#0B0B0B]">
       <div className="mb-4">
-        <h3 className="text-base font-semibold text-[#12271C] dark:text-[#F3F0E8]">
+        <h3 className="text-base font-semibold text-[#0A0A0A] dark:text-[#F5F5F7]">
           Panduan Visual Ekspresi Telinga Kuda
         </h3>
-        <p className="text-xs text-[#5E655E] dark:text-[#9AA398]">
+        <p className="text-xs text-[#5F5F5F] dark:text-[#9A9A9A]">
           Pilih kondisi telinga untuk mengenali perasaan kuda dan sikap yang tepat.
         </p>
       </div>
@@ -195,12 +195,12 @@ export function HorseEarsVisual() {
               onClick={() => setSelected(state.id)}
               className={`flex flex-col items-center rounded-xl border p-3.5 text-center transition-colors ${
                 isSelected
-                  ? 'border-[#12271C] bg-[#F5F2EB] dark:border-amber-500 dark:bg-[#192D21]'
-                  : 'border-[#E8E3D9] bg-[#FAF9F6] hover:border-[#B45309] dark:border-[#23382C] dark:bg-[#0F1B14] dark:hover:border-amber-500/60'
+                  ? 'border-[#0A0A0A] bg-[#F0F0F2] dark:border-amber-500 dark:bg-[#1D1D1D]'
+                  : 'border-[#E8E8ED] bg-[#FAFAFA] hover:border-[#A87B1F] dark:border-[#1C1C1C] dark:bg-[#050505] dark:hover:border-amber-500/60'
               }`}
             >
               <EarSilhouette mood={state.id} />
-              <div className="mt-2 text-sm font-semibold text-[#12271C] dark:text-[#F3F0E8]">
+              <div className="mt-2 text-sm font-semibold text-[#0A0A0A] dark:text-[#F5F5F7]">
                 {state.label}
               </div>
               <div className={`text-[11px] font-medium ${state.toneClass}`}>
@@ -211,17 +211,17 @@ export function HorseEarsVisual() {
         })}
       </div>
 
-      <div className="mt-4 pt-4 border-t border-[#E8E3D9] dark:border-[#1E3126] grid grid-cols-1 sm:grid-cols-12 gap-3">
+      <div className="mt-4 pt-4 border-t border-[#E8E8ED] dark:border-[#161616] grid grid-cols-1 sm:grid-cols-12 gap-3">
         <div className="sm:col-span-7">
           <div className={`text-xs font-semibold ${active.toneClass}`}>
             {active.signal}
           </div>
-          <p className="mt-1 text-sm leading-relaxed text-[#3F4840] dark:text-[#C8C4B8]">
+          <p className="mt-1 text-sm leading-relaxed text-[#404040] dark:text-[#C7C7CC]">
             {active.meaning}
           </p>
         </div>
-        <div className="sm:col-span-5 rounded-lg bg-[#F5F2EB] p-3.5 text-xs leading-relaxed text-[#354037] dark:bg-[#0F1B14] dark:text-[#C8C4B8]">
-          <strong className="block text-[#12271C] dark:text-amber-300 mb-1">
+        <div className="sm:col-span-5 rounded-lg bg-[#F0F0F2] p-3.5 text-xs leading-relaxed text-[#363636] dark:bg-[#050505] dark:text-[#C7C7CC]">
+          <strong className="block text-[#0A0A0A] dark:text-amber-300 mb-1">
             Tindakan Terbaik
           </strong>
           {active.action}

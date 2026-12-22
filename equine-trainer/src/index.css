@@ -1,4 +1,12 @@
 @import "tailwindcss";
+@theme {
+  --color-amber-50: #FBF6E8; --color-amber-100: #F6ECD0; --color-amber-200: #EFDCA6; --color-amber-300: #E6C97A;
+  --color-amber-400: #D4AF5A; --color-amber-500: #C19A3F; --color-amber-600: #A87B1F; --color-amber-700: #8A6414;
+  --color-amber-800: #6B4D10; --color-amber-900: #4D380C; --color-amber-950: #2A1F06;
+  --color-orange-300: #E6C97A; --color-orange-500: #C19A3F;
+  --color-emerald-50:#FBF6E8; --color-emerald-200:#EFDCA6; --color-emerald-300:#E6C97A; --color-emerald-400:#D4AF5A; --color-emerald-500:#C19A3F; --color-emerald-600:#A87B1F; --color-emerald-700:#8A6414;
+  --color-emerald-800: #1F1F1F; --color-emerald-900: #141414; --color-emerald-950: #0A0A0A;
+}
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {

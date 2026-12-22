@@ -89,22 +89,22 @@ export function TitleScreen({
   const bondingBestStars = progress.bestStars['bonding-dasar'] ?? 0;
 
   return (
-    <div className="absolute inset-0 z-20 overflow-y-auto bg-gradient-to-r from-[#070E0A]/92 via-[#09140E]/72 to-[#09140E]/20">
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070E0A]/80 via-transparent to-[#070E0A]/45" />
+    <div className="absolute inset-0 z-20 overflow-y-auto bg-gradient-to-r from-[#000000]/92 via-[#000000]/72 to-[#000000]/20">
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#000000]/80 via-transparent to-[#000000]/45" />
 
       <div className="relative min-h-full flex flex-col justify-between gap-5 p-4 sm:p-8 lg:px-12 lg:py-9">
-        {/* Top Bar matching HORAS Landing Header */}
+        {/* Top Bar matching Academy Berkuda Landing Header */}
         <header className="flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={onBackToAcademy}
             className="flex flex-col items-start text-left focus-visible:outline-2 focus-visible:outline-amber-400 rounded-sm"
           >
-            <span className="font-display text-xl sm:text-2xl font-bold tracking-tight leading-none text-[#FAF8F4]">
-              HORAS
+            <span className="font-display text-xl sm:text-2xl font-bold tracking-tight leading-none text-[#FFFFFF]">
+              Academy Berkuda
             </span>
-            <span className="mt-1 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#EAE3D5]/80">
-              Horseman Academy and Society
+            <span className="mt-1 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#E8E8ED]/80">
+              Al-Huur Stable, Kab. Bandung
             </span>
           </button>
 
@@ -113,7 +113,7 @@ export function TitleScreen({
               <button
                 type="button"
                 onClick={onBackToAcademy}
-                className="inline-flex h-10 sm:h-11 items-center gap-1.5 rounded-lg border border-[#FAF8F4]/18 bg-[#09140E]/78 backdrop-blur-md px-3.5 text-xs sm:text-sm font-semibold text-[#FAF8F4] hover:border-amber-500/70 hover:text-amber-300 transition-colors whitespace-nowrap"
+                className="inline-flex h-10 sm:h-11 items-center gap-1.5 rounded-lg border border-[#FFFFFF]/18 bg-[#000000]/78 backdrop-blur-md px-3.5 text-xs sm:text-sm font-semibold text-[#FFFFFF] hover:border-amber-500/70 hover:text-amber-300 transition-colors whitespace-nowrap"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span className="hidden sm:inline">Akademi</span>
@@ -127,7 +127,7 @@ export function TitleScreen({
                   darkMode ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'
                 }
                 title={darkMode ? 'Mode Terang' : 'Mode Gelap'}
-                className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg border border-[#FAF8F4]/18 bg-[#09140E]/78 backdrop-blur-md text-[#FAF8F4] hover:border-amber-500/70 hover:text-amber-300 transition-colors focus-visible:outline-2 focus-visible:outline-amber-400"
+                className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg border border-[#FFFFFF]/18 bg-[#000000]/78 backdrop-blur-md text-[#FFFFFF] hover:border-amber-500/70 hover:text-amber-300 transition-colors focus-visible:outline-2 focus-visible:outline-amber-400"
               >
                 {darkMode ? (
                   <Sun className="h-4 w-4" />
@@ -140,7 +140,7 @@ export function TitleScreen({
               type="button"
               onClick={onToggleMute}
               aria-label={muted ? 'Aktifkan suara' : 'Bisukan suara'}
-              className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg border border-[#FAF8F4]/18 bg-[#09140E]/78 backdrop-blur-md text-[#FAF8F4] hover:border-amber-500/70 hover:text-amber-300 transition-colors focus-visible:outline-2 focus-visible:outline-amber-400"
+              className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg border border-[#FFFFFF]/18 bg-[#000000]/78 backdrop-blur-md text-[#FFFFFF] hover:border-amber-500/70 hover:text-amber-300 transition-colors focus-visible:outline-2 focus-visible:outline-amber-400"
             >
               {muted ? (
                 <VolumeX className="h-4 w-4" />
@@ -156,10 +156,10 @@ export function TitleScreen({
           <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-amber-300/95">
             {activeTab.kicker}
           </div>
-          <h1 className="mt-2 font-display text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06] text-[#FAF8F4] text-balance">
+          <h1 className="mt-2 font-display text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06] text-[#FFFFFF] text-balance">
             {activeHeadline}
           </h1>
-          <p className="mt-2.5 text-xs sm:text-base text-[#E6DFD1] leading-relaxed max-w-lg text-balance">
+          <p className="mt-2.5 text-xs sm:text-base text-[#E5E5EA] leading-relaxed max-w-lg text-balance">
             {mode === 'BONDING'
               ? 'Bangun kepercayaan sebelum berkendara: dekati kuda dengan tenang, usap wajahnya, beri makan wortel atau apel, lalu naik ke pelana.'
               : mode === 'SIDE'
@@ -171,7 +171,7 @@ export function TitleScreen({
 
           {/* Underline Mode Selector matching TopNav language */}
           <div
-            className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-[#FAF8F4]/16"
+            className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-[#FFFFFF]/16"
             role="tablist"
             aria-label="Pilih mode latihan berkuda"
           >
@@ -186,8 +186,8 @@ export function TitleScreen({
                   onClick={() => onSelectMode(tab.id)}
                   className={`relative pb-2.5 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
                     active
-                      ? 'text-[#FAF8F4]'
-                      : 'text-[#EAE3D5]/65 hover:text-[#FAF8F4]'
+                      ? 'text-[#FFFFFF]'
+                      : 'text-[#E8E8ED]/65 hover:text-[#FFFFFF]'
                   }`}
                 >
                   <span>{tab.label}</span>
@@ -202,7 +202,7 @@ export function TitleScreen({
           {/* Translucent Glass Level Cards */}
           {mode === 'BONDING' ? (
             <div className="mt-4 max-w-md">
-              <div className="rounded-xl p-3.5 sm:p-4 bg-[#09140E]/78 backdrop-blur-md border border-amber-500/70 text-[#FAF8F4]">
+              <div className="rounded-xl p-3.5 sm:p-4 bg-[#000000]/78 backdrop-blur-md border border-amber-500/70 text-[#FFFFFF]">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-sm font-semibold">
                     01. Bonding &amp; Kepercayaan Kuda
@@ -222,7 +222,7 @@ export function TitleScreen({
                         className={`h-3.5 w-3.5 ${
                           n <= bondingBestStars
                             ? 'fill-amber-400 text-amber-400'
-                            : 'text-[#FAF8F4]/25'
+                            : 'text-[#FFFFFF]/25'
                         }`}
                       />
                     ))}
@@ -250,8 +250,8 @@ export function TitleScreen({
                     onClick={() => onSelectSideLevel(lvl.id)}
                     className={`text-left rounded-xl p-3 sm:p-3.5 border backdrop-blur-md transition-colors focus-visible:outline-2 focus-visible:outline-amber-400 ${
                       selected
-                        ? 'bg-[#0D1E15]/88 border-amber-500/80 text-[#FAF8F4]'
-                        : 'bg-[#09140E]/72 border-[#FAF8F4]/15 text-[#D6D0C4] hover:border-[#FAF8F4]/35 hover:text-[#FAF8F4]'
+                        ? 'bg-[#121212]/88 border-amber-500/80 text-[#FFFFFF]'
+                        : 'bg-[#000000]/72 border-[#FFFFFF]/15 text-[#D2D2D7] hover:border-[#FFFFFF]/35 hover:text-[#FFFFFF]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -273,7 +273,7 @@ export function TitleScreen({
                             className={`h-3 w-3 ${
                               n <= bestStars
                                 ? 'fill-amber-400 text-amber-400'
-                                : 'text-[#FAF8F4]/25'
+                                : 'text-[#FFFFFF]/25'
                             }`}
                           />
                         ))}
@@ -287,12 +287,12 @@ export function TitleScreen({
                             className={`h-3.5 w-3.5 ${
                               n <= bestStars
                                 ? 'fill-amber-400 text-amber-400'
-                                : 'text-[#FAF8F4]/25'
+                                : 'text-[#FFFFFF]/25'
                             }`}
                           />
                         ))}
                       </span>
-                      <span className="font-mono-tabular text-[#E6DFD1]">
+                      <span className="font-mono-tabular text-[#E5E5EA]">
                         {bestScore > 0 ? bestScore.toLocaleString('id-ID') : 'Baru'}
                       </span>
                     </div>
@@ -321,8 +321,8 @@ export function TitleScreen({
                     onClick={() => onSelectDroneLevel(lvl.id)}
                     className={`text-left rounded-xl p-3 sm:p-3.5 border backdrop-blur-md transition-colors focus-visible:outline-2 focus-visible:outline-amber-400 ${
                       selected
-                        ? 'bg-[#0D1E15]/88 border-amber-500/80 text-[#FAF8F4]'
-                        : 'bg-[#09140E]/72 border-[#FAF8F4]/15 text-[#D6D0C4] hover:border-[#FAF8F4]/35 hover:text-[#FAF8F4]'
+                        ? 'bg-[#121212]/88 border-amber-500/80 text-[#FFFFFF]'
+                        : 'bg-[#000000]/72 border-[#FFFFFF]/15 text-[#D2D2D7] hover:border-[#FFFFFF]/35 hover:text-[#FFFFFF]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -342,7 +342,7 @@ export function TitleScreen({
                             className={`h-3 w-3 ${
                               n <= bestStars
                                 ? 'fill-amber-400 text-amber-400'
-                                : 'text-[#FAF8F4]/25'
+                                : 'text-[#FFFFFF]/25'
                             }`}
                           />
                         ))}
@@ -356,12 +356,12 @@ export function TitleScreen({
                             className={`h-3.5 w-3.5 ${
                               n <= bestStars
                                 ? 'fill-amber-400 text-amber-400'
-                                : 'text-[#FAF8F4]/25'
+                                : 'text-[#FFFFFF]/25'
                             }`}
                           />
                         ))}
                       </span>
-                      <span className="font-mono-tabular text-[#E6DFD1]">
+                      <span className="font-mono-tabular text-[#E5E5EA]">
                         {bestScore > 0 ? bestScore.toLocaleString('id-ID') : 'Baru'}
                       </span>
                     </div>
@@ -376,21 +376,21 @@ export function TitleScreen({
             <button
               type="button"
               onClick={onStart}
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-lg bg-amber-700 px-7 py-3.5 text-sm sm:text-base font-semibold text-[#FAF8F4] hover:bg-amber-600 active:translate-y-px transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-amber-300"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-lg bg-amber-700 px-7 py-3.5 text-sm sm:text-base font-semibold text-[#FFFFFF] hover:bg-amber-600 active:translate-y-px transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-amber-300"
             >
               <Play className="h-4 w-4 fill-current" />
               <span>Mulai Latihan</span>
             </button>
 
-            <div className="text-xs sm:text-sm text-[#EAE3D5]/85">
-              <div className="font-medium text-[#FAF8F4]">Fokus Latihan</div>
+            <div className="text-xs sm:text-sm text-[#E8E8ED]/85">
+              <div className="font-medium text-[#FFFFFF]">Fokus Latihan</div>
               <div className="text-[#C8C2B4]">{activeFocus}</div>
             </div>
           </div>
         </div>
 
         {/* Single flat control-hint line */}
-        <footer className="text-xs sm:text-sm text-[#E6DFD1]/80 font-medium tracking-wide">
+        <footer className="text-xs sm:text-sm text-[#E5E5EA]/80 font-medium tracking-wide">
           {mode === 'BONDING' ? (
             <span>
               Sentuh / Usap wajah kuda di layar, seret makanan, atau gunakan tombol panduan

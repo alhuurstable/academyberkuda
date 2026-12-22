@@ -514,12 +514,12 @@ export default function App() {
   }
 
   return (
-    <main className="relative h-full w-full overflow-hidden bg-[#09120D] select-none">
+    <main className="relative h-full w-full overflow-hidden bg-[#0B0B0B] select-none">
       {/* Isolated 60fps Canvas Viewport */}
       <canvas
         ref={canvasRef}
         className="block h-full w-full touch-none"
-        aria-label="Arena Latihan Berkuda HORAS"
+        aria-label="Arena Latihan Berkuda Academy Berkuda"
       />
 
       {phase === 'TITLE' && (

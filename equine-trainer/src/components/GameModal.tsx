@@ -26,24 +26,24 @@ export function GameModal({
   const isVictory = phase === 'VICTORY';
 
   return (
-    <div className="absolute inset-0 z-30 flex items-center justify-center p-4 bg-[#060C09]/80 backdrop-blur-sm">
+    <div className="absolute inset-0 z-30 flex items-center justify-center p-4 bg-[#070707]/80 backdrop-blur-sm">
       <div
         role="dialog"
         aria-modal="true"
-        className="w-full max-w-md rounded-2xl border border-[#EAE3D5]/18 bg-[#0B1610]/96 backdrop-blur-md p-6 text-[#FAF8F4] shadow-2xl"
+        className="w-full max-w-md rounded-2xl border border-[#E8E8ED]/18 bg-[#0E0E0E]/96 backdrop-blur-md p-6 text-[#FFFFFF] shadow-2xl"
       >
         {/* Header */}
         <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-300/90">
-          HORAS Academy · {levelTitle}
+          Academy Berkuda · {levelTitle}
         </div>
-        <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[#FAF8F4]">
+        <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[#FFFFFF]">
           {isPause
             ? 'Latihan Dijeda'
             : isVictory
               ? 'Latihan Selesai!'
               : 'Kuda Kehilangan Ritme'}
         </h2>
-        <p className="mt-1.5 text-sm text-[#D6D0C4]">
+        <p className="mt-1.5 text-sm text-[#D2D2D7]">
           {isPause
             ? 'Ambil napas sejenak sebelum melanjutkan lintasan.'
             : isVictory
@@ -53,10 +53,10 @@ export function GameModal({
 
         {/* Results Breakdown (Victory / Game Over) */}
         {!isPause && summary && (
-          <div className="mt-5 pt-4 border-t border-[#FAF8F4]/15">
+          <div className="mt-5 pt-4 border-t border-[#FFFFFF]/15">
             {isVictory && (
               <div className="mb-4 flex items-center justify-between">
-                <span className="text-xs text-[#D6D0C4]">Penilaian Pelatih</span>
+                <span className="text-xs text-[#D2D2D7]">Penilaian Pelatih</span>
                 <div className="flex items-center gap-1">
                   {[1, 2, 3].map((n) => (
                     <Star
@@ -64,7 +64,7 @@ export function GameModal({
                       className={`h-5 w-5 ${
                         n <= summary.stars
                           ? 'fill-amber-400 text-amber-400'
-                          : 'text-[#FAF8F4]/20'
+                          : 'text-[#FFFFFF]/20'
                       }`}
                     />
                   ))}
@@ -74,7 +74,7 @@ export function GameModal({
 
             <div className="grid grid-cols-2 gap-y-3 gap-x-6 text-sm">
               <div>
-                <div className="text-xs text-[#BFB8AA]">Skor Akhir</div>
+                <div className="text-xs text-[#B8B8BD]">Skor Akhir</div>
                 <div className="font-mono-tabular text-lg font-semibold text-amber-300">
                   {summary.score.toLocaleString('id-ID')}
                   {summary.isNewBest && (
@@ -85,7 +85,7 @@ export function GameModal({
                 </div>
               </div>
               <div>
-                <div className="text-xs text-[#BFB8AA]">
+                <div className="text-xs text-[#B8B8BD]">
                   {summary.mode === 'BONDING'
                     ? 'Kepercayaan'
                     : 'Keselarasan'}
@@ -95,7 +95,7 @@ export function GameModal({
                 </div>
               </div>
               <div>
-                <div className="text-xs text-[#BFB8AA]">
+                <div className="text-xs text-[#B8B8BD]">
                   {summary.mode === 'BONDING'
                     ? 'Tahap Selesai'
                     : summary.mode !== 'SIDE'
@@ -107,7 +107,7 @@ export function GameModal({
                 </div>
               </div>
               <div>
-                <div className="text-xs text-[#BFB8AA]">
+                <div className="text-xs text-[#B8B8BD]">
                   {summary.mode === 'BONDING'
                     ? 'Makanan Diberikan'
                     : summary.mode !== 'SIDE'
@@ -125,14 +125,14 @@ export function GameModal({
             </div>
 
             {summary.mode !== 'BONDING' && summary.gaitBreakdown && (
-              <div className="mt-4 pt-3.5 border-t border-[#FAF8F4]/15">
-                <div className="flex items-center justify-between text-xs text-[#BFB8AA] mb-2">
+              <div className="mt-4 pt-3.5 border-t border-[#FFFFFF]/15">
+                <div className="flex items-center justify-between text-xs text-[#B8B8BD] mb-2">
                   <span>Presentasi Gaya Berkuda</span>
-                  <span className="font-mono-tabular text-[#D6D0C4]">
+                  <span className="font-mono-tabular text-[#D2D2D7]">
                     Walk {summary.gaitBreakdown.walk}%
                   </span>
                 </div>
-                <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[#FAF8F4]/10">
+                <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[#FFFFFF]/10">
                   {summary.gaitBreakdown.walk > 0 && (
                     <div
                       className="h-full bg-slate-400"
@@ -160,15 +160,15 @@ export function GameModal({
                 </div>
                 <div className="mt-2 grid grid-cols-3 gap-2 text-xs font-mono-tabular">
                   <div className="flex items-center justify-between gap-1 text-emerald-300">
-                    <span className="font-sans text-[#D6D0C4]">Trot</span>
+                    <span className="font-sans text-[#D2D2D7]">Trot</span>
                     <strong>{summary.gaitBreakdown.trot}%</strong>
                   </div>
                   <div className="flex items-center justify-between gap-1 text-amber-300">
-                    <span className="font-sans text-[#D6D0C4]">Canter</span>
+                    <span className="font-sans text-[#D2D2D7]">Canter</span>
                     <strong>{summary.gaitBreakdown.canter}%</strong>
                   </div>
                   <div className="flex items-center justify-between gap-1 text-orange-300">
-                    <span className="font-sans text-[#D6D0C4]">Gallop</span>
+                    <span className="font-sans text-[#D2D2D7]">Gallop</span>
                     <strong>{summary.gaitBreakdown.gallop}%</strong>
                   </div>
                 </div>
@@ -183,7 +183,7 @@ export function GameModal({
             <button
               type="button"
               onClick={onResume}
-              className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-amber-700 px-4 py-2.5 text-sm font-semibold text-[#FAF8F4] hover:bg-amber-600 transition-colors whitespace-nowrap"
+              className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-amber-700 px-4 py-2.5 text-sm font-semibold text-[#FFFFFF] hover:bg-amber-600 transition-colors whitespace-nowrap"
             >
               <Play className="h-4 w-4 fill-current" />
               <span>Lanjutkan</span>
@@ -192,7 +192,7 @@ export function GameModal({
             <button
               type="button"
               onClick={onNextLevel}
-              className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-amber-700 px-4 py-2.5 text-sm font-semibold text-[#FAF8F4] hover:bg-amber-600 transition-colors whitespace-nowrap"
+              className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-amber-700 px-4 py-2.5 text-sm font-semibold text-[#FFFFFF] hover:bg-amber-600 transition-colors whitespace-nowrap"
             >
               <span>Tahap Berikutnya</span>
               <ArrowRight className="h-4 w-4" />
@@ -204,8 +204,8 @@ export function GameModal({
             onClick={onRestart}
             className={`flex-1 inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
               !isPause && (!isVictory || !hasNextLevel)
-                ? 'bg-amber-700 text-[#FAF8F4] hover:bg-amber-600'
-                : 'border border-[#EAE3D5]/18 bg-[#12241A] text-[#FAF8F4] hover:border-[#EAE3D5]/38'
+                ? 'bg-amber-700 text-[#FFFFFF] hover:bg-amber-600'
+                : 'border border-[#E8E8ED]/18 bg-[#161616] text-[#FFFFFF] hover:border-[#E8E8ED]/38'
             }`}
           >
             <RotateCcw className="h-4 w-4" />
@@ -215,7 +215,7 @@ export function GameModal({
           <button
             type="button"
             onClick={onMainMenu}
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#EAE3D5]/18 bg-transparent px-4 py-2.5 text-sm font-medium text-[#D6D0C4] hover:text-[#FAF8F4] hover:border-[#EAE3D5]/38 transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#E8E8ED]/18 bg-transparent px-4 py-2.5 text-sm font-medium text-[#D2D2D7] hover:text-[#FFFFFF] hover:border-[#E8E8ED]/38 transition-colors whitespace-nowrap"
           >
             <Home className="h-4 w-4" />
             <span>Menu</span>
