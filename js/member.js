@@ -305,6 +305,7 @@
     { key: 'belajar', label: 'Belajar', icon: 'book', group: 'Belajar', perm: 'belajar', render: belajar },
     { key: 'ujian', label: 'Ujian', icon: 'check', group: 'Belajar', perm: 'ujian', render: ujian },
     { key: 'sertifikat', label: 'Sertifikat', icon: 'award', group: 'Belajar', perm: 'sertifikat', render: sertifikat },
+    { key: 'anatomi', label: 'Anatomi kuda 3D', icon: 'book', group: 'Belajar', render: (root, ctx) => Anatomi.render(root, ctx, user) },
     { key: 'laporan', label: 'Laporan belajar', icon: 'chart', group: 'Belajar', render: laporan },
     { key: 'jadwal', label: 'Jadwal kelas', icon: 'calendar', group: 'Aktivitas', perm: 'jadwal', render: jadwal },
     { key: 'catatan', label: 'Catatan pelatih', icon: 'message', group: 'Aktivitas', perm: 'catatan', render: catatan },
