@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk — Academy Berkuda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth">
+  <aside class="auth-art" style="background-image:url('assets/galeri/g14.jpg')">
+    <a href="index.html" class="brand"><span class="brand-mark"><img src="assets/logo-mark.png" alt="Logo Al-Huur Stable" width="40" height="40"></span><span>Academy Berkuda<small>EQUESTRIAN E-LEARNING</small></span></a>
+    <div>
+      <blockquote>Kuasai ilmu berkuda. Dari fondasi hingga endurance.</blockquote>
+      <small>Belajar dengan sabar, satu level pada satu waktu.</small>
+    </div>
+  </aside>
+
+  <section class="auth-pane">
+    <div class="auth-box">
+      <a href="index.html" class="muted" style="font-size:13.5px">&larr; Kembali ke beranda</a>
+      <h1 id="title" style="margin-top:22px">Selamat datang</h1>
+      <p class="muted" id="subtitle">Masuk untuk melanjutkan belajar.</p>
+
+      <div class="tabs" role="tablist">
+        <button id="tab-login" class="on" role="tab">Masuk</button>
+        <button id="tab-register" role="tab">Daftar</button>
+      </div>
+
+      <div id="error" class="form-error hidden" role="alert"></div>
+
+      <form id="form-login" novalidate>
+        <div class="field"><label for="l-email">Email</label><input class="input" id="l-email" type="email" required autocomplete="email" placeholder="nama@email.com"></div>
+        <div class="field"><label for="l-pass">Kata sandi</label><input class="input" id="l-pass" type="password" required autocomplete="current-password"></div>
+        <button class="btn btn-primary btn-block" type="submit">Masuk</button>
+
+        <div class="demo-box">
+          <b>Akun demo — klik untuk mengisi otomatis</b>
+          <div class="demo-chips">
+            <button type="button" class="chip" data-demo="member@academyberkuda.com">Member</button>
+            <button type="button" class="chip" data-demo="pelatih@academyberkuda.com">Pelatih</button>
+            <button type="button" class="chip" data-demo="admin@academyberkuda.com">Admin</button>
+          </div>
+        </div>
+      </form>
+
+      <form id="form-register" class="hidden" novalidate>
+        <div class="field"><label for="r-name">Nama lengkap</label><input class="input" id="r-name" required autocomplete="name"></div>
+        <div class="field"><label for="r-email">Email</label><input class="input" id="r-email" type="email" required autocomplete="email"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="field"><label for="r-phone">WhatsApp</label><input class="input" id="r-phone" type="tel" placeholder="0812…"></div>
+          <div class="field"><label for="r-weight">Berat badan (kg)</label><input class="input" id="r-weight" type="number" min="20" max="150"></div>
+        </div>
+        <div class="field"><label for="r-pass">Kata sandi</label><input class="input" id="r-pass" type="password" minlength="8" required autocomplete="new-password"><span class="hint">Minimal 8 karakter.</span></div>
+        <button class="btn btn-primary btn-block" type="submit">Buat akun</button>
+        <p class="hint" style="margin-top:12px">Akun baru terdaftar sebagai Member. Akun Pelatih dan Admin dibuat oleh admin.</p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script>
+(() => {
+  const existing = AB.me();
+  if (existing) { location.replace(AB.HOME[existing.role]); return; }
+
+  const $ = (id) => document.getElementById(id);
+  const err = $('error');
+  const show = (msg) => { err.textContent = msg; err.classList.toggle('hidden', !msg); };
+
+  const setMode = (reg) => {
+    $('tab-login').classList.toggle('on', !reg);
+    $('tab-register').classList.toggle('on', reg);
+    $('form-login').classList.toggle('hidden', reg);
+    $('form-register').classList.toggle('hidden', !reg);
+    $('title').textContent = reg ? 'Buat akun baru' : 'Selamat datang';
+    $('subtitle').textContent = reg ? 'Bergabung dan mulai dari Level 1.' : 'Masuk untuk melanjutkan belajar.';
+    show('');
+  };
+  $('tab-login').onclick = () => setMode(false);
+  $('tab-register').onclick = () => setMode(true);
+  if (new URLSearchParams(location.search).get('daftar')) setMode(true);
+
+  document.querySelectorAll('[data-demo]').forEach((b) => b.onclick = () => {
+    $('l-email').value = b.dataset.demo; $('l-pass').value = 'demo1234'; show('');
+  });
+
+  $('form-login').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const r = AB.login($('l-email').value, $('l-pass').value);
+    if (r.error) return show(r.error);
+    location.href = AB.HOME[r.user.role];
+  });
+
+  $('form-register').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if ($('r-pass').value.length < 8) return show('Kata sandi minimal 8 karakter.');
+    if (!$('r-name').value.trim() || !$('r-email').value.trim()) return show('Nama dan email wajib diisi.');
+    const r = AB.register({ name: $('r-name').value, email: $('r-email').value, password: $('r-pass').value, weight: $('r-weight').value, phone: $('r-phone').value });
+    if (r.error) return show(r.error);
+    location.href = AB.HOME.member;
+  });
+})();
+</script>
+</body>
+</html>
