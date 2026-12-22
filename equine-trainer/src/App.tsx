@@ -36,6 +36,19 @@ import { useTiltControl } from './game/useTiltControl';
 
 const STORAGE_KEY = 'pelana_progress_v1';
 
+// Mode embed: dipakai di dashboard member (?embed=1&view=bonding|side|drone|rider|kurikulum|alat)
+const QS = new URLSearchParams(window.location.search);
+const EMBED = QS.get('embed') === '1';
+const EMBED_VIEW = (QS.get('view') ?? 'bonding').toLowerCase();
+const EMBED_MODES: Record<string, GameMode> = {
+  bonding: 'BONDING',
+  side: 'SIDE',
+  drone: 'DRONE',
+  rider: 'RIDER',
+};
+const EMBED_MODE: GameMode | null = EMBED ? (EMBED_MODES[EMBED_VIEW] ?? null) : null;
+const EMBED_PAGE: AcademyPage = EMBED_VIEW === 'alat' ? 'EQUIPMENT' : 'CURRICULUM';
+
 const DEFAULT_PROGRESS: ProgressData = {
   bestScores: {},
   bestStars: {},
@@ -139,11 +152,15 @@ export default function App() {
   const bondingEngineRef = useRef<BondingEngine | null>(null);
 
   const [progress, setProgress] = useState<ProgressData>(() => loadProgress());
-  const [appView, setAppView] = useState<'ACADEMY' | 'ARENA'>('ACADEMY');
-  const [academyPage, setAcademyPage] = useState<AcademyPage>('HOME');
+  const [appView, setAppView] = useState<'ACADEMY' | 'ARENA'>(
+    EMBED ? (EMBED_MODE ? 'ARENA' : 'ACADEMY') : 'ACADEMY'
+  );
+  const [academyPage, setAcademyPage] = useState<AcademyPage>(
+    EMBED ? EMBED_PAGE : 'HOME'
+  );
   const [activeLessonId, setActiveLessonId] = useState<string>('alat-berkuda');
 
-  const [mode, setMode] = useState<GameMode>('BONDING');
+  const [mode, setMode] = useState<GameMode>(EMBED_MODE ?? 'BONDING');
   const [selectedSideLevelId, setSelectedSideLevelId] =
     useState<LevelConfig['id']>('dasar');
   const [selectedDroneLevelId, setSelectedDroneLevelId] =
@@ -415,6 +432,11 @@ export default function App() {
   }, []);
 
   const handleLaunchSimulator = useCallback((targetMode: GameMode) => {
+    if (EMBED) {
+      // Minta dashboard berpindah ke tab simulasi yang sesuai.
+      window.parent?.postMessage({ type: 'ab-game-tab', tab: targetMode.toLowerCase() }, '*');
+      return;
+    }
     setMode(targetMode);
     setSummary(null);
     setPhase('TITLE');
@@ -502,6 +524,7 @@ export default function App() {
         activeLessonId={activeLessonId}
         progress={progress}
         darkMode={Boolean(progress.darkMode)}
+        embed={EMBED}
         onToggleDarkMode={handleToggleDarkMode}
         onNavigate={handleAcademyNavigate}
         onOpenLesson={handleOpenLesson}
@@ -537,6 +560,7 @@ export default function App() {
           onToggleMute={handleToggleMute}
           onToggleDarkMode={handleToggleDarkMode}
           onBackToAcademy={handleBackToAcademy}
+          embed={EMBED}
         />
       )}
 

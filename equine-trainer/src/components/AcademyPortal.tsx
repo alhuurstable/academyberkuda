@@ -18,6 +18,7 @@ interface AcademyPortalProps {
   activeLessonId: string;
   progress: ProgressData;
   darkMode: boolean;
+  embed?: boolean;
   onToggleDarkMode: () => void;
   onNavigate: (page: AcademyPage) => void;
   onOpenLesson: (lessonId: string) => void;
@@ -78,6 +79,7 @@ export function AcademyPortal({
   activeLessonId,
   progress,
   darkMode,
+  embed = false,
   onToggleDarkMode,
   onNavigate,
   onOpenLesson,
@@ -131,14 +133,14 @@ export function AcademyPortal({
       ref={scrollRef}
       className="h-full w-full overflow-y-auto bg-[#F3F3F5] text-[#0A0A0A] transition-colors flex flex-col dark:bg-[#0D0D0D] dark:text-[#F5F5F7]"
     >
-      <TopNav
+      {!embed && <TopNav
         page={page}
         hasProgress={completedCount > 0}
         darkMode={darkMode}
         onToggleDarkMode={onToggleDarkMode}
         onNavigate={onNavigate}
         onPrimaryAction={handlePrimaryAction}
-      />
+      />}
 
       <div className="flex-1">
         {page === 'HOME' && (
@@ -550,7 +552,7 @@ export function AcademyPortal({
         )}
       </div>
 
-      <AcademyFooter onNavigate={onNavigate} onResetProgress={onResetProgress} />
+      {!embed && <AcademyFooter onNavigate={onNavigate} onResetProgress={onResetProgress} />}
     </div>
   );
 }

@@ -311,10 +311,36 @@
     });
   };
 
+  const GAME_TABS = [
+    { id: 'bonding', label: 'Bonding Kuda', grp: 'Simulasi' },
+    { id: 'side', label: 'Lompat & Tempo', grp: 'Simulasi' },
+    { id: 'drone', label: 'Drone View (Slalom)', grp: 'Simulasi' },
+    { id: 'rider', label: 'Rider View', grp: 'Simulasi' },
+    { id: 'kurikulum', label: 'Kurikulum', grp: 'Belajar' },
+    { id: 'alat', label: 'Alat Berkuda', grp: 'Belajar' },
+  ];
+  let gameTab = 'bonding';
   const game = (root) => {
-    root.innerHTML = UI.pageHead('Game latihan HORAS', 'Latihan interaktif: bonding, tempo (trot, canter, gallop), belok halus, lompat rintangan, plus kurikulum & perlengkapan.',
-      '<a class="btn btn-ghost btn-sm" href="game/index.html" target="_blank" rel="noopener">Buka layar penuh</a>') +
-      '<div class="gm"><iframe src="game/index.html" title="Game latihan HORAS" loading="lazy" allow="fullscreen; accelerometer; gyroscope"></iframe></div>';
+    const url = (t) => 'game/index.html?embed=1&view=' + t;
+    root.innerHTML = UI.pageHead('Game latihan', 'Pilih tab untuk berlatih: simulasi interaktif, kurikulum, dan perlengkapan berkuda.',
+      '<a class="btn btn-ghost btn-sm" id="gm-full" href="' + url(gameTab) + '" target="_blank" rel="noopener">Layar penuh</a>') +
+      '<div class="gtabs" role="tablist" aria-label="Game latihan">' +
+      GAME_TABS.map((t, i) => (i === 0 || GAME_TABS[i - 1].grp !== t.grp ? '<span class="gtabs-grp">' + t.grp + '</span>' : '') +
+        '<button type="button" role="tab" data-t="' + t.id + '" aria-selected="' + (t.id === gameTab) + '">' + t.label + '</button>').join('') +
+      '</div><div class="gm"><iframe id="gm-frame" src="' + url(gameTab) + '" title="Game latihan" allow="fullscreen; accelerometer; gyroscope"></iframe></div>';
+    const frame = root.querySelector('#gm-frame'), full = root.querySelector('#gm-full');
+    const pick = (id) => {
+      if (!GAME_TABS.some((t) => t.id === id)) return;
+      gameTab = id;
+      root.querySelectorAll('.gtabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === id)));
+      frame.src = url(id); full.href = url(id);
+    };
+    root.querySelectorAll('.gtabs button').forEach((b) => b.addEventListener('click', () => pick(b.dataset.t)));
+    const onMsg = (e) => {
+      if (!document.body.contains(frame)) { window.removeEventListener('message', onMsg); return; }
+      if (e.source === frame.contentWindow && e.data && e.data.type === 'ab-game-tab') pick(e.data.tab);
+    };
+    window.addEventListener('message', onMsg);
   };
 
   const nav = [

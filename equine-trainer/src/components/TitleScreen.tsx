@@ -22,6 +22,7 @@ interface TitleScreenProps {
   onToggleMute: () => void;
   onToggleDarkMode?: () => void;
   onBackToAcademy?: () => void;
+  embed?: boolean;
 }
 
 const MODE_TABS: Array<{ id: GameMode; label: string; kicker: string }> = [
@@ -61,6 +62,7 @@ export function TitleScreen({
   onToggleMute,
   onToggleDarkMode,
   onBackToAcademy,
+  embed = false,
 }: TitleScreenProps) {
   const activeSide =
     LEVELS.find((l) => l.id === selectedSideLevelId) ?? LEVELS[0];
@@ -94,8 +96,8 @@ export function TitleScreen({
 
       <div className="relative min-h-full flex flex-col justify-between gap-5 p-4 sm:p-8 lg:px-12 lg:py-9">
         {/* Top Bar matching Academy Berkuda Landing Header */}
-        <header className="flex items-center justify-between gap-3">
-          <button
+        <header className={`flex items-center gap-3 ${embed ? 'justify-end' : 'justify-between'}`}>
+          {!embed && <button
             type="button"
             onClick={onBackToAcademy}
             className="flex flex-col items-start text-left focus-visible:outline-2 focus-visible:outline-amber-400 rounded-sm"
@@ -106,10 +108,10 @@ export function TitleScreen({
             <span className="mt-1 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#E8E8ED]/80">
               Al-Huur Stable, Kab. Bandung
             </span>
-          </button>
+          </button>}
 
           <div className="flex items-center gap-2 shrink-0">
-            {onBackToAcademy && (
+            {onBackToAcademy && !embed && (
               <button
                 type="button"
                 onClick={onBackToAcademy}
@@ -119,7 +121,7 @@ export function TitleScreen({
                 <span className="hidden sm:inline">Akademi</span>
               </button>
             )}
-            {onToggleDarkMode && (
+            {onToggleDarkMode && !embed && (
               <button
                 type="button"
                 onClick={onToggleDarkMode}
@@ -170,7 +172,7 @@ export function TitleScreen({
           </p>
 
           {/* Underline Mode Selector matching TopNav language */}
-          <div
+          {!embed && <div
             className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-[#FFFFFF]/16"
             role="tablist"
             aria-label="Pilih mode latihan berkuda"
@@ -197,7 +199,7 @@ export function TitleScreen({
                 </button>
               );
             })}
-          </div>
+          </div>}
 
           {/* Translucent Glass Level Cards */}
           {mode === 'BONDING' ? (
