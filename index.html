@@ -94,6 +94,24 @@
     </div>
   </section>
 
+  <!-- SOROTAN: SLIDER & KARTU MODUL -->
+  <section class="section dark" id="sorotan">
+    <div class="container">
+      <div class="section-head reveal"><span class="eyebrow">Sorotan</span><h2>Belajar berkuda dengan tenang dan terarah</h2><div class="rule"></div></div>
+      <div class="spot reveal" id="spot">
+        <div class="spot-text">
+          <div class="spot-n"><b id="spot-i">01</b><span>/ 06</span></div>
+          <small id="spot-t"></small>
+          <h3 id="spot-c"></h3>
+          <p id="spot-d"></p>
+          <div class="spot-ctrl"><button type="button" id="spot-prev" aria-label="Foto sebelumnya">&lsaquo;</button><button type="button" id="spot-next" aria-label="Foto berikutnya">&rsaquo;</button><div class="spot-dots" id="spot-dots"></div></div>
+        </div>
+        <div class="spot-img"><figure class="sl on" data-t="Endurance" data-c="Menyusuri jalur kebun teh" data-d="Berkuda berombongan di jalur alam: kondisioning, ritme, dan kebersamaan."><img src="assets/galeri/g14.jpg" alt="Menyusuri jalur kebun teh" ></figure><figure class="sl" data-t="Fondasi" data-c="Tenang di padang rumput" data-d="Belajar duduk seimbang dan rileks, dengan kuda yang terlatih dan tenang."><img src="assets/galeri/g10.jpg" alt="Tenang di padang rumput" loading="lazy"></figure><figure class="sl" data-t="Keseimbangan" data-c="Percaya pada kuda" data-d="Kepercayaan lahir dari pendekatan yang sabar, bukan dari paksaan."><img src="assets/galeri/g04.jpg" alt="Percaya pada kuda" loading="lazy"></figure><figure class="sl" data-t="Bonding" data-c="Mengenal karakter kuda" data-d="Setiap kuda punya sifat berbeda. Kenali bahasa tubuhnya sebelum menungganginya."><img src="assets/galeri/g13.jpg" alt="Mengenal karakter kuda" loading="lazy"></figure><figure class="sl" data-t="Gerak" data-c="Menyatu dalam setiap langkah" data-d="Dari walk hingga canter, irama yang rapi membuat berkuda aman dan nyaman."><img src="assets/galeri/g11.jpg" alt="Menyatu dalam setiap langkah" loading="lazy"></figure><figure class="sl" data-t="Percaya diri" data-c="Siap melangkah lebih jauh" data-d="Naik level bertahap, dengan pelatih yang mendampingi di setiap tahap."><img src="assets/galeri/g18.jpg" alt="Siap melangkah lebih jauh" loading="lazy"></figure></div>
+      </div>
+      <div class="mcards"><a class="mcard reveal" href="#e-course"><b>01</b><h3>Alat &amp; perlengkapan</h3><p>Helm, sepatu, pelana, kekang. Kenali fungsinya, termasuk di menu Anatomi Kuda 3D.</p><span>Level 1 · Anatomi 3D &rsaquo;</span></a><a class="mcard reveal" href="#e-course"><b>02</b><h3>Pendekatan &amp; bahasa tubuh</h3><p>Membaca telinga dan ekor, mengenali titik buta, dan mendekat dari sisi yang aman.</p><span>Level 1 · Level 4 &rsaquo;</span></a><a class="mcard reveal" href="#e-course"><b>03</b><h3>Bonding &amp; kepercayaan</h3><p>Mengusap, memberi makan, lalu naik. Membangun hubungan sebelum kecepatan.</p><span>Level 2 · Game latihan &rsaquo;</span></a><a class="mcard reveal" href="#e-course"><b>04</b><h3>Praktik &amp; tempo</h3><p>Trot, canter, dan belok halus, dilatih bertahap lalu diuji dengan ujian dan sertifikat.</p><span>Level 3–5 · Ujian &rsaquo;</span></a></div>
+    </div>
+  </section>
+
   <!-- PROGRAM PRIVAT & ENDURANCE -->
   <section class="section white" id="program">
     <div class="container">
@@ -466,6 +484,17 @@
       document.addEventListener('keydown', key);
     });
   })();
+</script>
+<script>
+(function(){const sp=document.getElementById('spot');if(!sp)return;const sl=[...sp.querySelectorAll('.sl')],dots=document.getElementById('spot-dots');let i=0,t;
+sl.forEach((_,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Foto '+(k+1));b.onclick=()=>go(k,1);dots.appendChild(b)});
+function go(n,user){i=(n+sl.length)%sl.length;sl.forEach((s,k)=>s.classList.toggle('on',k===i));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));const s=sl[i];
+document.getElementById('spot-i').textContent=String(i+1).padStart(2,'0');document.getElementById('spot-t').textContent=s.dataset.t;document.getElementById('spot-c').textContent=s.dataset.c;document.getElementById('spot-d').textContent=s.dataset.d;if(user)play()}
+function play(){clearInterval(t);t=setInterval(()=>go(i+1),6000)}
+document.getElementById('spot-prev').onclick=()=>go(i-1,1);document.getElementById('spot-next').onclick=()=>go(i+1,1);
+sp.addEventListener('mouseenter',()=>clearInterval(t));sp.addEventListener('mouseleave',play);
+let x0=null;sp.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});sp.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1),1);x0=null});
+go(0);play()})();
 </script>
 </body>
 </html>
