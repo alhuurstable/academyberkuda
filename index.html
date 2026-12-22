@@ -39,6 +39,10 @@
       <a href="#pelatih">Pelatih</a>
       <a href="#membership">Membership</a>
       <a href="#faq">FAQ</a>
+      <div class="nav-mobile-cta">
+        <a href="masuk.html" class="btn btn-outline" id="nav-cta-m">Member Area</a>
+        <a href="#" class="btn btn-primary" id="nav-wa-m" target="_blank" rel="noopener">Konsultasi via WhatsApp</a>
+      </div>
     </nav>
     <div class="nav-actions">
       <a href="masuk.html" class="btn btn-outline btn-sm" id="nav-cta">Member Area</a>
@@ -302,7 +306,7 @@
 
   // Tombol WhatsApp (konsultasi & program)
   const waLink = (t) => wa ? `https://wa.me/${wa}?text=${encodeURIComponent(t)}` : 'masuk.html?daftar=1';
-  document.getElementById('nav-wa').href = waLink('Halo Al-Huur Stable, saya ingin konsultasi program berkuda.');
+  document.getElementById('nav-wa').href = document.getElementById('nav-wa-m').href = waLink('Halo Al-Huur Stable, saya ingin konsultasi program berkuda.');
   document.querySelectorAll('[data-wa]').forEach((a) => { a.href = waLink(a.dataset.wa); });
 
   // Sub menu Program: hover/klik (desktop), akordeon (mobile)
@@ -365,7 +369,7 @@
 
   // Header & menu
   const me = AB.me();
-  if (me) { const c = document.getElementById('nav-cta'); c.textContent = 'Dashboard'; c.href = AB.HOME[me.role]; }
+  if (me) { ['nav-cta','nav-cta-m'].forEach((id) => { const c = document.getElementById(id); c.textContent = 'Dashboard'; c.href = AB.HOME[me.role]; }); }
   const links = document.getElementById('nav-links'), btn = document.getElementById('menu-btn');
   btn.onclick = () => { const o = links.classList.toggle('open'); btn.setAttribute('aria-expanded', o); };
   links.addEventListener('click', (e) => { if (e.target.tagName === 'A') links.classList.remove('open'); });

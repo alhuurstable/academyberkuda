@@ -1018,3 +1018,44 @@ section[id] { scroll-margin-top: 72px; }
 .an-card p { font-size: 13px; line-height: 1.55; margin: 0; } .an-card small { display: block; margin-top: 10px; color: #7a6850; font-size: 11px; }
 .an-tag { color: #fff; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
 @media (max-width: 700px) { .an-help { display: none; } .an-card { bottom: 12px; max-height: 45%; } .an-top-right { top: auto; bottom: 12px; right: 12px; } }
+
+/* ===== Rapikan tampilan HP ===== */
+html, body { overflow-x: hidden; max-width: 100%; }
+.nav-mobile-cta { display: none; }
+.menu-btn { position: relative; flex: none; }
+.menu-btn::before, .menu-btn::after, .menu-btn span { content: none; }
+@media (max-width: 960px) {
+  .nav { gap: 10px; }
+  .brand { min-width: 0; flex: 1 1 auto; }
+  .brand > span:last-child { min-width: 0; font-size: 16px; white-space: nowrap; }
+  .nav-actions { flex: none; gap: 8px; }
+  .menu-btn { display: grid; width: 42px; height: 42px; border-radius: 12px; padding: 0; }
+  .nav-links.open { left: 0; right: 0; width: 100%; box-sizing: border-box; }
+  .nav-mobile-cta { display: grid; gap: 10px; padding: 18px 0 4px; }
+  .nav-mobile-cta .btn { width: 100%; justify-content: center; padding: 14px 20px; font-size: 15px; }
+}
+@media (max-width: 700px) {
+  .nav-actions .btn { display: none; }
+  .brand small { font-size: 7.5px; letter-spacing: .16em; }
+  .container { width: min(1160px, 100% - 32px); }
+  .section { padding-block: 64px; }
+  .hero h1 { font-size: clamp(28px, 8.4vw, 40px); }
+  .hero .pills, .pills { flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .hero-cta, .hero .actions { flex-direction: column; align-items: stretch; width: 100%; }
+  .hero .btn { width: 100%; justify-content: center; }
+  .programs { grid-template-columns: 1fr; }
+  .gallery { columns: 2; }
+}
+@media (max-width: 700px) {
+  .hero { min-height: 920px; }
+  .hero .hero-img { height: 100%; top: 0; bottom: 0; object-position: 62% 70%; }
+  .hero-inner { padding-top: 92px; }
+  .hero-facts { position: static; margin: 270px auto 0; max-width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .hero-facts b, .hero-facts strong, .hero-facts .num { font-size: clamp(22px, 7vw, 30px); }
+  .hero-facts small, .hero-facts span { font-size: 11px; }
+}
+@media (max-width: 700px) {
+  .hero { min-height: 1040px; background: #000; }
+  .hero .hero-img { top: auto; bottom: 96px; height: 360px; object-position: 55% 72%; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%); mask-image: linear-gradient(to bottom, transparent 0, #000 22%); }
+  .hero-facts { position: absolute; left: 16px; right: 16px; bottom: 22px; margin: 0; width: auto; }
+}
