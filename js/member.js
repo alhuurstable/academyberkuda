@@ -311,12 +311,19 @@
     });
   };
 
+  const game = (root) => {
+    root.innerHTML = UI.pageHead('Game latihan HORAS', 'Latihan interaktif: bonding, tempo (trot, canter, gallop), belok halus, lompat rintangan, plus kurikulum & perlengkapan.',
+      '<a class="btn btn-ghost btn-sm" href="game/index.html" target="_blank" rel="noopener">Buka layar penuh</a>') +
+      '<div class="gm"><iframe src="game/index.html" title="Game latihan HORAS" loading="lazy" allow="fullscreen; accelerometer; gyroscope"></iframe></div>';
+  };
+
   const nav = [
     { key: 'ringkasan', label: 'Dashboard', icon: 'home', render: ringkasan },
     { key: 'belajar', label: 'Belajar', icon: 'book', group: 'Belajar', perm: 'belajar', render: belajar },
     { key: 'ujian', label: 'Ujian', icon: 'check', group: 'Belajar', perm: 'ujian', render: ujian },
     { key: 'sertifikat', label: 'Sertifikat', icon: 'award', group: 'Belajar', perm: 'sertifikat', render: sertifikat },
     { key: 'anatomi', label: 'Anatomi kuda 3D', icon: 'book', group: 'Belajar', render: (root, ctx) => Anatomi.render(root, ctx, user) },
+    { key: 'game', label: 'Game latihan', icon: 'award', group: 'Belajar', render: game },
     { key: 'laporan', label: 'Laporan belajar', icon: 'chart', group: 'Belajar', render: laporan },
     { key: 'jadwal', label: 'Jadwal kelas', icon: 'calendar', group: 'Aktivitas', perm: 'jadwal', render: jadwal },
     { key: 'catatan', label: 'Catatan pelatih', icon: 'message', group: 'Aktivitas', perm: 'catatan', render: catatan },

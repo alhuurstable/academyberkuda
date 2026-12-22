@@ -300,7 +300,7 @@
     { id: 'm12', label: 'Tahunan', months: 12, unit: 'tahun', disc: .78 },
   ];
   const planPrice = (p) => p.months === 1 ? db.settings.price : Math.round(db.settings.price * p.months * p.disc / 10000) * 10000 - 1000;
-  const FEATS = ['Akses penuh 37+ materi video, 5 level', 'Panduan langkah demi langkah tiap materi', 'Ujian kompetensi online', 'Sertifikat digital (PNG & PDF)', 'Pelacakan progres belajar', 'Menu Anatomi Kuda 3D interaktif', 'Kelas live & catatan personal pelatih'];
+  const FEATS = ['Akses penuh 37+ materi video, 5 level', 'Panduan langkah demi langkah tiap materi', 'Ujian kompetensi online', 'Sertifikat digital (PNG & PDF)', 'Pelacakan progres belajar', 'Menu Anatomi Kuda 3D interaktif', 'Game latihan berkuda interaktif', 'Kelas live & catatan personal pelatih'];
   const pricing = document.getElementById('pricing');
   pricing.innerHTML = PLANS.map((p) => {
     const price = planPrice(p), per = Math.round(price / p.months / 1000) * 1000, save = db.settings.price * p.months - price;

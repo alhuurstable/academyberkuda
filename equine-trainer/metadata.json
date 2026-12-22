@@ -1,0 +1,6 @@
+{
+  "name": "Pelana — Latihan Berkuda",
+  "description": "Game latihan berkuda interaktif untuk melatih kontrol tempo, keseimbangan pelana, posisi badan, dan ketepatan lompatan rintangan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

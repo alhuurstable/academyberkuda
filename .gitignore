@@ -4,3 +4,6 @@ Sertifikat-*.pdf
 *.mov
 *.MOV
 .claude/
+equine-trainer/node_modules/
+equine-trainer/dist/
+equine-trainer/.aistudio/
