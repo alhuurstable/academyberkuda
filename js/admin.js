@@ -24,22 +24,39 @@
     const recentPay = [...db.payments].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
     const expiring = active.filter((m) => { const d = daysLeft(m); return d !== null && d <= 7; });
     const certs = db.results.filter((r) => r.certNo).length;
+    const since = AB.iso(-30);
+    const lunas30 = db.payments.filter((p) => p.status === 'lunas' && p.date.slice(0, 10) >= since.slice(0, 10));
+    const rev30 = lunas30.reduce((a, p) => a + p.amount, 0);
+    const alloc = AB.allocation();
+    const bucket = (id) => alloc.buckets.find((b) => b.id === id) || { balance: 0, pct: 0 };
+    const reservedPct = bucket('affiliate').pct + bucket('coaching').pct;
+    const newMembers = members.filter((m) => m.joined && m.joined.slice(0, 10) >= since.slice(0, 10)).length;
+    const card = (go, label, value, note, tone = '') =>
+      `<button type="button" class="sum-card ${tone}" data-go="${go}"><span class="sum-l">${label}</span><b class="sum-v">${value}</b><span class="sum-n">${note}</span></button>`;
+    const group = (title, cards) => `<h2 class="sum-title">${title}</h2><div class="sum-grid">${cards.join('')}</div>`;
     root.innerHTML = `
-      <div class="greet"><h1>${UI.greeting()}, ${esc(user.name.split(' ')[0])}!</h1><span class="badge gold">Admin</span></div>
-      ${pending.length ? `<div class="banner"><span><b>${pending.length} pembayaran</b> menunggu verifikasi (${rupiah(pendingSum)}).</span><button class="btn btn-gold btn-sm" data-go="keuangan">Verifikasi sekarang</button></div>` : ''}
-      <div class="grid g-4">
-        <div class="card stat"><div class="label">Omset bulan ini</div><div class="num" style="font-size:26px;padding-top:10px">${rupiah(cur.total)}</div><div class="sub">${growth(cur.total, prev.total)}</div></div>
-        <div class="card stat"><div class="label">Total omset</div><div class="num" style="font-size:26px;padding-top:10px">${rupiah(total)}</div><div class="sub">seluruh transaksi lunas</div></div>
-        <div class="card stat"><div class="label">Pendapatan berulang / bulan</div><div class="num" style="font-size:26px;padding-top:10px">${rupiah(active.length * db.settings.price)}</div><div class="sub">${active.length} member aktif</div></div>
-        <div class="card stat"><div class="label">Menunggu verifikasi</div><div class="num" style="font-size:26px;padding-top:10px">${rupiah(pendingSum)}</div><div class="sub">${pending.length} transaksi</div></div>
-      </div>
-      <div class="grid g-4" style="margin-top:16px">
-        <div class="card stat"><div class="num">${members.length}</div><div class="sub">total member (${members.length - active.length} nonaktif)</div></div>
-        <div class="card stat"><div class="num">${AB.usersBy('pelatih').length}</div><div class="sub">pelatih</div></div>
-        <div class="card stat"><div class="num">${AB.upcoming().length}</div><div class="sub">kelas mendatang</div></div>
-        <div class="card stat"><div class="num">${certs}</div><div class="sub">sertifikat terbit</div></div>
-      </div>
-      <div class="grid g-2" style="margin-top:16px">
+      <div class="greet"><h1>Ringkasan Admin</h1><span class="badge gold">Admin</span></div>
+      <p class="sum-sub">${UI.greeting()}, ${esc(user.name.split(' ')[0])}. Satu layar mewakili semua menu, klik kartu untuk membuka detailnya.</p>
+      ${group('Bisnis · 30 hari terakhir', [
+        card('keuangan', 'Pendapatan 30 hari', rupiah(rev30), `Total sepanjang waktu ${rupiah(total)}`, 't-green'),
+        card('alokasi', 'Sisa setelah dana dijaga', rupiah(Math.round(rev30 * (100 - reservedPct) / 100)), `Pendapatan 30 hari dikurangi porsi afiliator & coaching (${reservedPct}%). Belum dikurangi biaya operasional.`, 't-blue'),
+        card('pengguna', 'Member aktif', active.length, `Perkiraan berulang ${rupiah(active.length * db.settings.price)} / bulan`, 't-teal'),
+        card('pengguna', 'Member baru 30 hari', newMembers, `Total member ${members.length}`, 't-amber'),
+      ])}
+      ${group('Perlu tindakan', [
+        card('keuangan', 'Pembayaran menunggu', pending.length, pending.length ? `${rupiah(pendingSum)} menunggu verifikasi` : 'Tidak ada antrean', pending.length ? 'hot' : ''),
+        card('pengguna', 'Masa aktif hampir habis', expiring.length, 'Member berakhir dalam 7 hari', expiring.length ? 'hot' : ''),
+        card('alokasi', 'Dana untuk afiliator', rupiah(bucket('affiliate').balance), 'Saldo dijaga, belum dicairkan', 'gold'),
+        card('alokasi', 'Dana private coaching', rupiah(bucket('coaching').balance), 'Offline & online, belum dicairkan', 'gold'),
+      ])}
+      ${group('E-Course & kelas', [
+        card('materi', 'Modul video', db.lessons.length, `${db.levels.length} level berjenjang`),
+        card('jadwal', 'Kelas mendatang', AB.upcoming().length, 'Lihat jadwal'),
+        card('pengguna', 'Pelatih', AB.usersBy('pelatih').length, 'Pendamping aktif'),
+        card('ujian', 'Sertifikat terbit', certs, 'Dari ujian yang lulus'),
+      ])}
+      <h2 class="sum-title">Grafik & aktivitas</h2>
+      <div class="grid g-2">
         <div class="card"><div class="card-head"><h3>Omset 6 bulan terakhir</h3><button class="chip-btn" data-go="keuangan">Detail</button></div>
           <div class="vchart">${months.map((m, i) => `<div class="col ${i === months.length - 1 ? 'now' : ''}"><b>${m.total ? Math.round(m.total / 1000) + 'k' : '0'}</b><i style="height:${Math.max(2, (m.total / maxRev) * 150)}px"></i><span>${m.label}</span></div>`).join('')}</div></div>
         <div class="card"><div class="card-head"><h3>Sebaran member per level</h3></div>
