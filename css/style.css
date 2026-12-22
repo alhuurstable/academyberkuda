@@ -1135,3 +1135,14 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .mcard span { margin-top: 18px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--gold-bright, #d4af5a); }
 @media (max-width: 960px) { .spot { grid-template-columns: 1fr; gap: 28px; } .spot-img { order: -1; aspect-ratio: 4/4.2; } .mcards { grid-template-columns: repeat(2, 1fr); } .spot-text p { min-height: 0; } }
 @media (max-width: 560px) { .mcards { grid-template-columns: 1fr; } .spot-n b { font-size: 48px; } }
+
+/* Perbaikan menu HP, hover submenu, tombol WhatsApp */
+.btn-wa { background: #059669; border-color: #059669; color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-wa:hover, .nav-links a.btn-wa:hover { background: #047857; border-color: #047857; color: #fff; }
+.btn-wa .wa-ic { flex: none; }
+.mega-list a:hover, .mega-list a:hover b, .nav-links .mega-list a:hover { color: #0a0a0a; }
+.mega-list a:hover small { color: #555; }
+.nav-links a.btn { border: 1.5px solid #0a0a0a; padding: 14px 20px; }
+.nav-links a.btn.btn-wa { border-color: #059669; }
+.nav-links a.btn-outline:hover { color: #0a0a0a; background: #f5f5f5; }
+@media (max-width: 960px) { .nav-links.open .nav-mobile-cta { padding: 20px 0 6px; } .nav-links.open .nav-mobile-cta .btn { min-height: 50px; border-radius: 99px; } }
