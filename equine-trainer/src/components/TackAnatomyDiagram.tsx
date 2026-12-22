@@ -3,11 +3,14 @@ import { ACADEMY_IMAGES } from '../data/curriculum';
 
 interface TackHotspot {
   id: string;
-  number: number;
   label: string;
   english: string;
+  /** titik yang ditunjuk panah (% dari foto) */
   xPct: number;
   yPct: number;
+  /** pangkal panah, tempat nama alat (% dari foto) */
+  lxPct: number;
+  lyPct: number;
   functionText: string;
   checkTip: string;
 }
@@ -15,11 +18,12 @@ interface TackHotspot {
 const TACK_HOTSPOTS: TackHotspot[] = [
   {
     id: 'bridle',
-    number: 1,
     label: 'Kepala Kekang',
     english: 'Bridle',
-    xPct: 24,
-    yPct: 23,
+    xPct: 21.8,
+    yPct: 27,
+    lxPct: 13,
+    lyPct: 12,
     functionText:
       'Bingkai kulit di kepala kuda yang menahan bit (besi kendali lembut) agar sinyal tangan terasa jelas.',
     checkTip:
@@ -27,11 +31,12 @@ const TACK_HOTSPOTS: TackHotspot[] = [
   },
   {
     id: 'reins',
-    number: 2,
     label: 'Tali Kekang',
     english: 'Reins',
-    xPct: 33,
-    yPct: 50,
+    xPct: 31.8,
+    yPct: 47.8,
+    lxPct: 14,
+    lyPct: 70,
     functionText:
       'Menghubungkan tangan penunggang ke bridle untuk mengatur arah belok dan tempo langkah secara halus.',
     checkTip:
@@ -39,11 +44,12 @@ const TACK_HOTSPOTS: TackHotspot[] = [
   },
   {
     id: 'saddle',
-    number: 3,
     label: 'Pelana',
     english: 'Saddle',
-    xPct: 55,
-    yPct: 22,
+    xPct: 57.5,
+    yPct: 23.5,
+    lxPct: 66,
+    lyPct: 8,
     functionText:
       'Dudukan utama penunggang yang membagi berat badan secara merata di atas otot punggung kuda.',
     checkTip:
@@ -51,11 +57,12 @@ const TACK_HOTSPOTS: TackHotspot[] = [
   },
   {
     id: 'saddle-pad',
-    number: 4,
     label: 'Alas Pelana',
     english: 'Saddle Pad',
-    xPct: 60,
-    yPct: 38,
+    xPct: 60.5,
+    yPct: 37,
+    lxPct: 80,
+    lyPct: 27,
     functionText:
       'Lapisan kain tebal di bawah pelana untuk menyerap keringat dan meredam gesekan.',
     checkTip:
@@ -63,11 +70,12 @@ const TACK_HOTSPOTS: TackHotspot[] = [
   },
   {
     id: 'stirrup',
-    number: 5,
     label: 'Sanggurdi',
     english: 'Stirrup Iron',
-    xPct: 50.5,
-    yPct: 54,
+    xPct: 52,
+    yPct: 50.5,
+    lxPct: 71,
+    lyPct: 68,
     functionText:
       'Pijakan kaki dari baja tahan karat untuk membantu menjaga keseimbangan dan saat naik ke pelana.',
     checkTip:
@@ -75,11 +83,12 @@ const TACK_HOTSPOTS: TackHotspot[] = [
   },
   {
     id: 'girth',
-    number: 6,
     label: 'Tali Perut',
     english: 'Girth',
-    xPct: 48.5,
-    yPct: 63,
+    xPct: 50,
+    yPct: 56.5,
+    lxPct: 57,
+    lyPct: 84,
     functionText:
       'Sabuk kulit kuat yang mengikat pelana melingkari dada kuda tepat di belakang siku depan.',
     checkTip:
@@ -100,11 +109,11 @@ export function TackAnatomyDiagram() {
             Peta Visual Penempatan Alat Berkuda (Tack)
           </h3>
           <p className="text-xs text-[#5F5F5F] dark:text-[#9A9A9A]">
-            Ketuk angka pada foto untuk mengenali nama, fungsi, dan pemeriksaan cepat setiap alat.
+            Ketuk nama alat pada foto untuk mengenali nama, fungsi, dan pemeriksaan cepat setiap alat.
           </p>
         </div>
         <span className="font-mono-tabular text-xs font-medium text-[#5F5F5F] dark:text-[#9A9A9A]">
-          6 titik utama
+          6 alat utama
         </span>
       </div>
 
@@ -117,6 +126,27 @@ export function TackAnatomyDiagram() {
           className="h-full w-full object-cover"
         />
 
+        {/* Panah putus-putus dari nama ke alat yang ditunjuk */}
+        <svg viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full">
+          <defs>
+            {[['tack-arrow', '#FFFFFF'], ['tack-arrow-on', '#F2C14E']].map(([id, color]) => (
+              <marker key={id} id={id} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" markerUnits="userSpaceOnUse" orient="auto">
+                <path d="M0 0 L10 5 L0 10 Z" fill={color} stroke="#000000" strokeWidth="0.8" />
+              </marker>
+            ))}
+          </defs>
+          {TACK_HOTSPOTS.map((spot) => {
+            const on = spot.id === active.id;
+            const line = { x1: spot.lxPct * 1.6, y1: spot.lyPct * 0.9, x2: spot.xPct * 1.6, y2: spot.yPct * 0.9 };
+            return (
+              <g key={spot.id}>
+                <line {...line} stroke="#000000" strokeOpacity="0.55" strokeWidth={on ? 1.5 : 1.1} strokeLinecap="round" strokeDasharray="1.6 1.6" />
+                <line {...line} stroke={on ? '#F2C14E' : '#FFFFFF'} strokeWidth={on ? 0.8 : 0.5} strokeLinecap="round" strokeDasharray="1.6 1.6" markerEnd={`url(#${on ? 'tack-arrow-on' : 'tack-arrow'})`} />
+              </g>
+            );
+          })}
+        </svg>
+
         {TACK_HOTSPOTS.map((spot) => {
           const isSelected = spot.id === active.id;
           return (
@@ -124,16 +154,16 @@ export function TackAnatomyDiagram() {
               key={spot.id}
               type="button"
               onClick={() => setActiveId(spot.id)}
-              aria-label={`${spot.number}. ${spot.label} (${spot.english})`}
+              aria-label={`${spot.label} (${spot.english})`}
               aria-pressed={isSelected}
-              style={{ left: `${spot.xPct}%`, top: `${spot.yPct}%` }}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full border-2 font-mono-tabular text-xs font-bold transition-transform focus-visible:outline-2 focus-visible:outline-amber-300 ${
+              style={{ left: `${spot.lxPct}%`, top: `${spot.lyPct}%` }}
+              className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border px-1.5 py-0.5 text-[9px] sm:px-3 sm:py-1.5 sm:text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-amber-300 ${
                 isSelected
-                  ? 'scale-115 bg-amber-600 border-[#FFFFFF] text-[#FFFFFF] shadow-lg z-10'
-                  : 'bg-[#000000]/85 border-[#FFFFFF]/85 text-[#FFFFFF] hover:scale-110 hover:bg-amber-700'
+                  ? 'z-10 bg-amber-600 border-[#FFFFFF] text-[#FFFFFF] shadow-lg'
+                  : 'bg-[#000000]/80 border-[#FFFFFF]/60 text-[#FFFFFF] hover:bg-amber-700'
               }`}
             >
-              {spot.number}
+              {spot.label}
             </button>
           );
         })}
@@ -154,9 +184,6 @@ export function TackAnatomyDiagram() {
                   : 'bg-[#FAFAFA] border-[#E5E5EA] text-[#363636] hover:border-[#A87B1F] dark:bg-[#0D0D0D] dark:border-[#1C1C1C] dark:text-[#C7C7CC] dark:hover:border-amber-500/70'
               }`}
             >
-              <span className="font-mono-tabular font-bold opacity-80">
-                {spot.number}
-              </span>
               <span>{spot.label}</span>
             </button>
           );
@@ -167,7 +194,7 @@ export function TackAnatomyDiagram() {
       <div className="mt-4 pt-4 border-t border-[#E8E8ED] dark:border-[#161616] grid grid-cols-1 sm:grid-cols-12 gap-3">
         <div className="sm:col-span-7">
           <div className="text-xs font-medium text-amber-800 dark:text-amber-400">
-            Titik 0{active.number} · {active.english}
+            {active.english}
           </div>
           <h4 className="mt-0.5 text-base font-semibold text-[#0A0A0A] dark:text-[#F5F5F7]">
             {active.label}
