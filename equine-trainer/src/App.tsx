@@ -184,9 +184,44 @@ export default function App() {
     soundEngine.setMuted(progress.muted);
   }, [progress.muted]);
 
+  const [embedDark, setEmbedDark] = useState(QS.get('theme') === 'dark');
+
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', Boolean(progress.darkMode));
-  }, [progress.darkMode]);
+    document.documentElement.classList.toggle(
+      'dark',
+      EMBED ? embedDark : Boolean(progress.darkMode)
+    );
+  }, [progress.darkMode, embedDark]);
+
+  // Mode embed: tinggi otomatis (halaman belajar) + sinkron tema & navigasi dengan dashboard
+  useEffect(() => {
+    if (!EMBED) return;
+    const html = document.documentElement;
+    html.classList.add('embed');
+    html.classList.toggle('flow', !EMBED_MODE);
+    const onMsg = (e: MessageEvent) => {
+      if (e.data && e.data.type === 'ab-theme') setEmbedDark(Boolean(e.data.dark));
+    };
+    window.addEventListener('message', onMsg);
+    let ro: ResizeObserver | null = null;
+    if (!EMBED_MODE) {
+      const rootEl = document.getElementById('root');
+      if (rootEl) {
+        const post = () =>
+          window.parent?.postMessage(
+            { type: 'ab-game-h', h: Math.ceil(rootEl.getBoundingClientRect().height) },
+            '*'
+          );
+        ro = new ResizeObserver(post);
+        ro.observe(rootEl);
+        post();
+      }
+    }
+    return () => {
+      window.removeEventListener('message', onMsg);
+      ro?.disconnect();
+    };
+  }, []);
 
   const handleToggleMute = useCallback(() => {
     setProgress((prev) => {
@@ -422,6 +457,7 @@ export default function App() {
     setAcademyPage(nextPage);
     setAppView('ACADEMY');
     window.scrollTo({ top: 0, behavior: 'auto' });
+    if (EMBED) window.parent?.postMessage({ type: 'ab-game-top' }, '*');
   }, []);
 
   const handleOpenLesson = useCallback((lessonId: string) => {
@@ -429,6 +465,7 @@ export default function App() {
     setAcademyPage('LESSON');
     setAppView('ACADEMY');
     window.scrollTo({ top: 0, behavior: 'auto' });
+    if (EMBED) window.parent?.postMessage({ type: 'ab-game-top' }, '*');
   }, []);
 
   const handleLaunchSimulator = useCallback((targetMode: GameMode) => {

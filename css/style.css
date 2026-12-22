@@ -1157,3 +1157,14 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .gtabs button[aria-selected="true"]::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-radius: 50%; background: var(--gold-bright, #d4af5a); vertical-align: middle; }
 .dark .gtabs, [data-theme="dark"] .gtabs { background: #1c1c1e; }
 @media (max-width: 700px) { .gtabs { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .gtabs::-webkit-scrollbar { display: none; } .gtabs-grp { flex: none; } }
+
+/* Game latihan: tanpa bingkai, tab menempel saat scroll */
+.gtabs { position: sticky; top: 72px; z-index: 20; box-shadow: 0 0 0 6px var(--bg, #fff); }
+.gm { border: 0; border-radius: 0; box-shadow: none; background: transparent; min-height: 0; height: auto; overflow: visible; }
+.gm iframe { width: 100%; border: 0; display: block; background: transparent; color-scheme: normal; }
+.gm.sim iframe { height: calc(100vh - 170px); min-height: 520px; border-radius: 16px; background: #0a0a0a; }
+.gm.flow iframe { height: 900px; }
+@media (max-width: 700px) { .gm.sim iframe { height: calc(100vh - 150px); min-height: 480px; border-radius: 12px; } .gtabs { top: 70px; } }
+
+/* Jangan jadikan body sebagai scroll container (merusak sticky topbar & tab) */
+html, body { overflow-x: clip; overflow-y: visible; }

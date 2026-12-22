@@ -131,7 +131,7 @@ export function AcademyPortal({
   return (
     <div
       ref={scrollRef}
-      className="h-full w-full overflow-y-auto bg-[#F3F3F5] text-[#0A0A0A] transition-colors flex flex-col dark:bg-[#0D0D0D] dark:text-[#F5F5F7]"
+      className="ab-root h-full w-full overflow-y-auto bg-[#F3F3F5] text-[#0A0A0A] transition-colors flex flex-col dark:bg-[#0D0D0D] dark:text-[#F5F5F7]"
     >
       {!embed && <TopNav
         page={page}

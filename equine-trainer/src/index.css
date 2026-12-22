@@ -51,3 +51,8 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Mode embed (dashboard member): halaman belajar mengalir mengikuti scroll halaman induk */
+html.embed.flow, html.embed.flow body, html.embed.flow #root { height: auto; min-height: 0; overflow: visible; }
+html.embed.flow .ab-root { height: auto !important; min-height: 0 !important; overflow: visible !important; background: transparent !important; }
+html.embed body { background: transparent; }
