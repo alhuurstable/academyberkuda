@@ -34,8 +34,9 @@ const AB = (() => {
   };
   const DURATIONS = ['09:40', '12:15', '14:30', '11:05', '16:20', '10:45', '13:10', '15:35'];
 
+  const INTRO_LESSON = { id: '1-0', levelId: 1, order: 0, title: 'Manfaat Berkuda: Mengapa Memulai', duration: '08:20', preview: true, videoId: '' };
   const buildLessons = () => {
-    const out = [];
+    const out = [{ ...INTRO_LESSON }];
     LEVELS.forEach((lv) => {
       LESSON_TITLES[lv.id].forEach((title, i) => {
         out.push({
@@ -191,6 +192,7 @@ const AB = (() => {
     if (!db || !db.users) { db = seed(); save(); }
     // Migrasi data lama: tambahkan bagian yang belum ada tanpa menghapus data pengguna
     let dirty = false;
+    if (!db.lessons.some((l) => l.id === '1-0')) { db.lessons.unshift({ ...INTRO_LESSON }); dirty = true; }
     if (!db.exams) { db.exams = buildExams(); db.results = db.results || []; dirty = true; }
     if (!db.permissions) { db.permissions = defaultPerms(); dirty = true; }
     if (!db.payments) { db.payments = buildPayments(db.users, db.settings.price); dirty = true; }

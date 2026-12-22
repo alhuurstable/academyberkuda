@@ -84,10 +84,10 @@
     root.innerHTML = `${UI.pageHead('Belajar', 'Pilih level dan selesaikan materi satu per satu.')}
       <div class="level-tabs">${db.levels.map((l) => `<button data-lv="${l.id}" class="${l.id === activeLevel ? 'on' : ''}">Level ${l.id} · ${AB.pct(user.id, l.id)}%</button>`).join('')}</div>
       <div class="card" style="margin-bottom:18px"><h3>${esc(lv.name)}</h3><p class="muted" style="margin:6px 0 14px">${esc(lv.desc)}</p><div class="bar"><i style="width:${AB.pct(user.id, lv.id)}%"></i></div></div>
-      <div>${AB.lessonsOf(lv.id).map((l) => {
+      <div>${AB.lessonsOf(lv.id).map((l, idx) => {
         const locked = !isActive() && !l.preview;
         return `<button class="lesson ${done.has(l.id) ? 'done' : ''}" data-lesson="${l.id}" ${locked ? 'disabled style="opacity:.55;cursor:not-allowed"' : ''}>
-          <span class="no">${done.has(l.id) ? icon('check', 16) : l.order}</span>
+          <span class="no">${done.has(l.id) ? icon('check', 16) : idx + 1}</span>
           <span class="grow"><span class="t">${esc(l.title)}</span><br><span class="s">${l.duration} menit${l.preview ? ' · Pratinjau gratis' : ''}${locked ? ' · Terkunci' : ''}</span></span>${icon('play', 16)}</button>`;
       }).join('')}</div>`;
     root.querySelectorAll('[data-lv]').forEach((b) => (b.onclick = () => { activeLevel = Number(b.dataset.lv); ctx.rerender(); }));
@@ -102,9 +102,20 @@
     const video = l.videoId
       ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(l.videoId)}" title="${esc(l.title)}" allowfullscreen loading="lazy"></iframe>`
       : `<div class="ph"><div class="circle">${icon('play', 24)}</div><span>Video materi akan tersedia di sini</span></div>`;
-    const m = UI.modal(l.title, `<p class="muted" style="margin:-8px 0 16px">Level ${l.levelId} · ${l.duration} menit</p><div class="player">${video}</div>`,
-      `<button class="btn btn-ghost" data-close>Tutup</button><button class="btn ${done ? 'btn-ghost' : 'btn-primary'}" id="mark">${done ? 'Batalkan tanda selesai' : 'Tandai selesai'}</button>`);
+    const g = typeof MATERI !== 'undefined' ? MATERI.get(l.id) : null;
+    const guide = g ? `<div class="guide">
+        <p class="guide-sum">${esc(g.summary)}</p>
+        <h4>Langkah demi langkah</h4>
+        <ol class="steps">${g.steps.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
+        <h4>Kesalahan yang sering terjadi</h4>
+        <ul class="miss">${g.mistakes.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        <div class="tip"><b>Tips pelatih</b>${esc(g.tip)}</div></div>` : '';
+    const seq = db.levels.flatMap((lv) => AB.lessonsOf(lv.id)), nx = seq[seq.findIndex((x) => x.id === l.id) + 1];
+    const canNext = nx && (isActive() || nx.preview);
+    const m = UI.modal(l.title, `<p class="muted" style="margin:-8px 0 16px">Level ${l.levelId} · ${l.duration} menit</p><div class="player">${video}</div>${guide}`,
+      `<button class="btn btn-ghost" data-close>Tutup</button>${canNext ? '<button class="btn btn-ghost" id="nxt">Materi berikutnya</button>' : ''}<button class="btn ${done ? 'btn-ghost' : 'btn-primary'}" id="mark">${done ? 'Batalkan tanda selesai' : 'Tandai selesai'}</button>`);
     m.el.style.width = 'min(720px,100%)';
+    const nb = m.el.querySelector('#nxt'); if (nb) nb.onclick = () => { m.close(); activeLevel = nx.levelId; ctx.rerender(); openLesson(nx.id, ctx); };
     m.el.querySelector('#mark').onclick = () => {
       const now = AB.toggleLesson(user.id, l.id);
       m.close(); UI.toast(now ? 'Materi ditandai selesai.' : 'Tanda selesai dibatalkan.'); ctx.rerender();
