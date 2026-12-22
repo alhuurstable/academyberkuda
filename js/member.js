@@ -312,6 +312,7 @@
   };
 
   const GAME_TABS = [
+    { id: '3d', label: 'Berkuda 3D', grp: 'Simulasi' },
     { id: 'bonding', label: 'Bonding Kuda', grp: 'Simulasi' },
     { id: 'side', label: 'Lompat & Tempo', grp: 'Simulasi' },
     { id: 'drone', label: 'Drone View (Slalom)', grp: 'Simulasi' },
@@ -319,10 +320,10 @@
     { id: 'kurikulum', label: 'Kurikulum', grp: 'Belajar' },
     { id: 'alat', label: 'Alat Berkuda', grp: 'Belajar' },
   ];
-  let gameTab = 'bonding';
+  let gameTab = '3d';
   const game = (root) => {
     const dark = () => document.documentElement.dataset.theme === 'dark';
-    const url = (t) => 'game/index.html?embed=1&view=' + t + (dark() ? '&theme=dark' : '');
+    const url = (t) => t === '3d' ? 'game3d/index.html' : 'game/index.html?embed=1&view=' + t + (dark() ? '&theme=dark' : '');
     const isFlow = (t) => t === 'kurikulum' || t === 'alat';
     root.innerHTML = UI.pageHead('Game latihan', 'Pilih tab untuk berlatih: simulasi interaktif, kurikulum, dan perlengkapan berkuda.',
       '<a class="btn btn-ghost btn-sm" id="gm-full" href="' + url(gameTab) + '" target="_blank" rel="noopener">Layar penuh</a>') +

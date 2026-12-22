@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Berkuda 3D — Academy Berkuda</title>
+<!-- Model kuda: "Horse" oleh Quaternius, lisensi CC0 (domain publik). -->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a0a0a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; color: #fff; -webkit-user-select: none; user-select: none; touch-action: none; }
+  canvas { display: block; width: 100%; height: 100%; }
+  .hud { position: absolute; pointer-events: none; }
+  .panel { background: rgba(0,0,0,.62); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  #top { top: 12px; left: 12px; padding: 12px 16px; min-width: 210px; }
+  #top small { display: block; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: #d4af5a; font-weight: 700; }
+  #gait { font-size: 26px; font-weight: 700; letter-spacing: -.02em; margin-top: 2px; }
+  #beat { font-size: 12px; color: rgba(255,255,255,.7); margin-top: 2px; }
+  #spd { margin-top: 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  #spd b { font-size: 20px; }
+  .steps { display: flex; gap: 4px; margin-top: 10px; }
+  .steps i { flex: 1; height: 4px; border-radius: 3px; background: rgba(255,255,255,.2); }
+  .steps i.on { background: #d4af5a; }
+  #right { top: 12px; right: 12px; display: flex; gap: 8px; pointer-events: auto; }
+  .btn { pointer-events: auto; cursor: pointer; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.62); color: #fff; border-radius: 12px; padding: 10px 14px; font: 600 12.5px/1 inherit; font-family: inherit; backdrop-filter: blur(8px); }
+  .btn:hover { border-color: #d4af5a; color: #d4af5a; }
+  .btn.on { background: #d4af5a; color: #000; border-color: #d4af5a; }
+  #task { top: 12px; left: 50%; transform: translateX(-50%); padding: 9px 16px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+  #task b { color: #d4af5a; }
+  #help { bottom: 12px; left: 12px; padding: 10px 14px; font-size: 11.5px; line-height: 1.7; color: rgba(255,255,255,.82); }
+  #help kbd { display: inline-block; min-width: 18px; text-align: center; padding: 1px 6px; border-radius: 6px; background: rgba(255,255,255,.14); font: 600 11px/1.5 inherit; font-family: inherit; margin-right: 2px; }
+  #toast { bottom: 90px; left: 50%; transform: translateX(-50%); padding: 10px 18px; font-size: 13px; font-weight: 600; opacity: 0; transition: opacity .3s; white-space: nowrap; }
+  #toast.on { opacity: 1; }
+  #load { position: absolute; inset: 0; display: grid; place-items: center; background: #0a0a0a; z-index: 5; text-align: center; transition: opacity .5s; }
+  #load b { display: block; font-size: 22px; letter-spacing: -.02em; }
+  #load span { display: block; margin-top: 8px; font-size: 13px; color: #d4af5a; }
+  #pad { display: none; position: absolute; inset: auto 0 14px 0; pointer-events: none; justify-content: space-between; padding: 0 14px; align-items: flex-end; }
+  #pad div { display: grid; gap: 8px; pointer-events: auto; }
+  #pad .l { grid-template-columns: 62px 62px; }
+  #pad .r { grid-template-columns: 62px 62px; }
+  #pad button { height: 62px; border-radius: 18px; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.55); color: #fff; font: 700 13px/1.1 inherit; font-family: inherit; }
+  #pad button:active { background: #d4af5a; color: #000; }
+  @media (pointer: coarse) { #pad { display: flex; } #help { display: none; } #toast { bottom: 170px; } }
+  @media (max-width: 640px) { #task { top: auto; bottom: 150px; font-size: 11.5px; } #top { min-width: 170px; padding: 10px 12px; } #gait { font-size: 21px; } .btn { padding: 9px 10px; font-size: 11.5px; } }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="load"><div><b>Berkuda 3D</b><span id="load-t">Memuat arena dan kuda…</span></div></div>
+
+<div class="hud panel" id="top">
+  <small>Irama langkah</small>
+  <div id="gait">Berhenti</div>
+  <div id="beat">Kuda diam, siap berangkat</div>
+  <div class="steps" id="steps"><i></i><i></i><i></i><i></i></div>
+  <div id="spd"><b>0</b> km/jam</div>
+</div>
+<div class="hud panel" id="task">Lewati gerbang slalom: <b id="gates">0 / 6</b></div>
+<div class="hud" id="right">
+  <button class="btn" id="cam-btn">Kamera: Belakang</button>
+  <button class="btn" id="snd-btn">Suara: Nyala</button>
+</div>
+<div class="hud panel" id="help">
+  <kbd>W</kbd><kbd>S</kbd> naik / turun irama (walk, trot, canter, gallop)<br>
+  <kbd>A</kbd><kbd>D</kbd> belok &nbsp; <kbd>Spasi</kbd> lompat &nbsp; <kbd>C</kbd> ganti kamera &nbsp; seret mouse: putar kamera
+</div>
+<div class="hud panel" id="toast"></div>
+<div id="pad">
+  <div class="l"><button data-k="left">◀<br>Kiri</button><button data-k="right">▶<br>Kanan</button></div>
+  <div class="r"><button data-k="up">▲<br>Cepat</button><button data-k="jump">Lompat</button><button data-k="down">▼<br>Pelan</button><button data-k="cam">Kamera</button></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  if (!window.THREE || !THREE.GLTFLoader) { $('load-t').textContent = 'Gagal memuat mesin 3D. Periksa koneksi internet.'; return; }
+
+  // ---------- Dasar ----------
+  const canvas = $('c');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.95;
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0xcfe0ea, 90, 520);
+  const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 1400);
+
+  // Langit gradasi
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(1000, 24, 16), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { top: { value: new THREE.Color(0x3f7fc4) }, mid: { value: new THREE.Color(0xa9cde6) }, bot: { value: new THREE.Color(0xf3e6cf) } },
+    vertexShader: 'varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader: 'varying vec3 p; uniform vec3 top; uniform vec3 mid; uniform vec3 bot; void main(){ float h = clamp(p.y,0.,1.); vec3 c = mix(bot, mid, smoothstep(0.,.22,h)); c = mix(c, top, smoothstep(.22,.9,h)); gl_FragColor = vec4(c,1.); }'
+  }));
+  scene.add(sky);
+
+  scene.add(new THREE.HemisphereLight(0xdfeeff, 0x6f7f4f, 0.85));
+  const sun = new THREE.DirectionalLight(0xfff1d6, 1.35);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  const sc = sun.shadow.camera; sc.left = -40; sc.right = 40; sc.top = 40; sc.bottom = -40; sc.near = 1; sc.far = 260;
+  sun.shadow.bias = -0.0006;
+  scene.add(sun, sun.target);
+  const SUN_DIR = new THREE.Vector3(60, 95, 40);
+
+  // ---------- Tekstur prosedural ----------
+  function noiseTex(base, vary, size, rep, blades) {
+    const cv = document.createElement('canvas'); cv.width = cv.height = size;
+    const g = cv.getContext('2d'); g.fillStyle = base; g.fillRect(0, 0, size, size);
+    for (let i = 0; i < size * size * 0.5; i++) {
+      const x = Math.random() * size, y = Math.random() * size, c = vary[(Math.random() * vary.length) | 0];
+      g.fillStyle = c; g.globalAlpha = 0.25 + Math.random() * 0.4;
+      if (blades) g.fillRect(x, y, 1, 2 + Math.random() * 4); else g.fillRect(x, y, 1.5, 1.5);
+    }
+    g.globalAlpha = 1;
+    const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep);
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.encoding = THREE.sRGBEncoding; return t;
+  }
+  const grassTex = noiseTex('#5d8a3c', ['#6fa046', '#4c7430', '#7aa850', '#557f37', '#8ab45a'], 256, 260, true);
+  const sandTex = noiseTex('#cdb48a', ['#d9c39c', '#bfa57a', '#c7ad82', '#e0cca8'], 256, 26, false);
+  const dirtTex = noiseTex('#8d7652', ['#9a8460', '#7d6847', '#a08b68'], 128, 40, false);
+
+  // ---------- Dunia ----------
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600), new THREE.MeshLambertMaterial({ map: grassTex }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+  const ARENA = { w: 78, d: 50 }; // meter
+  const arena = new THREE.Mesh(new THREE.PlaneGeometry(ARENA.w, ARENA.d), new THREE.MeshLambertMaterial({ map: sandTex }));
+  arena.rotation.x = -Math.PI / 2; arena.position.y = 0.02; arena.receiveShadow = true; scene.add(arena);
+
+  // Jalur tanah keluar arena
+  const trail = new THREE.Mesh(new THREE.PlaneGeometry(7, 240), new THREE.MeshLambertMaterial({ map: dirtTex }));
+  trail.rotation.x = -Math.PI / 2; trail.position.set(0, 0.015, -ARENA.d / 2 - 120); trail.receiveShadow = true; scene.add(trail);
+
+  // Pagar arena (instanced)
+  const wood = new THREE.MeshLambertMaterial({ color: 0xf2efe6 });
+  const posts = [], rails = [];
+  function fenceLine(x1, z1, x2, z2) {
+    const len = Math.hypot(x2 - x1, z2 - z1), n = Math.round(len / 3);
+    for (let i = 0; i <= n; i++) posts.push([x1 + (x2 - x1) * i / n, z1 + (z2 - z1) * i / n]);
+    rails.push([(x1 + x2) / 2, (z1 + z2) / 2, len, Math.atan2(x2 - x1, z2 - z1)]);
+  }
+  const hw = ARENA.w / 2, hd = ARENA.d / 2, GATE = 5;
+  fenceLine(-hw, hd, hw, hd); fenceLine(-hw, -hd, -GATE, -hd); fenceLine(GATE, -hd, hw, -hd);
+  fenceLine(-hw, -hd, -hw, hd); fenceLine(hw, -hd, hw, hd);
+  const postM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 1.5, 0.16), wood, posts.length);
+  const M = new THREE.Matrix4();
+  posts.forEach((p, i) => { M.makeTranslation(p[0], 0.75, p[1]); postM.setMatrixAt(i, M); });
+  postM.castShadow = true; scene.add(postM);
+  rails.forEach((r) => [0.55, 1.0, 1.4].forEach((y) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.13, r[2]), wood);
+    m.position.set(r[0], y, r[1]); m.rotation.y = r[3]; m.castShadow = true; scene.add(m);
+  }));
+
+  // Pohon (instanced), kandang, gunung
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const N_TREE = 260;
+  const trunkM = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.34, 3, 6), new THREE.MeshLambertMaterial({ color: 0x5b4330 }), N_TREE);
+  const leafM = new THREE.InstancedMesh(new THREE.ConeGeometry(2.4, 7, 7), new THREE.MeshLambertMaterial({ color: 0x2f5d34 }), N_TREE);
+  const leaf2M = new THREE.InstancedMesh(new THREE.ConeGeometry(1.8, 5, 7), new THREE.MeshLambertMaterial({ color: 0x3b7040 }), N_TREE);
+  const q = new THREE.Quaternion(), s3 = new THREE.Vector3(), p3 = new THREE.Vector3();
+  for (let i = 0; i < N_TREE; i++) {
+    let x, z;
+    do { x = rnd(-420, 420); z = rnd(-420, 420); }
+    while ((Math.abs(x) < hw + 14 && Math.abs(z) < hd + 14) || (Math.abs(x) < 9 && z < -hd && z > -hd - 250));
+    const s = rnd(0.8, 1.7);
+    q.setFromEuler(new THREE.Euler(0, rnd(0, 6.28), 0));
+    M.compose(p3.set(x, 1.5 * s, z), q, s3.set(s, s, s)); trunkM.setMatrixAt(i, M);
+    M.compose(p3.set(x, 5.6 * s, z), q, s3.set(s, s, s)); leafM.setMatrixAt(i, M);
+    M.compose(p3.set(x, 8.2 * s, z), q, s3.set(s, s, s)); leaf2M.setMatrixAt(i, M);
+  }
+  [trunkM, leafM, leaf2M].forEach((m) => { m.castShadow = true; scene.add(m); });
+
+  const mountMat = new THREE.MeshLambertMaterial({ color: 0x6f8c8f, flatShading: true });
+  for (let i = 0; i < 16; i++) {
+    const a = i / 16 * Math.PI * 2 + rnd(-0.1, 0.1), r = rnd(560, 680), h = rnd(70, 170);
+    const m = new THREE.Mesh(new THREE.ConeGeometry(rnd(120, 210), h, 7), mountMat);
+    m.position.set(Math.cos(a) * r, h / 2 - 6, Math.sin(a) * r); m.rotation.y = rnd(0, 3); scene.add(m);
+  }
+
+  // Kandang
+  const stable = new THREE.Group();
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(22, 4.2, 8), new THREE.MeshLambertMaterial({ color: 0x8a5a36 }));
+  wall.position.y = 2.1; wall.castShadow = wall.receiveShadow = true;
+  const roof = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 6.2, 3, 4, 1), new THREE.MeshLambertMaterial({ color: 0x2b2b2b }));
+  roof.scale.set(2.6, 1, 1); roof.rotation.y = Math.PI / 4; roof.position.y = 5.6; roof.castShadow = true;
+  stable.add(wall, roof);
+  for (let i = -2; i <= 2; i++) { const d = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.8, 0.1), new THREE.MeshLambertMaterial({ color: 0x3a2616 })); d.position.set(i * 4, 1.4, 4.03); stable.add(d); }
+  stable.position.set(hw + 24, 0, 6); stable.rotation.y = -Math.PI / 2; scene.add(stable);
+
+  // Gerbang slalom & rintangan
+  const gates = [];
+  const coneG = new THREE.ConeGeometry(0.28, 0.9, 10), coneMat = new THREE.MeshLambertMaterial({ color: 0xf0560f }), doneMat = new THREE.MeshLambertMaterial({ color: 0xd4af5a });
+  [[-26, 12], [-14, -8], [-2, 12], [10, -8], [22, 12], [30, -6]].forEach((g, i) => {
+    const a = new THREE.Mesh(coneG, coneMat), b = new THREE.Mesh(coneG, coneMat);
+    a.position.set(g[0], 0.47, g[1] - 2.4); b.position.set(g[0], 0.47, g[1] + 2.4);
+    a.castShadow = b.castShadow = true; scene.add(a, b);
+    gates.push({ x: g[0], z: g[1], a, b, done: false, n: i + 1 });
+  });
+  const jumps = [];
+  [[-16, -18, 0], [14, -18, 0], [0, 19, 0]].forEach((j) => {
+    const g = new THREE.Group();
+    [-2.2, 2.2].forEach((x) => { const st = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.5, 0.22), new THREE.MeshLambertMaterial({ color: 0xffffff })); st.position.set(0, 0.75, x); st.castShadow = true; g.add(st); });
+    const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 4.4, 10), new THREE.MeshLambertMaterial({ color: 0xc9302c }));
+    rail.rotation.x = Math.PI / 2; rail.position.y = 0.72; rail.castShadow = true; g.add(rail);
+    const rail2 = rail.clone(); rail2.material = new THREE.MeshLambertMaterial({ color: 0xffffff }); rail2.position.y = 0.4; g.add(rail2);
+    g.position.set(j[0], 0, j[1]); scene.add(g);
+    jumps.push({ x: j[0], z: j[1], rail, cool: 0 });
+  });
+
+  // ---------- Kuda & penunggang ----------
+  const horse = new THREE.Group(); scene.add(horse);          // posisi + arah
+  const tilt = new THREE.Group(); horse.add(tilt);             // miring saat belok
+  let mixer = null, acts = {}, headBone = null, current = null, backBone = null, modelRef = null; const backRest = new THREE.Vector3(), backNow = new THREE.Vector3(); const spineBones = [];
+
+  const rider = new THREE.Group(), hands = new THREE.Group();
+  (function buildRider() {
+    const jacket = new THREE.MeshLambertMaterial({ color: 0x101010 }), breeches = new THREE.MeshLambertMaterial({ color: 0xe9e4d6 });
+    const skin = new THREE.MeshLambertMaterial({ color: 0xd9a47c }), boot = new THREE.MeshLambertMaterial({ color: 0x1a1210 }), helmet = new THREE.MeshLambertMaterial({ color: 0x0c0c0c });
+    const gold = new THREE.MeshLambertMaterial({ color: 0xd4af5a });
+    const add = (geo, mat, x, y, z, rx, par) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); if (rx) m.rotation.x = rx; m.castShadow = true; (par || rider).add(m); return m; };
+    add(new THREE.CylinderGeometry(0.17, 0.2, 0.56, 10), jacket, 0, 0.5, 0, 0.08);           // badan
+    add(new THREE.SphereGeometry(0.125, 14, 12), skin, 0, 0.95, 0.02);                        // kepala
+    const h = add(new THREE.SphereGeometry(0.145, 14, 10, 0, 6.3, 0, 1.75), helmet, 0, 0.98, 0.02);
+    add(new THREE.BoxGeometry(0.2, 0.02, 0.1), helmet, 0, 0.99, 0.16);                        // lidah helm
+    add(new THREE.TorusGeometry(0.146, 0.008, 6, 20), gold, 0, 0.955, 0.02, Math.PI / 2);
+    [-1, 1].forEach((sd) => {
+      add(new THREE.CylinderGeometry(0.085, 0.075, 0.46, 8), breeches, sd * 0.2, 0.2, 0.12, -1.05);   // paha
+      add(new THREE.CylinderGeometry(0.065, 0.06, 0.44, 8), boot, sd * 0.27, -0.14, 0.24, 0.12);      // betis/boot
+      add(new THREE.BoxGeometry(0.09, 0.07, 0.24), boot, sd * 0.27, -0.38, 0.3);                       // kaki
+      add(new THREE.CylinderGeometry(0.05, 0.045, 0.3, 8), jacket, sd * 0.2, 0.56, 0.08, -0.5);       // lengan atas
+      add(new THREE.CylinderGeometry(0.042, 0.04, 0.3, 8), jacket, sd * 0.16, 0.4, 0.3, -1.45, hands); // lengan bawah
+      add(new THREE.SphereGeometry(0.05, 8, 8), new THREE.MeshLambertMaterial({ color: 0x2a2a2a }), sd * 0.13, 0.38, 0.46, 0, hands); // sarung tangan
+    });
+    // Pelana & alas
+    const saddle = new THREE.Group();
+    const pad = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.04, 0.72), new THREE.MeshLambertMaterial({ color: 0xf3f1ea })); pad.position.y = 0.0;
+    const seat = new THREE.Mesh(new THREE.SphereGeometry(0.3, 14, 10), new THREE.MeshLambertMaterial({ color: 0x4a2c17 })); seat.scale.set(0.9, 0.22, 1.15); seat.position.y = 0.06;
+    saddle.add(pad, seat); saddle.position.y = 0.1; saddle.name = 'saddle';
+    rider.userData.saddle = saddle;
+  })();
+
+  // Tali kekang (garis dari tangan ke kepala kuda)
+  const reinGeo = new THREE.BufferGeometry(); reinGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3));
+  const reins = new THREE.LineSegments(reinGeo, new THREE.LineBasicMaterial({ color: 0x2b1a0e })); reins.frustumCulled = false; scene.add(reins);
+
+  const seatPos = new THREE.Vector3(0, 1.5, 0.05); // disetel setelah model dimuat
+  const riderRoot = new THREE.Group(); tilt.add(riderRoot); riderRoot.add(rider, hands);
+
+  // Warna material ditulis dalam sRGB; ubah ke linear agar tidak pucat
+  (function () { const seen = new Set(); scene.traverse((o) => { if (!o.material || o.material.isShaderMaterial) return; (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (m.color && !seen.has(m)) { seen.add(m); m.color.convertSRGBToLinear(); } }); }); doneMat.color.convertSRGBToLinear(); })();
+
+  new THREE.GLTFLoader().load('models/horse.glb', (gltf) => {
+    const model = gltf.scene;
+    let box = new THREE.Box3().setFromObject(model), size = box.getSize(new THREE.Vector3());
+    const k = 2.25 / size.y; model.scale.multiplyScalar(k);
+    box = new THREE.Box3().setFromObject(model); size = box.getSize(new THREE.Vector3());
+    const c = box.getCenter(new THREE.Vector3());
+    model.position.x -= c.x; model.position.z -= c.z; model.position.y -= box.min.y;
+    const coat = { Main: 0x5a3018, Main_Dark: 0x2a1508, Main_Light: 0x7a4726, Hair: 0x120a05, Muzzle: 0x2b1a12, Hooves: 0x18120e };
+    model.traverse((o) => {
+      if (o.isMesh) {
+        o.castShadow = true; o.frustumCulled = false;
+        const mats = Array.isArray(o.material) ? o.material : [o.material];
+        mats.forEach((m) => { if (coat[m.name] !== undefined) m.color.setHex(coat[m.name]).convertSRGBToLinear(); m.roughness = 0.75; m.metalness = 0; });
+      }
+      if (o.isBone && o.name === 'Head') headBone = o;
+      if (o.isBone && /^(Body|Back|Torso|Torso2|Torso3)$/.test(o.name)) spineBones.push(o);
+    });
+    tilt.add(model);
+    // Posisi duduk: di punggung, sedikit di belakang gumba
+    seatPos.set(0, size.y * 0.66, size.z * 0.02);
+    const sd = rider.userData.saddle; sd.position.set(0, seatPos.y - 0.04, seatPos.z); tilt.add(sd);
+    riderRoot.position.copy(seatPos);
+    // Tulang punggung terdekat dengan pelana: penunggang ikut gerak punggung di semua animasi
+    scene.updateMatrixWorld(true);
+    let best = 1e9; const sw = tilt.localToWorld(seatPos.clone());
+    spineBones.forEach((b) => { const d = b.getWorldPosition(new THREE.Vector3()).distanceTo(sw); if (d < best) { best = d; backBone = b; } });
+    if (backBone) tilt.worldToLocal(backBone.getWorldPosition(backRest));
+
+    mixer = new THREE.AnimationMixer(model);
+    const byName = {}; gltf.animations.forEach((a) => { if (a.name.indexOf('|') < 0) byName[a.name] = a; });
+    ['Idle', 'Walk', 'Gallop', 'Gallop_Jump', 'Eating'].forEach((n) => { if (byName[n]) { acts[n] = mixer.clipAction(byName[n]); } });
+    if (acts.Gallop_Jump) { acts.Gallop_Jump.setLoop(THREE.LoopOnce, 1); acts.Gallop_Jump.clampWhenFinished = false; }
+    play('Idle', 0);
+    $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 600);
+    ready = true;
+  }, undefined, () => { $('load-t').textContent = 'Model kuda gagal dimuat.'; });
+
+  function play(name, fade) {
+    const a = acts[name]; if (!a || current === a) return;
+    a.reset().setEffectiveWeight(1).play();
+    if (current) current.crossFadeTo(a, fade === undefined ? 0.35 : fade, false);
+    current = a;
+  }
+
+  // ---------- Irama langkah ----------
+  // speed m/s, clip animasi + kecepatan putar, ketukan per siklus (fraksi), naik-turun punggung
+  const GAITS = [
+    { id: 'Berhenti', beat: 'Kuda diam, siap berangkat', v: 0, clip: 'Idle', ts: 1, beats: [], bob: 0.0, f: 0 },
+    { id: 'Walk', beat: '4 ketukan, selalu ada kaki di tanah', v: 1.7, clip: 'Walk', ts: 0.95, beats: [0, 0.25, 0.5, 0.75], bob: 0.012, f: 2 },
+    { id: 'Trot', beat: '2 ketukan, kaki diagonal berpasangan', v: 3.9, clip: 'Walk', ts: 1.9, beats: [0, 0.5], bob: 0.05, f: 2 },
+    { id: 'Canter', beat: '3 ketukan lalu melayang sesaat', v: 6.4, clip: 'Gallop', ts: 0.66, beats: [0, 0.2, 0.4], bob: 0.06, f: 1 },
+    { id: 'Gallop', beat: '4 ketukan cepat, langkah terpanjang', v: 11.5, clip: 'Gallop', ts: 1.05, beats: [0, 0.1, 0.22, 0.32], bob: 0.045, f: 1 },
+  ];
+  let gi = 0, speed = 0, heading = Math.PI, steer = 0, steerIn = 0, ready = false;
+  let jumpT = -1, jumpY = 0, phasePrev = 0, bobPhase = 0;
+  horse.position.set(-32, 0, 18);
+
+  function setGait(n) {
+    n = Math.max(0, Math.min(GAITS.length - 1, n)); if (n === gi) return;
+    gi = n; const g = GAITS[gi];
+    $('gait').textContent = g.id; $('beat').textContent = g.beat;
+    [...$('steps').children].forEach((el, i) => el.classList.toggle('on', i < gi));
+    if (jumpT < 0) { play(g.clip, 0.4); }
+  }
+
+  // ---------- Suara tapak ----------
+  let actx = null, soundOn = true, noiseBuf = null;
+  function initAudio() {
+    if (actx) return;
+    try {
+      actx = new (window.AudioContext || window.webkitAudioContext)();
+      noiseBuf = actx.createBuffer(1, actx.sampleRate * 0.12, actx.sampleRate);
+      const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2.2);
+    } catch (e) { actx = null; }
+  }
+  function hoof(vol, onSand) {
+    if (!actx || !soundOn) return;
+    const src = actx.createBufferSource(); src.buffer = noiseBuf; src.playbackRate.value = 0.8 + Math.random() * 0.35;
+    const f = actx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = onSand ? 420 : 760;
+    const g = actx.createGain(); g.gain.value = vol;
+    src.connect(f); f.connect(g); g.connect(actx.destination); src.start();
+  }
+
+  // ---------- Input ----------
+  const keys = {};
+  const CAMS = ['Belakang', 'Drone', 'Dari pelana']; let cam = 0;
+  function nextCam() {
+    cam = (cam + 1) % CAMS.length; $('cam-btn').textContent = 'Kamera: ' + CAMS[cam];
+    rider.visible = cam !== 2; camera.fov = cam === 2 ? 72 : cam === 1 ? 46 : 58; camera.updateProjectionMatrix();
+    toast('Kamera: ' + CAMS[cam]);
+  }
+  function jump() {
+    if (jumpT >= 0 || !ready) return;
+    if (gi < 2) { toast('Naikkan irama dulu (minimal trot) untuk melompat'); return; }
+    jumpT = 0; if (acts.Gallop_Jump) { const a = acts.Gallop_Jump; a.reset().setEffectiveWeight(1).play(); if (current && current !== a) current.crossFadeTo(a, 0.15, false); current = a; }
+  }
+  window.addEventListener('keydown', (e) => {
+    initAudio(); if (actx && actx.state === 'suspended') actx.resume();
+    const k = e.code; if (keys[k]) return; keys[k] = true;
+    if (k === 'KeyW' || k === 'ArrowUp') { setGait(gi + 1); e.preventDefault(); }
+    else if (k === 'KeyS' || k === 'ArrowDown') { setGait(gi - 1); e.preventDefault(); }
+    else if (k === 'Space') { jump(); e.preventDefault(); }
+    else if (k === 'KeyC') nextCam();
+    else if (k === 'ArrowLeft' || k === 'ArrowRight') e.preventDefault();
+  });
+  window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+  $('cam-btn').onclick = nextCam;
+  $('snd-btn').onclick = () => { initAudio(); soundOn = !soundOn; $('snd-btn').textContent = 'Suara: ' + (soundOn ? 'Nyala' : 'Mati'); };
+  const padKeys = { left: false, right: false };
+  document.querySelectorAll('#pad button').forEach((b) => {
+    const k = b.dataset.k;
+    const down = (e) => { e.preventDefault(); initAudio(); if (actx && actx.state === 'suspended') actx.resume();
+      if (k === 'up') setGait(gi + 1); else if (k === 'down') setGait(gi - 1); else if (k === 'jump') jump(); else if (k === 'cam') nextCam(); else padKeys[k] = true; };
+    const up = (e) => { e.preventDefault(); if (k in padKeys) padKeys[k] = false; };
+    b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
+  });
+  // Putar kamera dengan seret
+  let orbit = 0, pitch = 0.32, drag = null, orbitIdle = 0;
+  canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY }; initAudio(); });
+  window.addEventListener('pointermove', (e) => { if (!drag) return; orbit -= (e.clientX - drag.x) * 0.006; pitch = Math.max(0.08, Math.min(1.1, pitch + (e.clientY - drag.y) * 0.004)); drag = { x: e.clientX, y: e.clientY }; orbitIdle = 0; });
+  window.addEventListener('pointerup', () => { drag = null; });
+
+  let toastT = 0;
+  function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); toastT = 2.6; }
+
+  // ---------- Loop ----------
+  const clock = new THREE.Clock();
+  const camPos = new THREE.Vector3(-32, 4, 28), camLook = new THREE.Vector3(), tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3(), fwd = new THREE.Vector3();
+  let gatesDone = 0, droneYaw = heading;
+
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio())) {
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    }
+  }
+
+  function tick() {
+    requestAnimationFrame(tick);
+    const dt = Math.min(clock.getDelta(), 0.05);
+    resize();
+    if (ready) update(dt);
+    renderer.render(scene, camera);
+  }
+
+  function update(dt) {
+    const g = GAITS[gi];
+    // Kecepatan mengejar target irama (percepatan lebih lambat dari perlambatan mendadak)
+    const acc = speed < g.v ? 2.6 : 4.2;
+    speed += Math.max(-acc * dt, Math.min(acc * dt, g.v - speed));
+
+    // Belok: makin cepat makin lebar lingkarannya
+    steerIn = ((keys.KeyA || keys.ArrowLeft || padKeys.left) ? 1 : 0) - ((keys.KeyD || keys.ArrowRight || padKeys.right) ? 1 : 0);
+    steer += (steerIn - steer) * Math.min(1, dt * 5);
+    const turnRate = speed < 0.3 ? 1.1 : (1.55 / (1 + speed * 0.13));
+    heading += steer * turnRate * dt;
+    fwd.set(Math.sin(heading), 0, Math.cos(heading));
+    horse.position.addScaledVector(fwd, speed * dt);
+
+    // Batas dunia & pagar arena (sederhana: pantul pelan)
+    const p = horse.position;
+    const inX = Math.abs(p.x) < hw - 1.1, inZ = Math.abs(p.z) < hd - 1.1;
+    const wasIn = horse.userData.in !== false;
+    const atGate = Math.abs(p.x) < GATE - 0.8 && p.z < 0;
+    if (wasIn) {
+      let hit = false;
+      if (!inX) { p.x = Math.sign(p.x) * (hw - 1.1); hit = true; }
+      if (!inZ && !atGate) { p.z = Math.sign(p.z) * (hd - 1.1); hit = true; }
+      if (hit && speed > 2.2 && steerIn === 0) { speed = 0; setGait(0); toast('Kuda berhenti di depan pagar. Belok dulu, lalu jalan lagi.'); }
+      if (p.z < -hd - 1.2) horse.userData.in = false;
+    } else {
+      if (Math.abs(p.x) < hw + 1.2 && Math.abs(p.z) < hd + 1.2) {
+        if (atGate && p.z > -hd - 1.2) { if (p.z > -hd + 1.2) horse.userData.in = true; }
+        else { // dorong keluar pagar
+          const dx = hw + 1.2 - Math.abs(p.x), dz = hd + 1.2 - Math.abs(p.z);
+          if (dx < dz) p.x = Math.sign(p.x) * (hw + 1.2); else p.z = Math.sign(p.z) * (hd + 1.2);
+        }
+      }
+      const r = Math.hypot(p.x, p.z); if (r > 430) { p.multiplyScalar(430 / r); }
+    }
+
+    // Lompat
+    if (jumpT >= 0) {
+      jumpT += dt; const T = 0.95, u = jumpT / T;
+      jumpY = u < 1 ? Math.sin(Math.PI * u) * 1.15 : 0;
+      if (jumpT > 1.25) { jumpT = -1; jumpY = 0; current = null; play(GAITS[gi].clip, 0.25); }
+    }
+
+    // Animasi & ketukan tapak
+    if (mixer) {
+      if (current && jumpT < 0) current.timeScale = g.clip === 'Idle' ? 1 : g.ts * (0.55 + 0.45 * Math.min(1, speed / Math.max(0.1, g.v)));
+      mixer.update(dt);
+      if (current && g.beats.length && jumpT < 0) {
+        const dur = current.getClip().duration, ph = (current.time % dur) / dur;
+        const sand = horse.userData.in !== false;
+        // Klip Walk berisi 1 siklus penuh; untuk trot ketukannya dua kali lebih rapat secara alami
+        g.beats.forEach((b) => { const hit = phasePrev <= ph ? (b > phasePrev && b <= ph) : (b > phasePrev || b <= ph); if (hit) hoof(gi === 1 ? 0.22 : gi === 2 ? 0.3 : 0.42, sand); });
+        phasePrev = ph;
+      }
+    }
+
+    // Naik-turun punggung + miring saat belok
+    bobPhase += dt * (g.f ? (g.ts / (g.clip === 'Walk' ? 1.17 : 0.58)) * g.f * Math.PI * 2 : 0);
+    const bob = Math.sin(bobPhase) * g.bob * Math.min(1, speed / Math.max(0.1, g.v));
+    horse.position.y = jumpY;
+    horse.rotation.y = heading;
+    tilt.rotation.z += ((-steer * Math.min(0.22, speed * 0.02)) - tilt.rotation.z) * Math.min(1, dt * 4);
+    tilt.rotation.x = jumpT >= 0 ? -Math.cos(Math.PI * Math.min(1, jumpT / 0.95)) * 0.22 : 0;
+    // Penunggang: mengikuti gerak punggung; trot = posting (naik turun), canter/gallop = condong
+    const post = gi === 2 ? Math.max(0, Math.sin(bobPhase)) * 0.07 : 0;
+    let by = bob, bz = 0;
+    if (backBone) { tilt.worldToLocal(backBone.getWorldPosition(backNow)); by = (backNow.y - backRest.y) + (gi === 2 ? bob : 0); bz = backNow.z - backRest.z; }
+    riderRoot.position.set(seatPos.x, seatPos.y + by + post, seatPos.z + bz);
+    rider.userData.saddle.position.set(0, seatPos.y - 0.04 + by, seatPos.z + bz);
+    riderRoot.rotation.x = (gi >= 3 ? 0.22 : gi === 2 ? 0.08 : 0) + (jumpT >= 0 ? 0.25 : 0);
+    riderRoot.rotation.z = steer * 0.06;
+
+    // Tali kekang
+    if (headBone) {
+      headBone.getWorldPosition(tmp);
+      const pos = reinGeo.attributes.position.array;
+      [-1, 1].forEach((sd, i) => {
+        tmp2.set(sd * 0.13, 0.38, 0.46); hands.localToWorld(tmp2);
+        pos[i * 6] = tmp2.x; pos[i * 6 + 1] = tmp2.y; pos[i * 6 + 2] = tmp2.z;
+        pos[i * 6 + 3] = tmp.x + Math.cos(heading) * sd * 0.07; pos[i * 6 + 4] = tmp.y - 0.12; pos[i * 6 + 5] = tmp.z - Math.sin(heading) * sd * 0.07;
+      });
+      reinGeo.attributes.position.needsUpdate = true;
+    }
+
+    // Gerbang slalom & rintangan
+    gates.forEach((gt) => {
+      if (gt.done) return;
+      if (Math.abs(p.x - gt.x) < 0.9 && Math.abs(p.z - gt.z) < 2.3) {
+        gt.done = true; gt.a.material = gt.b.material = doneMat; gatesDone++;
+        $('gates').textContent = gatesDone + ' / ' + gates.length;
+        toast(gatesDone === gates.length ? 'Slalom selesai! Belok halus dan terkendali.' : 'Gerbang ' + gatesDone + ' lewat');
+        if (gatesDone === gates.length) setTimeout(() => { gates.forEach((x) => { x.done = false; x.a.material = x.b.material = coneMat; }); gatesDone = 0; $('gates').textContent = '0 / ' + gates.length; }, 6000);
+      }
+    });
+    jumps.forEach((j) => {
+      j.cool -= dt;
+      if (j.cool <= 0 && Math.abs(p.x - j.x) < 0.7 && Math.abs(p.z - j.z) < 2.1) {
+        j.cool = 3;
+        if (jumpY > 0.55) toast('Lompatan bersih!');
+        else { toast('Palang jatuh. Lompat (Spasi) sebelum rintangan.'); j.rail.position.y = 0.08; j.rail.rotation.z = 0.2; setTimeout(() => { j.rail.position.y = 0.72; j.rail.rotation.z = 0; }, 4000); }
+      }
+    });
+
+    // Matahari mengikuti
+    sun.position.copy(p).add(SUN_DIR); sun.target.position.copy(p);
+    sky.position.copy(camera.position);
+
+    // Kamera
+    orbitIdle += dt; if (!drag && orbitIdle > 2.5 && speed > 0.5) orbit *= Math.max(0, 1 - dt * 1.6);
+    if (cam === 0) {
+      const yaw = heading + Math.PI + orbit, dist = 6.2 + speed * 0.22;
+      tmp.set(p.x + Math.sin(yaw) * Math.cos(pitch) * dist, 1.6 + Math.sin(pitch) * dist + jumpY * 0.5, p.z + Math.cos(yaw) * Math.cos(pitch) * dist);
+      camPos.lerp(tmp, Math.min(1, dt * 4.5));
+      camLook.lerp(tmp2.set(p.x, 1.75 + jumpY * 0.6, p.z).addScaledVector(fwd, 1.5), Math.min(1, dt * 7));
+      camera.position.copy(camPos); camera.lookAt(camLook);
+    } else if (cam === 1) {
+      // Drone: tinggi di belakang, berputar pelan mengikuti arah kuda
+      let d = heading - droneYaw; d = Math.atan2(Math.sin(d), Math.cos(d)); droneYaw += d * Math.min(1, dt * 1.2);
+      tmp.set(p.x - Math.sin(droneYaw) * 13, 24, p.z - Math.cos(droneYaw) * 13);
+      camPos.lerp(tmp, Math.min(1, dt * 3));
+      camLook.lerp(tmp2.set(p.x, 0.8, p.z).addScaledVector(fwd, 3), Math.min(1, dt * 5));
+      camera.position.copy(camPos); camera.lookAt(camLook);
+    } else {
+      // Dari pelana: setinggi mata penunggang, ikut naik-turun dan miring
+      tmp.set(0, 0.98, 0.06); riderRoot.localToWorld(tmp);
+      camera.position.copy(tmp); camPos.copy(tmp);
+      tmp2.copy(tmp).addScaledVector(fwd, 12); tmp2.y = tmp.y - 3.6 + Math.sin(pitch - 0.32) * -6;
+      const look = heading + orbit * 0.9; tmp2.x = tmp.x + Math.sin(look) * 12; tmp2.z = tmp.z + Math.cos(look) * 12;
+      camLook.copy(tmp2); camera.lookAt(tmp2); camera.rotation.z += tilt.rotation.z * 0.6;
+    }
+
+    // HUD
+    $('spd').firstChild.textContent = Math.round(speed * 3.6);
+    if (toastT > 0) { toastT -= dt; if (toastT <= 0) $('toast').classList.remove('on'); }
+  }
+
+  window.__g3d = { horse, get speed() { return speed; }, get gait() { return GAITS[gi].id; }, get cam() { return CAMS[cam]; }, setGait, nextCam, jump, get ready() { return ready; }, set heading(v) { heading = v; } };
+  tick();
+})();
+</script>
+</body>
+</html>
