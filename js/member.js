@@ -312,58 +312,62 @@
   };
 
   const GAME_TABS = [
-    { id: '3d', label: 'Berkuda 3D', grp: 'Simulasi' },
-    { id: 'bonding', label: 'Bonding Kuda', grp: 'Simulasi' },
-    { id: 'side', label: 'Lompat & Tempo', grp: 'Simulasi' },
-    { id: 'drone', label: 'Drone View (Slalom)', grp: 'Simulasi' },
-    { id: 'rider', label: 'Rider View', grp: 'Simulasi' },
-    { id: 'kurikulum', label: 'Kurikulum', grp: 'Belajar' },
-    { id: 'alat', label: 'Alat Berkuda', grp: 'Belajar' },
+    { id: '3d', label: 'Berkuda 3D', icon: 'cube' },
+    { id: 'bonding', label: 'Bonding Kuda', icon: 'heart' },
+    { id: 'side', label: 'Lompat & Tempo', icon: 'ramp' },
+    { id: 'drone', label: 'Drone View', icon: 'drone' },
+    { id: 'rider', label: 'Rider View', icon: 'eye' },
   ];
   let gameTab = '3d';
-  const game = (root) => {
+  // Halaman berisi game/kurikulum yang ditanam (tab hanya untuk simulasi)
+  const embedPage = (root, ctx, o) => {
     const dark = () => document.documentElement.dataset.theme === 'dark';
     const url = (t) => t === '3d' ? 'game3d/index.html' : 'game/index.html?embed=1&view=' + t + (dark() ? '&theme=dark' : '');
-    const isFlow = (t) => t === 'kurikulum' || t === 'alat';
-    root.innerHTML = UI.pageHead('Game latihan', 'Pilih tab untuk berlatih: simulasi interaktif, kurikulum, dan perlengkapan berkuda.',
-      '<a class="btn btn-ghost btn-sm" id="gm-full" href="' + url(gameTab) + '" target="_blank" rel="noopener">Layar penuh</a>') +
-      '<div class="gtabs" role="tablist" aria-label="Game latihan">' +
-      GAME_TABS.map((t, i) => (i === 0 || GAME_TABS[i - 1].grp !== t.grp ? '<span class="gtabs-grp">' + t.grp + '</span>' : '') +
-        '<button type="button" role="tab" data-t="' + t.id + '" aria-selected="' + (t.id === gameTab) + '">' + t.label + '</button>').join('') +
-      '</div><div class="gm ' + (isFlow(gameTab) ? 'flow' : 'sim') + '" id="gm"><iframe id="gm-frame" src="' + url(gameTab) + '" title="Game latihan" allow="fullscreen; accelerometer; gyroscope"></iframe></div>';
-    const frame = root.querySelector('#gm-frame'), full = root.querySelector('#gm-full'), box = root.querySelector('#gm'), tabs = root.querySelector('.gtabs');
-    const setMode = (t) => { box.classList.toggle('flow', isFlow(t)); box.classList.toggle('sim', !isFlow(t)); frame.style.height = ''; };
+    const flow = !o.tabs, start = o.tabs ? gameTab : o.view;
+    root.innerHTML = UI.pageHead(o.title, o.sub,
+      '<a class="btn btn-ghost btn-sm" id="gm-full" href="' + url(start) + '" target="_blank" rel="noopener">Layar penuh</a>') +
+      (o.tabs ? '<div class="gtabs" role="tablist" aria-label="Pilih simulasi">' + o.tabs.map((t) =>
+        '<button type="button" role="tab" data-t="' + t.id + '" aria-selected="' + (t.id === start) + '">' + UI.icon(t.icon, 17) + '<span>' + t.label + '</span></button>').join('') + '</div>' : '') +
+      '<div class="gm ' + (flow ? 'flow' : 'sim') + '" id="gm"><iframe id="gm-frame" src="' + url(start) + '" title="' + o.title + '" allow="fullscreen; accelerometer; gyroscope"></iframe></div>';
+    const frame = root.querySelector('#gm-frame'), full = root.querySelector('#gm-full');
     const pick = (id) => {
       if (!GAME_TABS.some((t) => t.id === id)) return;
       gameTab = id;
+      if (!o.tabs) return ctx.go('game');
       root.querySelectorAll('.gtabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === id)));
-      setMode(id); frame.src = url(id); full.href = url(id);
+      frame.src = url(id); full.href = url(id);
     };
     root.querySelectorAll('.gtabs button').forEach((b) => b.addEventListener('click', () => pick(b.dataset.t)));
     const onMsg = (e) => {
       if (!document.body.contains(frame)) { window.removeEventListener('message', onMsg); return; }
       if (e.source !== frame.contentWindow || !e.data) return;
       if (e.data.type === 'ab-game-tab') pick(e.data.tab);
-      else if (e.data.type === 'ab-game-h' && box.classList.contains('flow')) frame.style.height = Math.max(320, e.data.h) + 'px';
-      else if (e.data.type === 'ab-game-top') { const y = tabs.getBoundingClientRect().top + window.scrollY - 70; window.scrollTo({ top: Math.min(window.scrollY, y) < y ? window.scrollY : y, behavior: 'smooth' }); }
+      else if (e.data.type === 'ab-game-h' && flow) frame.style.height = Math.max(320, e.data.h) + 'px';
+      else if (e.data.type === 'ab-game-top') { const y = frame.getBoundingClientRect().top + window.scrollY - 90; if (window.scrollY > y) window.scrollTo({ top: y, behavior: 'smooth' }); }
     };
     window.addEventListener('message', onMsg);
     new MutationObserver(() => frame.contentWindow && frame.contentWindow.postMessage({ type: 'ab-theme', dark: dark() }, '*'))
       .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   };
+  const game = (root, ctx) => embedPage(root, ctx, { title: 'Simulasi & game', sub: 'Latihan interaktif: berkuda 3D, bonding, lompat, drone view, dan rider view.', tabs: GAME_TABS });
+  const kurikulum = (root, ctx) => embedPage(root, ctx, { title: 'Kurikulum', sub: 'Jalur belajar bertahap: modul, kuis, dan praktik.', view: 'kurikulum' });
+  const alat = (root, ctx) => embedPage(root, ctx, { title: 'Alat berkuda', sub: 'Kenali perlengkapan penunggang dan kuda beserta fungsinya.', view: 'alat' });
 
   const nav = [
-    { key: 'ringkasan', label: 'Dashboard', icon: 'home', render: ringkasan },
-    { key: 'belajar', label: 'Belajar', icon: 'book', group: 'Belajar', perm: 'belajar', render: belajar },
-    { key: 'ujian', label: 'Ujian', icon: 'check', group: 'Belajar', perm: 'ujian', render: ujian },
-    { key: 'sertifikat', label: 'Sertifikat', icon: 'award', group: 'Belajar', perm: 'sertifikat', render: sertifikat },
-    { key: 'anatomi', label: 'Anatomi kuda 3D', icon: 'book', group: 'Belajar', render: (root, ctx) => Anatomi.render(root, ctx, user) },
-    { key: 'game', label: 'Game latihan', icon: 'award', group: 'Belajar', render: game },
-    { key: 'laporan', label: 'Laporan belajar', icon: 'chart', group: 'Belajar', render: laporan },
+    { key: 'ringkasan', label: 'Ringkasan', icon: 'grid', render: ringkasan },
+    { key: 'kurikulum', label: 'Kurikulum', icon: 'route', group: 'E-Course', perm: 'belajar', render: kurikulum },
+    { key: 'belajar', label: 'Materi video', icon: 'video', group: 'E-Course', perm: 'belajar', render: belajar },
+    { key: 'alat', label: 'Alat berkuda', icon: 'bag', group: 'E-Course', perm: 'belajar', render: alat },
+    { key: 'ujian', label: 'Ujian', icon: 'clipboard', group: 'E-Course', perm: 'ujian', render: ujian },
+    { key: 'sertifikat', label: 'Sertifikat', icon: 'award', group: 'E-Course', perm: 'sertifikat', render: sertifikat },
+    { key: 'laporan', label: 'Laporan belajar', icon: 'trending', group: 'E-Course', render: laporan },
+    { key: 'game', label: 'Simulasi & game', icon: 'gamepad', group: 'Simulasi & Game', render: game },
+    { key: 'anatomi', label: 'Anatomi kuda 3D', icon: 'cube', group: 'Simulasi & Game', render: (root, ctx) => Anatomi.render(root, ctx, user) },
     { key: 'jadwal', label: 'Jadwal kelas', icon: 'calendar', group: 'Aktivitas', perm: 'jadwal', render: jadwal },
     { key: 'catatan', label: 'Catatan pelatih', icon: 'message', group: 'Aktivitas', perm: 'catatan', render: catatan },
     { key: 'pembayaran', label: 'Pembayaran', icon: 'wallet', group: 'Akun', perm: 'pembayaran', render: pembayaran },
     { key: 'profil', label: 'Profil', icon: 'user', group: 'Akun', render: profil },
   ];
+
   UI.mount({ user, nav });
 })();

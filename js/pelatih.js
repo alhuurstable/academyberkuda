@@ -245,9 +245,9 @@
   };
 
   const nav = [
-    { key: 'ringkasan', label: 'Dashboard', icon: 'home', render: ringkasan },
+    { key: 'ringkasan', label: 'Ringkasan', icon: 'grid', render: ringkasan },
     { key: 'siswa', label: 'Siswa binaan', icon: 'users', group: 'Siswa', perm: 'siswa', render: siswa },
-    { key: 'hasil', label: 'Hasil ujian', icon: 'award', group: 'Siswa', perm: 'hasil', render: hasil },
+    { key: 'hasil', label: 'Hasil ujian', icon: 'clipboard', group: 'Siswa', perm: 'hasil', render: hasil },
     { key: 'catatan', label: 'Riwayat catatan', icon: 'message', group: 'Siswa', perm: 'catatan', render: catatan },
     { key: 'jadwal', label: 'Jadwal kelas', icon: 'calendar', group: 'Kelas', perm: 'jadwal', render: jadwal },
     { key: 'pengumuman', label: 'Pengumuman', icon: 'megaphone', group: 'Kelas', perm: 'pengumuman', render: pengumuman },

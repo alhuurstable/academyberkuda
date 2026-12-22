@@ -1168,3 +1168,26 @@ html, body { overflow-x: hidden; max-width: 100%; }
 
 /* Jangan jadikan body sebagai scroll container (merusak sticky topbar & tab) */
 html, body { overflow-x: clip; overflow-y: visible; }
+
+/* ===== Sidebar tertata (grup, ikon, penanda aktif) ===== */
+.sidebar { padding: 18px 12px 14px; overflow: hidden; }
+.sidebar .brand { padding: 0 8px 14px; margin: 0 -12px; padding-inline: 20px; border-bottom: 1px solid var(--line); }
+.sidebar .role-tag { margin: 12px 8px 4px; flex: none; }
+.side-nav { overflow-y: auto; min-height: 0; gap: 2px; padding: 4px 2px 12px; scrollbar-width: thin; }
+.side-group { margin: 18px 12px 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #98a1b3; }
+.side-nav a { gap: 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid transparent; font-size: 14px; font-weight: 500; color: #3f4754; }
+.side-nav a svg { width: 19px; height: 19px; flex: none; opacity: .85; }
+.side-nav a:hover { background: #f4f4f6; color: #0a0a0a; }
+.side-nav a.on { background: #faf4e4; border-color: #f0e3bd; color: #7a5a10; font-weight: 600; box-shadow: none; }
+.side-nav a.on svg { color: #a87b1f; opacity: 1; }
+.side-user { flex: none; }
+[data-theme="dark"] .side-nav a { color: #d6d6d6; }
+[data-theme="dark"] .side-nav a:hover { background: #151515; color: #fff; }
+[data-theme="dark"] .side-nav a.on { background: rgba(212,175,90,.14); border-color: rgba(212,175,90,.3); color: #e6c97a; }
+[data-theme="dark"] .side-nav a.on svg { color: #d4af5a; }
+
+/* Tab simulasi dengan ikon */
+.gtabs button { display: inline-flex; align-items: center; gap: 8px; }
+.gtabs button svg { flex: none; }
+.gtabs button[aria-selected="true"] svg { color: var(--gold-bright, #d4af5a); }
+.gtabs button[aria-selected="true"]::after { content: none; }

@@ -468,14 +468,14 @@
   };
 
   const nav = [
-    { key: 'ringkasan', label: 'Dashboard', icon: 'home', render: ringkasan },
-    { key: 'pengguna', label: 'Pengguna', icon: 'users', group: 'Manajemen', render: pengguna },
-    { key: 'akses', label: 'Akses & peran', icon: 'shield', group: 'Manajemen', render: akses },
-    { key: 'keuangan', label: 'Keuangan & omset', icon: 'wallet', group: 'Manajemen', badge: () => db.payments.filter((p) => p.status === 'pending').length, render: keuangan },
-    { key: 'alokasi', label: 'Alokasi dana', icon: 'layers', group: 'Manajemen', render: alokasi },
-    { key: 'materi', label: 'Materi', icon: 'layers', group: 'Konten', render: materi },
-    { key: 'ujian', label: 'Ujian', icon: 'award', group: 'Konten', render: ujian },
-    { key: 'jadwal', label: 'Jadwal kelas', icon: 'calendar', group: 'Konten', render: jadwal },
+    { key: 'ringkasan', label: 'Ringkasan', icon: 'grid', render: ringkasan },
+    { key: 'keuangan', label: 'Keuangan & omset', icon: 'wallet', group: 'Keuangan', badge: () => db.payments.filter((p) => p.status === 'pending').length, render: keuangan },
+    { key: 'alokasi', label: 'Alokasi dana', icon: 'pie', group: 'Keuangan', render: alokasi },
+    { key: 'pengguna', label: 'Pengguna', icon: 'users', group: 'Pengguna & akses', render: pengguna },
+    { key: 'akses', label: 'Akses & peran', icon: 'shield', group: 'Pengguna & akses', render: akses },
+    { key: 'materi', label: 'Materi', icon: 'video', group: 'E-Course', render: materi },
+    { key: 'ujian', label: 'Ujian', icon: 'clipboard', group: 'E-Course', render: ujian },
+    { key: 'jadwal', label: 'Jadwal kelas', icon: 'calendar', group: 'E-Course', render: jadwal },
     { key: 'pengumuman', label: 'Pengumuman', icon: 'megaphone', group: 'Sistem', render: pengumuman },
     { key: 'log', label: 'Log aktivitas', icon: 'list', group: 'Sistem', render: logs },
     { key: 'pengaturan', label: 'Pengaturan', icon: 'sliders', group: 'Sistem', render: pengaturan },
